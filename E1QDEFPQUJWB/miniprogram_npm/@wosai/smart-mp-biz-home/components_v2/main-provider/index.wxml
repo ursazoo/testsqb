@@ -1,0 +1,9 @@
+<view class="theme smart-main-provider custom-class {{customClass}}">
+    <view class="safe-area-top" style="height:calc({{safeAreaTop}}px + {{navbar?92:0}}rpx)"></view>
+    <slot></slot>
+    <view class="safe-area-bottom" style="height:calc({{safeAreaBottom}}px + {{tabbar?128:0}}rpx)"></view>
+    <smart-ui-toast id="smart-toast"></smart-ui-toast>
+    <smart-ui-loading id="smart-loading"></smart-ui-loading>
+    <smart-ui-notify id="smart-notify"></smart-ui-notify>
+    <smart-ui-dialog cancelButtonClass="smart-dialog-btn smart-dialog-btn-cancel" confirmButtonClass="smart-dialog-btn" controlMode="internal" customClass="dialog-class common-dialog-class" id="smart-dialog"></smart-ui-dialog>
+</view>

@@ -1,0 +1,12 @@
+<smart-card customClass="meal-type-container custom-class bg-white overflow-y-auto {{customClass}}">
+    <view class="color-4a text-28 bg-white px-30 pt-20 flex-row flex-center-y" slot="header">{{utils.i18n.t('请选择就餐方式',i18nData)}}</view>
+    <view class="bg-white pt-30 px-30 pb-30" slot="footer">
+        <view class="flex-row flex-wrap flex-between">
+            <view bind:tap="onMealTypeChange" class="meal-type-content flex-cloumn flex-center rounded-12 {{_mealType===item.value?'selected':''}} {{item.disabled?'disabled':''}}" data-value="{{item}}" wx:for="{{mealTypes}}" wx:key="{{index}}">
+                <view class="text-30 fw-500 pr-30 meal-type-content__text">{{item.disabled?utils.i18n.t(item.disabledName,i18nData):utils.i18n.t(item.name,i18nData)}}</view>
+                <view class="meal-type-content__container dinner flex-center" wx:if="{{index===0}}"></view>
+                <view class="meal-type-content__container takeout flex-center" wx:if="{{index===1}}"></view>
+            </view>
+        </view>
+    </view>
+</smart-card>

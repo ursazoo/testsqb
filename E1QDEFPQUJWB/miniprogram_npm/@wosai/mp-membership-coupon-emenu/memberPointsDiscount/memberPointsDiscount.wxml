@@ -1,0 +1,36 @@
+<x-dialog background="transparent" bindonClose="onVisibleChange" dialogType="bottom" visible="{{visible}}">
+    <view class="mkss-points-discount-wrapper" style="{{themeStyle}}">
+        <view class="mkss-points-discount-title">
+            <view>积分抵现优惠</view>
+            <view bindtap="onVisibleChange" class="mkss-points-discount-title_close"></view>
+        </view>
+        <view class="mkss-points-discount-discount">
+            <view>积分抵现优惠</view>
+            <view class="mkss-points-discount-discount-amount">-¥{{pointsDiscountAmount}}</view>
+            <view bindtap="onFold" class="mkss-points-discount-discount-fold {{!isPointsFolded?'folded':''}}"></view>
+        </view>
+        <view class="mkss-points-discount-select" style="{{isUnused?'opacity:0.7':''}}" wx:if="{{!isPointsFolded}}">
+            <view>使用积分</view>
+            <view class="mkss-points-discount-select-content">
+                <view bindtap="onSubtract" class="mkss-points-discount-select-icon_subtract {{points===0?'mkss-points-discount-select-icon-disabled':''}}">
+                    <mkss-iconfont type="decreaseOutLined"></mkss-iconfont>
+                </view>
+                <view class="mkss-points-discount-select-amount">{{points}}</view>
+                <view bindtap="onAdd" class="mkss-points-discount-select-icon_add {{orderUsefulMemberPointsLimit===points?'mkss-points-discount-select-icon-disabled':''}}">
+                    <mkss-iconfont type="add"></mkss-iconfont>
+                </view>
+            </view>
+            <view wx:if="{{points===0&&totalMemberPoints<rulePoints}}">可抵扣金额不足{{rulePointsDiscountAmountCurrency}}元，本单不可使用积分</view>
+            <view wx:elif="{{orderUsefulMemberPointsLimit===0}}">积分不满足最低使用数量，有疑问咨询店铺</view>
+            <view wx:else>可用{{totalMemberPoints}}积分，本单最多使用{{orderUsefulMemberPointsLimit}}积分</view>
+        </view>
+        <view bindtap="onUnused" class="mkss-points-discount-unused">
+            <view>不使用积分</view>
+            <view class="mkss-points-discount-unused-icon_checked" wx:if="{{isUnused}}">
+                <mkss-iconfont type="check"></mkss-iconfont>
+            </view>
+            <view class="mkss-points-discount-unused-icon_unchecked" wx:else></view>
+        </view>
+        <view bindtap="onConfirm" class="mkss-points-discount-confirm-button">确定</view>
+    </view>
+</x-dialog>

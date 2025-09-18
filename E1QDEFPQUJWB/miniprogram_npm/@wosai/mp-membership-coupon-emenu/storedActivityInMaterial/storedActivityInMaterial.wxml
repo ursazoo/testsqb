@@ -1,0 +1,4 @@
+<view bindtap="toStoredActivity" class="stored-activity-in-material--wrapper custom-class" style="{{customStyle}}" wx:if="{{depositText}}">
+    <view>{{depositText}}</view>
+    <view>{{discountAmountText||redeemDiscountText||giftBagAmountText||pointText}}</view>
+</view>

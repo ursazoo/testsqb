@@ -1,0 +1,6 @@
+<smart-ui-dialog showCancelButton showConfirmButton useSlot asyncClose="{{true}}" bind:cancel="cancelClick" bind:close="hideDialog" bind:confirm="confirmClick" cancelButtonClass="cancel-btn" cancelButtonText="{{utils.i18n.t('取消',i18nData)}}" confirmButtonClass="confirm-btn" confirmButtonText="{{utils.i18n.t('确认',i18nData)}}" customClass="smart-dialog-counter" show="{{true}}" title="{{utils.i18n.t('数量',i18nData)}}">
+    <view class="content-wrap pl-30 border-box text-34 flex-center-y">
+        <view class="input-wrap relative">{{count}}</view>
+    </view>
+</smart-ui-dialog>
+<smart-keyboard catch:delete="onDelete" catch:inputVal="onInput"></smart-keyboard>

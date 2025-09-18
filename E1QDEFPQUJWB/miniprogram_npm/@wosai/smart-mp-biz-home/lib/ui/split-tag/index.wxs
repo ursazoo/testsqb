@@ -1,0 +1,1 @@
+var _rootStyle = require("p_./E1QDEFPQUJWB/miniprogram_npm/@wosai/smart-mp-biz-home/lib/ui/wxs/rootStyle.wxs");function rootStyle(data){var _style = [];return(_rootStyle.rootStyle(data,'--split-tag',_style))};module.exports = ({rootStyle:rootStyle,});

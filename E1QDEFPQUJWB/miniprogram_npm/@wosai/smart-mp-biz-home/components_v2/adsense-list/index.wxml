@@ -1,0 +1,10 @@
+<view class="adsense-list-component-wrap custom-class {{customClass}}" wx:if="{{lists.length}}">
+    <swiper autoplay bindchange="bindchange" circular="{{true}}" class="adsense-list-swiper-wrap" current="{{currntIndex}}" indicatorDots="{{false}}" interval="{{3000}}">
+        <swiper-item wx:for="{{lists}}" wx:key="url">
+            <image catch:longpress="onLongPress" catch:tap="onClick" class="banner__item" data-index="{{index}}" mode="scaleToFill" showMenuByLongpress="{{true}}" src="{{item.pic}}"></image>
+        </swiper-item>
+    </swiper>
+    <view class="adsense-list-component-wrap__dot-wrap" wx:if="{{lists&&lists.length>1}}">
+        <view class="adsense-list-component-wrap__dot-item {{index===currentIndex?'active':''}}" wx:for="{{lists}}"></view>
+    </view>
+</view>

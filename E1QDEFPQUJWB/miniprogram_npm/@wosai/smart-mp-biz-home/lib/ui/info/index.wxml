@@ -1,0 +1,1 @@
+<view class="smart-info {{utils.bem( 'info',{dot:dot} )}} custom-class {{customClass}}" style="{{customStyle}}" wx:if="{{info!==undefined&&info!==null&&info!==''||dot}}">{{dot?'':info}}</view>

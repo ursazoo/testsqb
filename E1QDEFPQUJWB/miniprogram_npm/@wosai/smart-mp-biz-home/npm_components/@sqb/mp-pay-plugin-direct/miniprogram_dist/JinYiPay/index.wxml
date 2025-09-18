@@ -1,0 +1,20 @@
+<view class="jinyi-login" wx:if="{{visible}}">
+    <view class="jinyi-c">
+        <view class="jinyi-title">登录</view>
+        <view class="jinyi-subtitle">锦医一卡通</view>
+        <view class="jinyi-ipt-group">
+            <view class="jinyi-ipt-wrap">
+                <image mode="widthFix" src="https://images.wosaimg.com/1d/0c4aac89174aa18e1b3737755d337f2d7f503d.png"></image>
+                <input autocomplete="off" bindconfirm="inputUsername" bindinput="inputUsername" disabled="{{loading}}" enableNative="{{false}}" maxlength="32" placeholder="请输入学工号" type="text"></input>
+            </view>
+            <view class="jinyi-ipt-wrap">
+                <image mode="widthFix" src="https://images.wosaimg.com/7e/321ee7d2064bc6a8bc730f1c76b4aea91deaf8.png"></image>
+                <input autocomplete="off" bindconfirm="inputPassword" bindinput="inputPassword" disabled="{{loading}}" enableNative="{{false}}" maxlength="32" password="{{true}}" placeholder="请输入密码"></input>
+            </view>
+        </view>
+        <view class="jinyi-btns">
+            <button bindtap="cancelLogin" class="payp-btn jinyi-cancel" disabled="{{loading}}">取消</button>
+            <button bindtap="confirmLogin" class="payp-btn jinyi-confirm" disabled="{{loading}}">确定</button>
+        </view>
+    </view>
+</view>

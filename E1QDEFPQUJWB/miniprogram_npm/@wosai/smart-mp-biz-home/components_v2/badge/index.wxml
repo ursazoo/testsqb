@@ -1,0 +1,3 @@
+<view class="custom-class badge {{customClass}}">
+    <smart-ui-icon customClass="badge-icon-class {{value&&value>99?'badge-icon-class--more':''}}" info="{{value>99?'99+':value}}" name="badge"></smart-ui-icon>
+</view>

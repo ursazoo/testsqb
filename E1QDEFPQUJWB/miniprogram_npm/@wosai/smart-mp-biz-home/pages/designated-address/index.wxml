@@ -1,0 +1,12 @@
+<view class="smart-page page-designated-address theme-style bg-f6 h-full" style="{{computed.toCSSVars(theme.style)}}">
+    <smart-i18n-provider id="smart-i18n-provider" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}">
+        <smart-main-provider fullHeight id="main-provider" theme="theme-style">
+            <view class="pt-20 px-40 color-999 text-24">{{utils.i18n.t('商家会配送送至您选中的地址，届时请前往自取',i18nData)}}</view>
+            <smart-card customClass="w-auto mx-20 mt-20 rounded-12 overflow-hidden bg-white">
+                <smart-ui-cell center catch:click="onTap" customClass="px-30 pt-30 pb-30" data-id="{{item.id}}" label="{{item.address}}" labelClass="color-999 text-24" title="{{item.address}}" titleClass="color-black text-30" value="{{utils.i18n.t( '配送费{}元',i18nData,[ utils.toYuan(item.delivery_fee) ] )}}" valueClass="color-666 text-30" wx:for="{{addressList}}" wx:key="index">
+                    <view class="mr-30 checkbox {{selectedId===item.id?'checked':''}}" slot="icon"></view>
+                </smart-ui-cell>
+            </smart-card>
+        </smart-main-provider>
+    </smart-i18n-provider>
+</view>

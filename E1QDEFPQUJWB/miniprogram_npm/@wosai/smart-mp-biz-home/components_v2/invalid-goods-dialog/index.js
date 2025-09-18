@@ -1,0 +1,1 @@
+require("../../mor.i.home.js"),(wx.mor_modules_c_home_1_8_0=wx.mor_modules_c_home_1_8_0||[]).push([[91],{XAnk:function(r,e,o,n){(0,o("/S1E").Z)({properties:{list:{type:Array,value:[]},i18nData:{type:Array,value:[]}},methods:{onConfirm:function(){this.triggerEvent("confirm")}}})}},function(r){r.O(0,[482,9426],(function(){return e="XAnk",r(r.s=e);var e}));r.O()}]);

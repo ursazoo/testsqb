@@ -1,0 +1,3 @@
+<button bindtap="handleAuth" class="class {{extClass}} {{!bordered?'auth-outer-nobordered':''}} auth-outer" disabled="{{disabled}}" hoverClass="hover-class" hoverStartTime="{{hoverStartTime}}" hoverStayTime="{{hoverStayTime}}" hoverStopPropagation="{{hoverStopPropagation}}" lang="{{lang}}" style="{{style}}">
+    <slot></slot>
+</button>

@@ -1,0 +1,27 @@
+<smart-ui-action-sheet round cancelText="+{{utils.i18n.t('新增收货地址',i18nData)}}" catch:cancel="onAdd" catch:click-left-title="close" catch:close="close" class="address-sheet-wrap address-sheet-class {{addressSheetClass}}" customClass="flex-column" leftTitleClass="left-title-content text-24" leftTitle="{{utils.i18n.t('取消',i18nData)}}" show="{{show}}" title="{{utils.i18n.t('请选择收货地址',i18nData)}}" titleClass="text-34 px-40 color-black fw-500" zIndex="{{1000}}">
+    <scroll-view class="action-sheet-wrap flex-column relative overflow-hidden" scrollY="{{true}}">
+        <block wx:if="{{list}}">
+            <smart-ui-cell center customClass="px-30 py-26" data-id="{{item.id}}" title="{{item.areaName||item.address}}{{isInCampus?item.buildingNumber:''}}{{item.addressName||''}}{{item.houseNumber}}" titleClass="color-black text-30" useLabelSlot="{{true}}" wx:for="{{address}}" wx:key="id">
+                <smart-ui-icon catch:tap="radioChangeClick" customClass="checked-radio" data-value="{{item.id}}" name="tick" size="24PX" slot="icon" wx:if="{{current==(item.id||list[0].id)}}"></smart-ui-icon>
+                <view catch:tap="radioChangeClick" class="radio" data-value="{{item.id}}" slot="icon" wx:else></view>
+                <view class="color-666 text-26" slot="label">
+                    <text class="pr-6">{{item.userName}}({{item.gender===1?utils.i18n.t('先生',i18nData):utils.i18n.t('女士',i18nData)}})</text>
+                    <text>{{item.cellphone}}</text>
+                </view>
+                <view catch:tap="onEdit" data-id="{{item.id}}" slot="right-icon">
+                    <smart-ui-icon name="write"></smart-ui-icon>
+                </view>
+            </smart-ui-cell>
+            <view class="px-30 pt-20 color-black fw-500 text-28" wx:if="{{isOutDistanceAddress.length}}">{{utils.i18n.t('超出配送范围',i18nData)}}</view>
+            <smart-ui-cell center customClass="px-30 pt-20 pb-26" data-id="{{item.id}}" labelClass="color-bdbdbd" title="{{item.areaName||item.address}}{{isInCampus?item.buildingNumber:''}}{{item.addressName||''}}{{item.houseNumber}}" titleClass="color-bdbdbd" useLabelSlot="{{true}}" wx:for="{{isOutDistanceAddress}}" wx:key="id">
+                <view slot="label">
+                    <text>{{item.userName}}({{item.gender===1?utils.i18n.t('先生',i18nData):utils.i18n.t('女士',i18nData)}})</text>
+                    <text>{{item.cellphone}}</text>
+                </view>
+                <view catch:tap="onEdit" data-id="{{item.id}}" slot="right-icon">
+                    <smart-ui-icon name="write"></smart-ui-icon>
+                </view>
+            </smart-ui-cell>
+        </block>
+    </scroll-view>
+</smart-ui-action-sheet>

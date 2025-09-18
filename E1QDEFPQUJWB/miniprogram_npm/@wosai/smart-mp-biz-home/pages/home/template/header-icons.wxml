@@ -1,0 +1,16 @@
+<view class="smart-header-icons flex flex-row custom-class theme gap-40 px-30 color-white sticky top-0 w-full z-99" id="header-icons-component" style="{{utils.toStyle( {width:width,paddingTop:headStyles.paddingTop,paddingRight:headStyles.paddingRight,height:headStyles.height} )}}">
+    <view class="mr-auto flex-center">
+        <smart-ui-icon catch:click="goBack" class="mr-auto" customClass="home-icon header-icon" name="arrow" size="40rpx" wx:if="{{isWeapp&&canBack&&!isMerchant}}"></smart-ui-icon>
+        <smart-ui-icon catch:click="goHome" class="mr-auto" customClass="home-icon header-icon" name="home" size="40rpx" wx:if="{{isMerchant}}"></smart-ui-icon>
+    </view>
+    <view class="right-icons grid grid-flow-col">
+        <smart-ui-icon bind:click="onClickHeaderIcon" customClass="gift-icon-class header-icon" data-type="coupon" name="https://smart-static.wosaimg.com/themes/kfc/iconGift.webp" size="20" wx:if="{{freeCoupons.length||combinedActivities.length}}"></smart-ui-icon>
+        <smart-ui-icon bind:click="onClickHeaderIcon" customClass="search-icon-class icon-class header-icon" data-type="search" name="search" size="20"></smart-ui-icon>
+        <smart-ui-icon bind:click="onClickHeaderIcon" customClass="favorite-icon-class icon-class header-icon {{isCollected?'is-collected':''}}" data-type="collect" name="{{isCollected?'star-fill':'star'}}" size="20"></smart-ui-icon>
+        <view change:data-order="{{headerIcons.orderMessageStyle}}" class="order-icon-container flex flex-center" data-order="{{orderMessage}}">
+            <smart-ui-icon bind:click="onClickHeaderIcon" customClass="order-icon-class icon-class header-icon" data-type="order" id="order-icon" info="{{utils.i18n.t('订单',i18nData)}}" infoClass="order-icon-info-class" name="note" size="20">
+                <smart-order-message catch:change="toggleOrderMessage" change:data-prop="{{headerIcons.orderMessageStyle}}" customClass="order-message-class font-regular" data-prop="{{orderMessage}}" headStyles="{{headStyles}}" i18nData="{{i18nData}}" id="order-message" lang="{{lang}}" order="{{orderMessage}}" sqbBridge="{{sqbBridge}}" wx:if="{{orderMessageShow}}"></smart-order-message>
+            </smart-ui-icon>
+        </view>
+    </view>
+</view>

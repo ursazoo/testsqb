@@ -1,0 +1,23 @@
+<smart-i18n-provider id="closing-provider" mpBridge="{{mpBridge}}">
+    <view class="smart-page closing-wrap flex-center" style="{{computed.toCSSVars(theme.style)}}">
+        <view class="icon bg-img" style="background-image:url({{closingIcon}})"></view>
+        <view class="description" wx:if="{{errors}}" wx:for="{{errors}}">{{item}}</view>
+        <view class="description" wx:if="{{!errors}}">{{utils.i18n.t('【EC0099】未知错误',i18nData)}}</view>
+        <view wx:if="{{closing===1}}">
+            <view class="description">{{utils.i18n.t('休息中',i18nData)}}</view>
+            <view class="description">{{utils.i18n.t('目前暂时无法下单哦 ~',i18nData)}}</view>
+        </view>
+        <view class="description" wx:if="{{closing===2}}">{{utils.i18n.t('商户正在积极配货中，敬请期待。',i18nData)}}</view>
+        <view class="description" wx:if="{{closing===3}}">{{utils.i18n.t('该商家外卖服务已下线',i18nData)}}</view>
+        <view class="description" wx:if="{{closing===4}}">
+            <view class="description">{{utils.i18n.t('该商家外卖服务异常，',i18nData)}}</view>
+            <view class="description">{{utils.i18n.t('暂时无法使用。',i18nData)}}</view>
+        </view>
+        <view wx:if="{{closing===5}}">
+            <view class="description">{{utils.i18n.t('该商家扫码点单服务异常，',i18nData)}}</view>
+            <view class="description">{{utils.i18n.t('暂时无法使用。',i18nData)}}</view>
+        </view>
+        <view class="description" wx:if="{{closing===6}}">{{utils.i18n.t('无效二维码，请扫码正确的点单码',i18nData)}}</view>
+        <view catch:tap="checkOrder" class="closing-btn btn-check-order" hoverClass="closing-btn-hover">{{utils.i18n.t('查看订单',i18nData)}}</view>
+    </view>
+</smart-i18n-provider>

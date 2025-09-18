@@ -1,0 +1,1 @@
+@import "/E1QDEFPQUJWB/miniprogram_npm/@wosai/smart-mp-biz-home/styles/flex.wxss";.campus-banner{background:#fefefe;border-radius:10rpx;font-size:0;overflow:hidden}.campus-banner__img{height:100%;width:100%}.campus-banner .campus-banner-img{height:190rpx;width:710rpx}

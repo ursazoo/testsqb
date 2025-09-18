@@ -1,0 +1,32 @@
+<smart-card customClass="custom-class {{customClass}} submit-payment-summary">
+    <view class="px-30 pt-32 pb-32" wx:if="{{packFee||deliverFee.originDeliveryFee}}">
+        <smart-ui-cell customClass="pb-10" title="{{utils.i18n.t('打包费',i18nData)}}" titleClass="color-black text-30" valueClass="packed-info-class text-30 fw-500" wx:if="{{(packed||isTakeOutOrder)&&packFee>0}}">
+            <smart-price price="{{utils.toYuan(packFee)}}"></smart-price>
+        </smart-ui-cell>
+        <smart-ui-cell customClass="flex-between pt-10" title="{{utils.i18n.t('配送费',i18nData)}}" titleClass="color-black text-30" wx:if="{{serviceTypeName===TAKE_OUT_ORDER}}">
+            <view class="text-30 color-black fw-500">
+                <smart-price linePrice="{{deliverFee.reductionAmount?utils.toYuan(deliverFee.originDeliveryFee):''}}" price="{{utils.toYuan(deliverFee.realDeliveryFee)}}"></smart-price>
+            </view>
+        </smart-ui-cell>
+    </view>
+    <smart-ui-divider wx:if="{{packFee||deliverFee.originDeliveryFee}}"></smart-ui-divider>
+    <view wx:if="{{showDiscountRedeemDetails}}">
+        <smart-ui-cell center customClass="pd-30" title="{{item.message||item.name}}" titleClass="color-black text-30" value="-¥{{utils.toYuan(item.discount_amount)}}" valueClass="payment-discount text-30" wx:for="{{discount.redeem_details}}">
+            <smart-price minus price="{{utils.toYuan(item.discount_amount)}}"></smart-price>
+        </smart-ui-cell>
+        <smart-ui-divider wx:if="{{discount.redeem_details&&discount.redeem_details.length}}"></smart-ui-divider>
+    </view>
+    <mkss-discount-detail cart="{{cart}}" catch:onDiscountDetail="onDiscountDetail" catch:onLoad="onDiscountDetailLoad" catch:onLoadError="onDiscountDetailError" config="{{config}}" discount="{{discount}}" emenuChannel="{{emenuChannel}}" merchantId="{{merchantId}}" mpBridge="{{mpBridge}}" serviceTypeName="{{serviceTypeName}}" storeId="{{storeId}}" theme="{{theme}}" wx:if="{{showSelectDiscount}}"></mkss-discount-detail>
+    <smart-ui-divider wx:if="{{showSelectDiscount}}"></smart-ui-divider>
+    <view class="flex-row flex-right flex-center-y pd-30 bg-white">
+        <view class="flex-row flex-center-y" wx:if="{{hasDiscountedPrice}}">
+            <view class="text-black text-24 pr-12">{{utils.i18n.t('已优惠',i18nData)}}</view>
+            <smart-price customClass="smart-price-class__discount" price="{{utils.toYuan(hasDiscountedPrice)}}"></smart-price>
+        </view>
+        <view class="flex-row ml-20 flex-center-y" wx:if="{{!hideTotalPrice}}">
+            <view class="text-24 color-black pr-12">{{utils.i18n.t('应付',i18nData)}}</view>
+            <smart-price customClass="smart-price-class__amount" price="{{utils.toYuan(paidAmount)}}"></smart-price>
+        </view>
+    </view>
+    <slot></slot>
+</smart-card>

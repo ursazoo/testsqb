@@ -1,0 +1,73 @@
+<view class="merchant-detail h-full-100 bg-f5" hidden="{{!show}}">
+    <view class="merchant-detail-card bg-white mb-20 pd-30 text-24 color-666" style="{{utils.toStyle(config.merchantDetailCardStyle)}}">
+        <view class="text-24 fw-500 mb-16 color-black">{{merchant.storeName}}</view>
+        <view class="detail-item flex flex-center-y">
+            <view catch:tap="openLocation" class="flex flex-item flex-baseline mr-40">
+                <text>{{merchant.storeAddress.address}}</text>
+            </view>
+            <view class="flex flex-center-y flex-shrink">
+                <view catch:tap="callPhone" class="merchant-detail-phone" style="{{utils.toStyle(config.merchantDetailPhoneStyle)}}">
+                    <smart-ui-icon bind:click="callPhone" class="merchant-detail-phone-icon" name="phone-brief" size="20" width="20"></smart-ui-icon>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="merchant-detail-card bg-white mb-20 pd-30 text-24 color-666">
+        <view class="detail-item flex-row flex-center-y">
+            <view class="flex flex-item flex-baseline">
+                <smart-ui-icon color="#cccccc" customClass="mr-8" name="industry" size="13" width="13"></smart-ui-icon>
+                <text class="text-24">{{utils.i18n.t('商家行业',i18nData)}}：{{industry}}</text>
+            </view>
+            <view class="detial-item-right flex flex-center-y flex-shrink"></view>
+        </view>
+        <view class="detail-item flex-row" wx:if="{{serviceType!==2}}">
+            <view class="flex-item flex-baseline">
+                <smart-ui-icon color="#cccccc" customClass="mr-8" name="distribution" size="13" width="13"></smart-ui-icon>
+                <text class="text-24">{{utils.i18n.t('配送方式',i18nData)}}：{{utils.i18n.t(distributionType,i18nData)}}</text>
+            </view>
+            <view class="detial-item-right flex flex-center-y flex-shrink"></view>
+        </view>
+        <view class="detail-item flex-row">
+            <view class="flex flex-item flex-baseline">
+                <smart-ui-icon color="#cccccc" customClass="mr-8" name="clock" size="13" width="13"></smart-ui-icon>
+                <view class="flex-row flex-item text-24">
+                    <text>{{utils.i18n.t(businessTime,i18nData)}}</text>
+                    <view class="flex-item flex-wrap" wx:if="{{serviceType}}">
+                        <view class="flex-row flex-center-y" wx:for="{{timeStr}}" wx:key="index">
+                            <block wx:if="{{item.break}}">
+                                <view>{{utils.i18n.t(item.label,i18nData)}}</view>
+                                <view>{{utils.i18n.t(item.value,i18nData)}}</view>
+                            </block>
+                            <view wx:else>{{utils.i18n.t(item.label,i18nData)}} {{utils.i18n.t(item.value,i18nData)}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="detial-item-right flex flex-center-y flex-shrink"></view>
+        </view>
+        <view class="detail-item">
+            <view class="flex flex-item flex-baseline">
+                <smart-ui-icon color="#cccccc" customClass="mr-8" name="check" size="13" width="13"></smart-ui-icon>
+                <view class="flex-row flex-item text-24">
+                    <text>{{utils.i18n.t('商家服务',i18nData)}}：</text>
+                    <view class="servcie-item flex-row flex-item flex-wrap">
+                        <view class="flex-row flex-center-y text-24" wx:for="{{merchantServices}}" wx:key="label">
+                            <text class="servcie-item-badge" style="background-color:{{item.color}}">{{utils.i18n.t(item.badge,i18nData)}}</text>
+                            <text>{{utils.i18n.t(item.label,i18nData)}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="detial-item-right"></view>
+        </view>
+        <view catch:tap="goMerchantQualification" class="detail-item flex-row" wx:if="{{serviceTypeName==='take_out_order'&&showMerchantQualification}}">
+            <view class="flex flex-item flex-baseline">
+                <smart-ui-icon color="#cccccc" customClass="mr-8" name="medal" size="13" width="13"></smart-ui-icon>
+                <text class="text-24">{{utils.i18n.t('查看商家资质',i18nData)}}</text>
+            </view>
+            <view class="detial-item-right flex flex-center-y flex-shrink">
+                <smart-ui-icon color="#cccccc" name="arrow" rotate="180" size="10" width="10"></smart-ui-icon>
+            </view>
+        </view>
+    </view>
+</view>

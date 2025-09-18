@@ -1,0 +1,5 @@
+<view catchtap="onExpand" class="expand-wrap flex-center custom-class {{customClass}}" data-expand="{{expand}}">
+    <view class="expand-text text-22 font-regular fw-400 color-999" wx:if="{{showText}}">{{expand?closeText:expandText}}</view>
+    <smart-ui-icon color="#999999" name="arrow" rotate="{{expand?90:270}}" size="10" wx:if="{{expandIcon}}"></smart-ui-icon>
+    <view class="bg-img expand-img, {{expand?'up':''}}" style="background-image:url({{expandImg}})" wx:if="{{expandImg}}"></view>
+</view>

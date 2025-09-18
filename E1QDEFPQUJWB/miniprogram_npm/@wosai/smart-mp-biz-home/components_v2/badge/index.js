@@ -1,0 +1,1 @@
+require("../../mor.i.home.js"),(wx.mor_modules_c_home_1_8_0=wx.mor_modules_c_home_1_8_0||[]).push([[1558],{Qd0N:function(e,o,s,r){(0,s("/S1E").Z)({options:{},externalClasses:["custom-class"],properties:{value:{type:Number,value:0}}})}},function(e){e.O(0,[482,9426],(function(){return o="Qd0N",e(e.s=o);var o}));e.O()}]);

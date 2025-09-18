@@ -1,0 +1,30 @@
+<smart-popup bind:close="onClickOverlay" closeOnClickOverlay="{{closeOnClickOverlay}}" customClass="smart-dialog smart-dialog--{{theme}}{{className}} custom-class {{customClass}}" overlay="{{overlay}}" overlayStyle="{{overlayStyle}}" rootPortal="{{rootPortal}}" show="{{show}}" transition="{{transition}}" zIndex="{{zIndex}}">
+    <view class="smart-dialog__container">
+        <view class="{{utils.bem( 'dialog__header',{ isolated:!(message||useSlot) } )}}" wx:if="{{title||useTitleSlot}}">
+            <slot name="title" wx:if="{{useTitleSlot}}"></slot>
+            <block wx:elif="{{title}}">{{title}}</block>
+        </view>
+        <view class="smart-dialog__content" wx:if="{{useSlot}}">
+            <slot></slot>
+        </view>
+        <view class="{{utils.bem( 'dialog__message',[ theme,messageAlign,{hasTitle:title} ] )}}" wx:elif="{{message}}">
+            <text class="smart-dialog__message-text">{{message}}</text>
+        </view>
+        <view class="smart-dialog__separator"></view>
+        <smart-goods-action customClass="smart-dialog__footer--round-button" wx:if="{{theme==='round-button'}}">
+            <smart-goods-action-button bind:click="onCancel" class="smart-dialog__button smart-hairline--right" customClass="smart-dialog__cancel cancel-button-class {{cancelButtonClass}}" customStyle="color: {{cancelButtonColor}}" loading="{{loading.cancel}}" size="large" wx:if="{{showCancelButton}}">{{cancelButtonText}}</smart-goods-action-button>
+            <smart-goods-action-button appParameter="{{appParameter}}" bind:click="onConfirm" bindagreeprivacyauthorization="onAgreePrivacyAuthorization" bindcontact="onContact" binderror="onError" bindgetRealTimePhoneNumber="onGetRealTimePhoneNumber" bindgetphonenumber="onGetPhoneNumber" bindgetuserinfo="onGetUserInfo" bindlaunchapp="onLaunchApp" bindopensetting="onOpenSetting" businessId="{{businessId}}" buttonId="{{confirmButtonId}}" class="smart-dialog__button" customClass="smart-dialog__confirm confirm-button-class {{confirmButtonClass}}" customStyle="color: {{confirmButtonColor}}" lang="{{lang}}" loading="{{loading.confirm}}" openType="{{confirmButtonOpenType}}" sendMessageImg="{{sendMessageImg}}" sendMessagePath="{{sendMessagePath}}" sendMessageTitle="{{sendMessageTitle}}" sessionFrom="{{sessionFrom}}" showMessageCard="{{showMessageCard}}" size="large" wx:if="{{showConfirmButton}}">{{confirmButtonText}}</smart-goods-action-button>
+        </smart-goods-action>
+        <view class="smart-hairline--top smart-dialog__footer" wx:elif="{{showCancelButton||showConfirmButton}}">
+            <block wx:if="{{showCancelButton}}">
+                <slot name="cancel-button" wx:if="{{useCancelButtonSlot}}"></slot>
+                <smart-button bind:click="onCancel" class="smart-dialog__button" customClass="smart-dialog__cancel cancel-button-class {{cancelButtonClass}}" loading="{{loading.cancel}}" size="large" wx:else>{{cancelButtonText}}</smart-button>
+            </block>
+            <view class="smart-dialog__verSeparator" wx:if="{{showCancelButton&&showConfirmButton}}"></view>
+            <block wx:if="{{showConfirmButton}}">
+                <slot name="confirm-button" wx:if="{{useConfirmButtonSlot}}"></slot>
+                <smart-button appParameter="{{appParameter}}" bind:click="onConfirm" bindagreeprivacyauthorization="onAgreePrivacyAuthorization" bindcontact="onContact" binderror="onError" bindgetRealTimePhoneNumber="onGetRealTimePhoneNumber" bindgetphonenumber="onGetPhoneNumber" bindgetuserinfo="onGetUserInfo" bindlaunchapp="onLaunchApp" bindopensetting="onOpenSetting" businessId="{{businessId}}" buttonId="{{confirmButtonId}}" class="smart-dialog__button" customClass="smart-dialog__confirm confirm-button-class {{confirmButtonClass}}" lang="{{lang}}" loading="{{loading.confirm}}" openType="{{confirmButtonOpenType}}" sendMessageImg="{{sendMessageImg}}" sendMessagePath="{{sendMessagePath}}" sendMessageTitle="{{sendMessageTitle}}" sessionFrom="{{sessionFrom}}" showMessageCard="{{showMessageCard}}" size="large" wx:else>{{confirmButtonText}}</smart-button>
+            </block>
+        </view>
+    </view>
+</smart-popup>

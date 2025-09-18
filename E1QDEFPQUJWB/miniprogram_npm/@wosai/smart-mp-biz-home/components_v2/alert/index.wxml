@@ -1,0 +1,20 @@
+<view class="alert-wrap" wx:if="{{alertVisible}}">
+    <view class="alert">
+        <view class="alert-title">
+            <rich-text nodes="{{titleNode}}"></rich-text>
+        </view>
+        <view class="alert-content">
+            <rich-text nodes="{{contentNode}}"></rich-text>
+        </view>
+        <view class="alert-line"></view>
+        <view class="alert-footer">
+            <view bindtap="handleClickAlertCancel" class="alert-footer-cancel" wx:if="{{cancel}}">
+                <rich-text class="alert-footer-cancel-rich-text" nodes="{{cancelNode}}"></rich-text>
+            </view>
+            <view class="alert-footer-divider"></view>
+            <view bindtap="handleClickAlertOk" class="alert-footer-ok {{utils.classNames( {alertFooterOkMy:!isWeixin} )}}" wx:if="{{ok}}">
+                <rich-text nodes="{{okNode}}"></rich-text>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,110 @@
+<smart-main-provider fullHeight id="main-provider">
+    <view class="smart-page page-submit theme-style" style="{{computed.toCSSVars(theme.style)}}">
+        <smart-i18n-provider id="smart-i18n-provider" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}">
+            <smart-full-loading show="{{!loaded}}" sqbBridge="{{sqbBridge}}"></smart-full-loading>
+            <smart-main-provider-theme bounces="{{false}}" catch:leftClick="goBack" customClass="h-full relative container" enhanced="{{true}}" navBarTitle="{{utils.i18n.t('提交订单',i18nData)}}" scrollTop="{{scrollTop}}" scrollY="{{true}}" showScrollbar="{{false}}">
+                <view class="content">
+                    <smart-meal-type bind:change="onMealTypeChange" customClass="mb-16 meal-type-class" i18nData="{{i18nData}}" mealTypes="{{mealTypes}}" packType="{{packType}}" showTip="{{isShowSelectTip}}" sqbBridge="{{sqbBridge}}" wx:if="{{serviceTypeName===SUBSCRIBE_ORDER}}"></smart-meal-type>
+                    <smart-deliver-tab catch:click="onSelectedType" catch:handelPhone="onInputPhone" catch:onPhoneInputBlur="onPhoneInputBlur" catch:selectAddress="onClickSelectAddress" catch:selectTime="clickSelectTime" catch:selectedUserDelivery="selectedUserDelivery" currentTime="{{currentTime}}" customClass="mb-16 deliver-tab-class" dayIndex="{{timerIdexMap[serviceTypeName]['dayIndex']}}" defaultAddress="{{defaultAddress}}" floorData="{{deliveryFloorData}}" i18nData="{{i18nData}}" isInCampus="{{isInCampus}}" isRetail="{{isRetail}}" isShowAddressAndTimeTip="{{isShowAddressAndTimeTip}}" isShowAddressTip="{{isShowAddressTip}}" isShowTimeTip="{{isShowTimeTip}}" isThirdPartyDelivery="{{isThirdPartyDelivery}}" predetermineTime="{{bookTimes}}" presetTime="{{presetTimeDict[serviceTypeName]}}" presetTimeDict="{{presetTimeDict}}" serviceTypeName="{{serviceTypeName}}" sqbBridge="{{sqbBridge}}" store="{{store}}" tabBarData="{{tabBarData}}" timeIndex="{{timerIdexMap[serviceTypeName]['timeIndex']}}" userDeliveryData="{{userDeliveryData}}" wx:else></smart-deliver-tab>
+                    <smart-ui-cell center customClass="flex-center-y w-auto pd-30 rounded-12" title="{{utils.i18n.t('预留电话',i18nData)}}" titleClass="color-black text-30 flex-none" wx:if="{{serviceTypeName===SUBSCRIBE_ORDER&&requirePhone}}">
+                        <view class="flex-row flex-center-y flex-right text-30 color-black" wx:if="{{!mandatoryPhoneAuth}}">
+                            <input controlled adjustPosition="{{true}}" bindinput="onInputAuthPhone" class="pr-20" placeholder="{{utils.i18n.t('请输入手机号',i18nData)}}" placeholderClass="color-ccc" type="number" value="{{cellphone}}"></input>
+                            <view class="flex-center smart-phone-button relative" wx:if="{{!isWeixin}}">{{utils.i18n.t('自动填写',i18nData)}}<button class="abs-full alipay-phone" onError="authPhoneReject" onGetAuthorize="authPhoneClick" openType="getAuthorize" scope="phoneNumber" wx:if="{{sqbBridge.is_MY_CAMPUS}}"></button>
+                                <auth-phone catch:deny="onAuthPhoneCallback" catch:error="onAuthPhoneCallback" catch:success="onAuthPhoneCallback" catchtap="onTapAuthUser" class="abs-full unvisible" extClass="abs-full unvisible" mpBridge="{{sqbBridge}}" wx:else></auth-phone>
+                            </view>
+                        </view>
+                        <view class="flex-row flex-center-y flex-right text-30 color-black" wx:else>
+                            <view class="pr-20" wx:if="{{cellphone}}">{{cellphone}}</view>
+                            <view class="flex-center smart-phone-button relative">授权手机号<auth-phone catch:deny="onAuthPhoneCallback" catch:error="onAuthPhoneCallback" catch:success="onAuthPhoneCallback" catchtap="onTapAuthUser" class="abs-full unvisible" extClass="abs-full unvisible" mpBridge="{{sqbBridge}}" style="width:100%"></auth-phone>
+                            </view>
+                        </view>
+                    </smart-ui-cell>
+                    <smart-bulletin customClass="bulletin-class" payload="{{bulletinPayload}}" sqbBridge="{{sqbBridge}}"></smart-bulletin>
+                    <smart-card customClass="goods-payment-card mt-16 overflow-hidden">
+                        <view slot="header">
+                            <smart-ui-cell center customClass="px-30 pt-20 pb-26" isLink="{{false}}" wx:if="{{serviceType===2}}">
+                                <view class="color-4a text-28" slot="title">
+                                    <view wx:if="{{!tableName||!canEditPeopleNum}}">{{utils.i18n.t('店内点单',i18nData)}}</view>
+                                    <view wx:if="{{tableName&&canEditPeopleNum}}">{{utils.i18n.t('桌号',i18nData)}}：{{tableName}}</view>
+                                </view>
+                                <view class="color-4a text-28">
+                                    <view wx:if="{{canEditPeopleNum}}">{{cart.people_num||0}}{{utils.i18n.t('人',i18nData)}}</view>
+                                    <view wx:if="{{tableName&&!canEditPeopleNum}}">{{utils.i18n.t('桌号',i18nData)}}：{{tableName}}</view>
+                                </view>
+                                <view class="flex flex-center" slot="right-icon" wx:if="{{canEditPeopleNum}}">
+                                    <smart-ui-icon catch:click="editPeople" customClass="table-number-editor" name="pencil"></smart-ui-icon>
+                                </view>
+                            </smart-ui-cell>
+                            <smart-ui-divider wx:if="{{serviceType===2}}"></smart-ui-divider>
+                        </view>
+                        <view wx:for="{{cart.records}}" wx:for-item="list" wx:key="id">
+                            <smart-goods-item useExpand catch:materialChange="onMaterialChange" customClass="px-30 pt-32 pb-32 submit-goods-item" descClass="line-clamp-2 submit-goods-item-desc" goodsImgHeight="{{50}}" goodsImgWidth="{{50}}" i18nData="{{i18nData}}" info="{{list}}" infoLeftClass="submit-goods-item-info-left" priceContainerClass="lh-1" thumb="{{list.url}}" title="{{list.name}}" useCounter="{{false}}"></smart-goods-item>
+                            <smart-recommend-material catch:change="onMaterialChange" customClass="recommend-materials-class" record="{{list}}" wx:if="{{list.recommend_materials&&list.recommend_materials.length}}"></smart-recommend-material>
+                            <smart-ui-divider customClass="{{index!==cart.records.length-1?'ml-30':''}}"></smart-ui-divider>
+                        </view>
+                        <smart-payment-summary cart="{{cart}}" catch:goOrderHome="goBack" catch:loadDiscount="fetchDiscount" catch:onGoodsCouponTap="onGoodsCouponTap" catch:onPointsDiscountTap="onPointsDiscountTap" catch:onStoreDiscountTap="onStoreDiscountTap" config="{{config}}" customClass="payment-summary-class" deliverFee="{{deliverFee}}" discount="{{discount}}" emenuChannel="{{emenuChannel}}" goodsCouponCount="{{goodsCouponCount}}" hasDiscountedPrice="{{discountNum}}" i18nData="{{i18nData}}" merchantId="{{store.merchantId}}" mpBridge="{{mpBridge}}" packFee="{{packAmount}}" packed="{{packed}}" paidAmount="{{paidAmount}}" serviceTypeName="{{serviceTypeName}}" sqbBridge="{{sqbBridge}}" storeId="{{store.id||store.storeId}}" theme="{{mkssTheme}}"></smart-payment-summary>
+                    </smart-card>
+                    <mkss-create-member-in-submit bind:onCustomerToMember="onCustomerToMember" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}" storeId="{{storeId}}" wx:if="{{storeId}}"></mkss-create-member-in-submit>
+                    <smart-ui-cell isLink catch:click="onClickRemark" customClass="w-auto mt-16 mb-14 rounded-12 overflow-hidden pd-30" iconRotate="180" rightIconClass="remark-content-icon" title="{{utils.i18n.t('备注',i18nData)}}" titleClass="text-black text-30 remark-title-content" valueClass="flex flex-right">
+                        <view class="color-ccc text-30" wx:if="{{!remark}}">{{utils.i18n.t('可输入备注要求',i18nData)}}</view>
+                        <view class="text-30 color-666 remark-content ellipsis" wx:else>{{remark}}</view>
+                    </smart-ui-cell>
+                    <smart-custom-goods-subsidy catch:minus="onSubsidyDecClick" catch:plus="onSubsidyAddClick" customClass="mt-16 mb-14" goodsSubsidyClass="goods-subsidy-class" goodsSubsidyItemClass="goods-subsidy-item" goodsSubsidySingleClass="goods-subsidy-single-class" i18nData="{{i18nData}}" info="{{brandActivity}}" wx:if="{{brandActivity}}"></smart-custom-goods-subsidy>
+                    <view class="adsense-box {{adsense&&adsense.pic?'animation-show':'animation-hide'}}">
+                        <smart-adsense adsense="{{adsense}}" customStyle="margin:0rpx;" sqbBridge="{{sqbBridge}}" trackParams="{{bannerTrackParams}}"></smart-adsense>
+                    </view>
+                    <pay-plugin amount="{{paidAmount}}" amountComposition="{{amountComposition}}" customClass="pay-plugin-class" env="{{mpEnv}}" mpBridge="{{sqbBridge.isJJZ?sqbBridge:mpBridge}}" originalAmount="{{originalPrice+(realDeliveryFee||0)}}" payChannel="{{payChannel}}" sqbBridge="{{sqbBridge}}" storeMerchantInfo="{{storeMerchantInfo}}" theme="{{wechatPayLuginThemeName}}" tradeApp="{{tradeApp}}" xEnvFlag="{{xEnvFlag}}" wx:if="{{loaded&&useCashier&&!_is_zero_pay||isNeedStoredRecharge||!IS_ENABLE_ZERO_PAY}}">
+                        <mk-in-pay-plugin amount="{{paidAmount}}" campusActivity="{{campusActivityParams}}" config="{{config}}" isStoredRedeemDiscount="{{isStoredRedeemDiscount}}" mkCustomInfo="{{discount.mk_custom_info}}" mpBridge="{{mpBridge}}" originalPrice="{{originalPrice}}" payChannel="{{payChannel}}" ruleId="{{ruleId}}" slot="105" sqbBridge="{{sqbBridge}}" storeId="{{storeId}}" wx:if="{{storeId&&loaded&&useCashier}}"></mk-in-pay-plugin>
+                        <view class="flex flex-center" slot="ABOVE_SUBMIT">
+                            <view class="take-out-agreement mx-30 font-regular text-22 color-666 flew-row flex-center" wx:if="{{!hasAgreement}}">
+                                <view catch:tap="onConfirmAgreement" class="flew-row flex-center mr-16">
+                                    <smart-ui-icon class="tick" name="tick" size="15" width="15" wx:if="{{sign}}"></smart-ui-icon>
+                                    <view class="circle" wx:else></view>
+                                </view>
+                                <text>{{utils.i18n.t('我已阅读并同意',i18nData)}}</text>
+                                <view catch:tap="onTapAgreement" class="color-black text-underline">{{'《'+utils.i18n.t('收钱吧服务协议',i18nData)+'》'}}</view>
+                            </view>
+                        </view>
+                    </pay-plugin>
+                    <smart-submit-bar catch:pay="onPay" customClass="zero-pay-bar" isZeroPay="{{true}}" wx:if="{{_is_zero_pay&&IS_ENABLE_ZERO_PAY&&!isNeedStoredRecharge}}">
+                        <view class="take-out-agreement mx-30 font-regular text-22 color-666 flew-row flex-center absolute" slot="agreement" wx:if="{{!hasAgreement}}">
+                            <view catch:tap="onConfirmAgreement" class="flew-row flex-center mr-16">
+                                <smart-ui-icon class="tick" name="tick" size="15" width="15" wx:if="{{sign}}"></smart-ui-icon>
+                                <view class="circle" wx:else></view>
+                            </view>
+                            <text>{{utils.i18n.t('我已阅读并同意',i18nData)}}</text>
+                            <view catch:tap="onTapAgreement" class="color-black text-underline">{{'《'+utils.i18n.t('收钱吧服务协议',i18nData)+'》'}}</view>
+                        </view>
+                    </smart-submit-bar>
+                    <view wx:if="{{isWeixin&&loveDonateOptions&&isNativePay}}">
+                        <love-donate binderror="bindError" options="{{loveDonateOptions}}" orderno="{{orderno}}"></love-donate>
+                    </view>
+                </view>
+            </smart-main-provider-theme>
+        </smart-i18n-provider>
+        <smart-address-sheet addressSheetClass="address-sheet-class" catch:close="onCloseSelectAddress" catch:edit="onEdit" catch:submit="onSelectAddressSubmit" class="w-full relative" config="{{config}}" current="{{currentAddressId}}" i18nData="{{i18nData}}" id="deliver-address" isInCampus="{{isInCampus}}" list="{{addressList}}" show="{{selectAddressSheetShow}}" wx:if="{{selectAddressSheetShow}}"></smart-address-sheet>
+        <smart-time-sheet catch:close="closeSelectTime" config="{{config}}" dayIndex="{{timerIdexMap[serviceTypeName]['dayIndex']}}" i18nData="{{i18nData}}" list="{{bookTimes}}" show="{{selectTimeSheetShow}}" timeSheetClass="time-sheet-class" timeIndex="{{timerIdexMap[serviceTypeName]['timeIndex']}}" type="{{preType}}" wx:if="{{selectTimeSheetShow}}"></smart-time-sheet>
+        <smart-alert alertVisible="{{alert.visible}}" bind:alertCancel="alert" bind:alertOk="alert" bind:confirmCancel="confirm" bind:confirmOk="confirm" cancel="{{alert.cancel}}" cancelColor="{{alert.cancelColor}}" config="{{config}}" content="{{alert.content}}" ok="{{alert.ok}}" okColor="{{alert.okColor}}" title="{{alert.title}}"></smart-alert>
+        <mkss-stored-activity-dialog bindonClose="onCloseStored" bindonSuccess="onStoredActivityDialogSuccess" config="{{config}}" devCode="{{devCode}}" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}" storeId="{{store.id||store.storeId}}" theme="{{mkssTheme}}" visible="{{isShowStoredCard}}"></mkss-stored-activity-dialog>
+        <mkss-member-points-discount amount="{{paidAmount}}" catch:onConfirm="onPointsComfirm" catch:onVisibleChange="onPointsVisibleChange" emenuChannel="{{emenuChannel}}" mpBridge="{{mpBridge}}" pointRedeemDetail="{{pointsRedeemDetail}}" serviceTypeName="{{serviceTypeName}}" storeId="{{store.id||store.storeId}}" theme="{{mkssTheme}}" themeName="{{config.themeName}}" visible="{{isShowPointsPopup}}"></mkss-member-points-discount>
+        <smart-dialog-user-counter canClose btnText="{{utils.i18n.t('确定',i18nData)}}" catch:cancel="cancelSelectUserCallback" catch:showToast="handleToastMessage" catch:submit="selectUserCountCallback" class="submit-user-count" i18nData="{{i18nData}}" show="{{showSelectUserCount}}" tableName="{{tableName}}" value="{{cart.people_num}}" wx:if="{{showSelectUserCount}}"></smart-dialog-user-counter>
+        <smart-invalid-goods-dialog catch:confirm="onConfirmInvalidGoodsDialog" i18nData="{{i18nData}}" list="{{invalidGoodsList}}" wx:if="{{invalidGoodsList&&invalidGoodsList.length}}"></smart-invalid-goods-dialog>
+        <smart-ui-dialog showCancelButton showConfirmButton cancelButtonClass="suggestion-phone-cancel" cancelButtonText="{{utils.i18n.t('不留电话',i18nData)}}" catch:cancel="onCancelPhoneNumber" catch:confirm="onEnsurePhoneNumber" confirmButtonClass="suggestion-phone-confirm" confirmButtonText="{{utils.i18n.t('继续填写',i18nData)}}" customClass="suggestion-phone" message="{{utils.i18n.t('建议您填写预留电话，如果您的订单有问题，老板可以联系到您',i18nData)}}" show="{{showPhoneNumberDialog}}" wx:if="{{showPhoneNumberDialog}}"></smart-ui-dialog>
+        <smart-ui-dialog showCancelButton showConfirmButton useConfirmButtonSlot cancelButtonClass="suggestion-phone-cancel" cancelButtonText="取消" catch:cancel="onCancelAuthPhone" customClass="suggestion-phone" message="请授权填写手机号后继续下单" show="{{showAuthPhoneDialog}}" wx:if="{{showAuthPhoneDialog}}">
+            <view class="suggestion-phone-confirm flex-item flex-center relative" slot="confirm-button">去授权<auth-phone catch:deny="onConfirmAuthPhone" catch:error="onConfirmAuthPhone" catch:success="onConfirmAuthPhone" catchtap="onTapAuthUser" class="abs-full unvisible" extClass="abs-full unvisible" mpBridge="{{sqbBridge}}" style="width:100%"></auth-phone>
+            </view>
+        </smart-ui-dialog>
+        <smart-floating-bubble catch:close="onFloatingBubbleClose" data="{{floatingBubbleData}}" hideOnScroll="{{false}}" name="{{utils.i18n.t('结算页浮窗',i18nData)}}" sqbBridge="{{sqbBridge}}" wx:if="{{floatingBubbleVisible}}"></smart-floating-bubble>
+        <smart-ui-action-sheet catch:click-left-title="onCancelDeliveryFloor" catch:click-right-title="onConfirmDeliveryFloor" catch:close="onCancelDeliveryFloor" class="delivery-floor-list" customClass="flex-column" leftTitleClass="delivery-floor-left-title text-26" leftTitle="{{utils.i18n.t('取消',i18nData)}}" rightTitleClass="delivery-floor-right-title text-26" rightTitle="{{utils.i18n.t('确定',i18nData)}}" show="{{showDeliveryFloor}}" title="{{utils.i18n.t('告诉我们你所在的楼层',i18nData)}}" titleClass="text-32 px-40 color-black fw-500" zIndex="1000002" wx:if="{{showDeliveryFloor}}">
+            <scroll-view class="delivery-floor-list-scroll flex-column flex-item" scrollY="{{true}}">
+                <view class="ml-30 color-999 text-24">{{utils.i18n.t('配送上楼可能会产生附加费用，附加费展示在楼层后',i18nData)}}</view>
+                <view class="delivery-floor-list-content flex-row flex-wrap flex-center-x">
+                    <view catch:tap="onClickDeliveryFloor" class="rounded-12 text-28 color-black bg-f6 delivery-floor-list-wrap {{userDeliveryData[0].floorIndex===index?'selected':''}}" data-id="{{item.floor}}" data-index="{{index}}" wx:for="{{deliveryFloorData}}" wx:key="index">
+                        <text class="pr-16">{{utils.i18n.t(item.floorText,i18nData)}}</text>
+                        <smart-price price="{{utils.toYuan(item.fee)}}"></smart-price>
+                    </view>
+                </view>
+            </scroll-view>
+        </smart-ui-action-sheet>
+    </view>
+</smart-main-provider>

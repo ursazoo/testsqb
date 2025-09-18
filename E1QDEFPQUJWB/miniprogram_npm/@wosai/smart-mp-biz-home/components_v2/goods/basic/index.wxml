@@ -1,0 +1,58 @@
+<view class="custom-class {{customClass}} smart-goods-basic gap-16 overflow-hidden {{isPackage?'':'grid'}}">
+    <view class="mt-4 relative flex image-container {{imageContainer}}" wx:if="{{isShowImage&&goodsCover}}">
+        <smart-ui-image customClass="goods-item-image" height="{{goodsImgHeight}}" mask="{{info.out_of_stock||isPackage&&info.custom_out_of_stock}}" src="{{goodsCover}}" width="{{goodsImgWidth}}"></smart-ui-image>
+        <view class="goods-stock pl-10 pr-8 text-16 text-center" wx:if="{{isPackage&&!info.custom_out_of_stock&&info.remain_num&&info.remain_num<=10}}">{{utils.i18n.t( '仅剩{}份',i18nData,[info.remain_num] )}}</view>
+    </view>
+    <view class="info-container {{isPackage?'px-12 pb-16':'flex-1 flex flex-column'}} info-container-class {{infoContainerClass}}">
+        <view class="title text-30 fw-500 title-class {{titleClass}}">
+            <view class="flex-center-y title-content-wrap">
+                <smart-ui-tag round class="flex-shrink" customClass="title-tag-class must-tag px-10 {{titleTagClass}}" type="primary" wx:if="{{info.open_table_must_order}}">
+                    <text>{{utils.i18n.t('必点',i18nData)}}</text>
+                </smart-ui-tag>
+                <smart-ui-tag customClass="title-tag-class discount-tag {{titleTagClass}}" wx:if="{{info.__discount_tag}}">
+                    <text>{{utils.i18n.t(info.__discount_tag,i18nData)}}</text>
+                </smart-ui-tag>
+                <smart-ui-tag round customClass="title-tag-class brand-tag px-10 {{titleTagClass}}" type="primary" wx:if="{{info.brand_act}}">
+                    <text>{{utils.i18n.t('加购',i18nData)}}</text>
+                </smart-ui-tag>
+                <text class="ellipsis title-line-clamp text-30 title-content-class {{titleContentClass}}">{{info.name}}{{specsName&&isPackage?'('+specsName+')':''}}</text>
+            </view>
+        </view>
+        <view class="info flex info-class {{infoClass}}">
+            <view class="info-left mr-10 info-left-class flex-1 text-22 {{infoLeftClass}}">
+                <slot name="info-left" wx:if="{{useInfoLeftSlot}}"></slot>
+                <view wx:else>
+                    <view class="flex desc-content">
+                        <view catch:tap="onExpand" class="{{descClass}} {{utils.classNames( 'desc desc-class',{ellipsis:!isPackage,package:isPackage,expand:expand,deExpand:useExpand&&!expand} )}}" wx:if="{{goodsDesc}}">
+                            <smart-expand expandIcon bind:click="onExpand" class="desc-expand {{canExpand?'':'is-hide-expand'}}" customClass="expand-icon {{expand?'expand-active':'expand-deactive'}}" expand="{{expand}}" id="{{'desc-expand-'+goodsId}}" showText="{{false}}" wx:if="{{useExpand}}"></smart-expand>
+                            <text class="desc-text text-22" id="{{'desc-text-'+goodsId}}">{{utils.toEllipsis(goodsDesc,!expand&&isPackage&&14,false)}} </text>
+                        </view>
+                    </view>
+                    <view class="info-left-text discount-tag-color" wx:if="{{info.__discount_message||info.activity_name}}">{{info.__discount_message||info.activity_name}}</view>
+                    <view class="user-icons user-icons-class mt-8 flex {{userIconsClass}}" wx:if="{{info.user_icons&&info.user_icons.length}}">
+                        <view class="image-wrap" wx:for="{{info.user_icons}}" wx:for-item="user" wx:key="index">
+                            <smart-ui-image class="goods-user-icon" height="{{15}}" mode="aspectFill" round="50" src="{{user}}" useOss="{{false}}" width="{{15}}"></smart-ui-image>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="info-right info-right-class flex-1 flex flex-column flex-center flex-between {{infoRightClass}}">
+                <slot name="info-right" wx:if="{{useInfoRightSlot}}"></slot>
+                <view class="options-content options-class flex flex-row flex-center flex-1 w-full-100 {{info.attached_info||info.attach_info||info.remark?'flex-start':''}} {{optionsClass}}" wx:else>
+                    <view class="option-primary flex items-center text-22 color-666 flex-1 mr-10" wx:if="{{showGoodsNum}}">
+                        <view class="c-nowrap">x {{info.num||info.number}}</view>
+                        <view class="goods-return text-center" wx:if="{{info.return_number&&info.unit_type!==1}}">{{(isOrderDetail?info.number+info.return_number:info.number)+utils.i18n.t('退',i18nData)+info.return_number}}</view>
+                    </view>
+                    <view class="option-secondary flex-between w-full-100 flex-row {{!showPrice?'flex-right':''}} {{showPrice&&useCounter?'flex-center-y':''}}">
+                        <view class="price-container flex-row w-full-100 mr-10 price-container-class {{useCounter?'mr-30':'flex-right'}} {{priceContainerClass}}" wx:if="{{showPrice}}">
+                            <smart-price customClass="smart-price-class grid-flow-col" linePrice="{{info.linePrice&&(isOrderDetail?info.payPrice:info.price)!==info.linePrice?utils.toYuan(info.linePrice):''}}" price="{{utils.toYuan(isOrderDetail?info.payPrice:info.price||info.refund_amount)}}"></smart-price>
+                        </view>
+                        <smart-counter bind:focus="onClickNumberInput" bind:minus="onMinus" bind:plus="onPlus" catch:showToast="handleToastMessage" counterClass="goods-counter-class" forceShowMinusIcon="{{isRefundSubmit}}" input="{{input}}" isCounterTrigger="{{isCounterTrigger}}" isMaxDisabled="{{isMaxDisabled}}" isMinDisabled="{{isMinDisabled}}" max="{{isRefundSubmit?info.num||info.number:null}}" maxMessage="{{utils.i18n.t('仅可退#{max}份',i18nData)}}" type="{{counterType}}" value="{{isRefundSubmit?info.count:info.num||info.number||info.activity_number}}" wx:if="{{useCounter}}"></smart-counter>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="goods-item-remark color-black text-22" wx:if="{{info.remark}}">{{utils.i18n.t('备注',i18nData)}}:{{info.remark}}</view>
+    <slot name="order-status" wx:if="{{useOrderStatusSlot}}"></slot>
+</view>

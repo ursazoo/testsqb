@@ -1,0 +1,11 @@
+<scroll-view bind:scroll="onScroll" bind:scrolltolower="onScrollToLower" bindrefresherpulling="bindrefresherpulling" bindrefresherrefresh="bindrefresherrefresh" bounces="{{bounces}}" class="smart-main-theme-bg h-screen relative" enablePassive="{{enablePassive}}" enhanced="{{enhanced}}" lowerThreshold="{{lowerThreshold}}" refresherEnabled="{{refreshable}}" refresherTriggered="{{refresherTriggered}}" scrollIntoView="{{scrollIntoView}}" scrollY="{{scrollY}}" showScrollbar="{{showScrollbar}}" type="{{scrollType}}">
+    <view class="smart-main-theme-bg-content {{showTheme?'theme-content':''}} box-border custom-class {{customClass}}">
+        <slot name="header" wx:if="{{useNavSlot}}"></slot>
+        <smart-ui-nav-bar catch:click-left="onLeftClick" customClass="smart-main-theme-bg-nav-bar {{showTheme?'':'default-nav-bar'}} nav-class {{navClass}}" fixed="{{true}}" leftClass="smart-main-theme-bg-nav-bar-left" leftArrow="{{navLeftArrow}}" placeholder="{{true}}" safeAreaInsetTop="{{true}}" title="{{navBarTitle}}" titleClass="nav-title-class" zIndex="{{1000}}" wx:else>
+            <slot name="nav-left" slot="left"></slot>
+            <slot name="nav-title" slot="title"></slot>
+            <slot name="nav-right" slot="right"></slot>
+        </smart-ui-nav-bar>
+        <slot></slot>
+    </view>
+</scroll-view>

@@ -1,0 +1,23 @@
+<view class="navigation-bar {{extClass}}" wx:if="{{custom===false}}">
+    <view class="placeholder {{ios?'ios':'android'}}" style="padding-top:{{placeholderHeight}}px;visibility:hidden;"></view>
+    <view class="inner {{ios?'ios':'android'}}" style="width:{{innerWidth}}px;height:{{menuBB.height}}px;padding-top:{{menuBB.top}}px;padding-right:{{innerPadding}}px;padding-bottom:8px;color:{{color}};background:{{background}};background-color:{{backgroundColor}};">
+        <view class="left" style="width:{{innerPadding}}px">
+            <block wx:if="{{shouldShowHomeButton}}">
+                <view bindtap="goHome" class="btn btn_gohome {{btnHomeTheme}}" hoverClass="weui-active" style="width:{{menuBB.height-2}}px;height:{{menuBB.height-2}}px;" wx:if="{{showHomeButton}}">
+                    <view class="icon_home"></view>
+                </view>
+            </block>
+            <block wx:else>
+                <view bindtap="goBack" class="btn btn_goback" hoverClass="weui-active" wx:if="{{showBackButton}}">
+                    <view class="icon_back"></view>
+                </view>
+            </block>
+        </view>
+        <view class="center">
+            <text class="title" wx:if="{{title}}">{{title}}</text>
+            <view class="loading" style="display:{{loading?'inline-block':'none'}}">
+                <view class="weui-loading" style="width:{{size.width}}rpx;height:{{size.height}}rpx;"></view>
+            </view>
+        </view>
+    </view>
+</view>

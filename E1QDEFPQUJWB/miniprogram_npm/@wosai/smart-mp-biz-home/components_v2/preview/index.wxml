@@ -1,0 +1,7 @@
+<view class="preview-container" wx:if="{{isPreview}}">
+    <view class="icon"></view>
+    <text class="text">当前是预览模式，{{countDown}}后自动退出</text>
+    <view class="button-wrap">
+        <button appParameter="wechat" binderror="launchAppError" catch:tap="onTapExitPreview" class="button" openType="launchApp" style="width:100px">退出预览</button>
+    </view>
+</view>

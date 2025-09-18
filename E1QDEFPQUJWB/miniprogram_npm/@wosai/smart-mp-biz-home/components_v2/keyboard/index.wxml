@@ -1,0 +1,6 @@
+<view class="smart-keyboard">
+    <view catchtap="clickNumber" class="smart-keyboard__key flex-center" data-value="{{item}}" hoverClass="smart-keyboard__key-hover" hoverStayTime="100" wx:for="{{lists}}" wx:key="*this">{{item}}</view>
+    <view catchtap="clickDelete" class="smart-keyboard__key smart-keyboard__key-delete" hoverClass="smart-keyboard__key-hover" hoverStayTime="100">
+        <smart-ui-icon catch:click="clickDelete" color="var(--keyboard-delete-color, #000)" name="backspace" size="30" width="40"></smart-ui-icon>
+    </view>
+</view>

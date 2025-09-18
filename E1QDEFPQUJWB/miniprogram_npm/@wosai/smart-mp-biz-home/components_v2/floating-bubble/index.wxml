@@ -1,0 +1,10 @@
+<view class="floating-bubble" style="top:{{top}}px" wx:if="{{data&&data.pic&&visible}}">
+    <view animation="{{animationData}}" bindtouchStart="onMoveStart" bindtouchstart="onMoveStart" catchtouchMove="onMove" catchtouchmove="onMove" class="floating-bubble-content">
+        <view class="floating-bubble-icon">
+            <view catch:tap="onClick">
+                <smart-ui-image height="91px" src="{{data.pic}}" width="82px"></smart-ui-image>
+            </view>
+            <smart-ui-icon catch:click="onClose" customClass="sqb-icon-own" name="close-circle" size="{{16}}" width="{{16}}"></smart-ui-icon>
+        </view>
+    </view>
+</view>

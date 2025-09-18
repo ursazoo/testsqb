@@ -1,0 +1,47 @@
+<view catch:tap="goStore" change:prop="{{modules.onCollapsingCard}}" class="smart-store-card box-border pd-30 bg-white rounded-12 flex-row custom-class {{customClass}} {{isWeixin?'wechat':'alipay'}}" prop="{{propValue}}" style="{{customStyle}}">
+    <view class="store-pic mr-16 rounded-10 overflow-hidden relative">
+        <view class="store-pic-wrap w-full-100 h-full-100" style="{{isDefaultCoverPic?'filter: blur(2px)':''}}">
+            <image class="store-pic-img flex-shrink w-full-100 h-full-100" src="{{cover||DEFAULT_STORE_IMAGE}}"></image>
+        </view>
+        <text class="store-pic-label color-white text-center" wx:if="{{isDefaultCoverPic}}">{{store.industry}}</text>
+        <view class="mask z-1">
+            <slot name="cover"></slot>
+        </view>
+    </view>
+    <view class="store-detail flex-column flex-item overflow-hidden relative">
+        <view class="flex flex-between">
+            <view class="store-name ellipsis color-black text-30 fw-500">{{store.storeName}}</view>
+            <view class="store-distance text-22 color-666">{{distance}}</view>
+        </view>
+        <view class="store-status flex">
+            <smart-ui-tag customClass="store-tag store-status-business {{store.businessStatusTag.status===2?'store-status-business--reserved':''}}" wx:if="{{store.businessStatusTag.status}}">
+                <view class="store-status-business__reserve" wx:if="{{store.businessStatusTag.status===2}}">接受预订</view>
+                <view class="store-status-business__status {{modules.BUSINESS_STATUS_TAG(store.businessStatusTag.status)}}">{{store.businessStatusTag.tagName}}</view>
+            </smart-ui-tag>
+            <smart-ui-tag customClass="store-tag {{modules.TAKEOUT_STATUS_ENUM(store.takeoutStatus).class}}" wx:elif="{{modules.TAKEOUT_STATUS_ENUM(store.takeoutStatus).value}}">{{modules.TAKEOUT_STATUS_ENUM(store.takeoutStatus).value}}</smart-ui-tag>
+        </view>
+        <view class="store-discount flex-row relative" style="opacity:{{tagShow?1:0}}" wx:if="{{hasSingleActivity||hasSecondActivity||tags.length||activityMessages}}">
+            <view class="store-discount__left {{'sd-'+store.storeId}} flex-item" style="height:{{bulletinExpand?'auto':tagHeight}};overflow:hidden">
+                <view class="discount-tags {{'dt-'+store.storeId}} flex-row flex-wrap">
+                    <block wx:for="{{tags}}" wx:key="index">
+                        <smart-ui-tag class="store-discount__btn" customClass="store-tag store-discount__plain " wx:if="{{item.type==='primary'}}">{{item.value}}</smart-ui-tag>
+                        <smart-ui-tag class="store-discount__btn" customClass="store-tag store-discount__combos" wx:elif="{{item.type==='combo'}}">
+                            <view class="store-discount__combo" wx:for="{{item.value}}" wx:for-item="tmp" wx:key="index">{{tmp}}</view>
+                        </smart-ui-tag>
+                        <smart-ui-tag class="store-discount__btn" customClass="store-tag {{item.color?'store-discount__color':'store-discount__text'}}" wx:else>{{item.value||item}}</smart-ui-tag>
+                    </block>
+                </view>
+                <view class="store-activity flex-row flex-wrap" wx:if="{{activityMessages}}">
+                    <smart-ui-tag customClass="store-tag store-activity__item flex-center" wx:for="{{activityMessages}}" wx:key="index">
+                        <smart-ui-image customClass="store-activity__item__icon" src="{{isWeixin?WECHAT_ICON:ALIPAY_ICON}}" useOss="{{false}}"></smart-ui-image>{{item}}</smart-ui-tag>
+                </view>
+            </view>
+            <view catch:tap="toggleBulletinExpand" class="store-discount__right text-right w-full-100 h-full-100" wx:if="{{bulletinExpandShow}}">
+                <smart-ui-icon color="#999" name="arrow" rotate="{{bulletinExpand?90:-90}}" size="11" width="11"></smart-ui-icon>
+            </view>
+        </view>
+        <view style="height:max-content">
+            <slot name="detail"></slot>
+        </view>
+    </view>
+</view>

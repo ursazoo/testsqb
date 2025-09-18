@@ -1,0 +1,1 @@
+require("../../../mor.i.home.js"),(wx.mor_modules_c_home_1_8_0=wx.mor_modules_c_home_1_8_0||[]).push([[4394],{p5Dl:function(o,e,t,r){(0,t("at1o").H)({externalClasses:["custom-class"],properties:{dot:Boolean,info:null,color:String,fontSize:String,customStyle:String}})}},function(o){o.O(0,[482],(function(){return e="p5Dl",o(o.s=e);var e}));o.O()}]);

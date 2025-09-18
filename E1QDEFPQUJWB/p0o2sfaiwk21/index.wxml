@@ -1,0 +1,5 @@
+<bridge-navbar custom="{{true}}" mpBridge="{{mpBridge}}" title="点单首页"></bridge-navbar>
+<view style="height:calc(100vh - {{navbarHeight||0}}px );">
+    <page-component mpBridge="{{mpBridge}}" query="{{query}}"></page-component>
+</view>
+<privacy-confirm mpBridge="{{mpBridge}}"></privacy-confirm>

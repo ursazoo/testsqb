@@ -1,0 +1,1 @@
+var PRESETS = ['error','search','default','network','goods','discount'];function imageUrl(image){if (PRESETS.indexOf(image) !== -1){return('https://smart-static.wosaimg.com/themes/empty-image-' + image + '.webp')};return(image)};module.exports = ({imageUrl:imageUrl,});

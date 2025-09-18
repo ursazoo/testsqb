@@ -1,0 +1,1 @@
+::-webkit-scrollbar{color:transparent;height:0;width:0}.home-page{height:100vh;position:fixed;width:100vw}.home-page-main{flex:1;overflow-y:scroll}

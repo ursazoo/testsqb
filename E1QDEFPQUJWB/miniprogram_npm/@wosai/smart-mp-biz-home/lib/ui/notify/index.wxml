@@ -1,0 +1,6 @@
+<smart-transition bind:tap="onTap" customClass="smart-notify__container {{customClass}} custom-class" customStyle="{{computed.rootStyle( {zIndex:zIndex,top:top} )}}" name="slide-down" show="{{show}}">
+    <view class="smart-notify smart-notify--{{type}}" style="{{computed.notifyStyle( {background:background,color:color} )}}">
+        <view style="height:{{statusBarHeight}}px" wx:if="{{safeAreaInsetTop}}"></view>
+        <text>{{message}}</text>
+    </view>
+</smart-transition>

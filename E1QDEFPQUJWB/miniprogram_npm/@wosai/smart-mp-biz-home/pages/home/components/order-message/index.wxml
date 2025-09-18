@@ -1,0 +1,30 @@
+<view class="order order-message-comp custom-class {{customClass}} {{lang}}" id="order-message-container">
+    <view catch:tap="toOrderDetail" class="{{utils.classNames('message-wrap')}}" style="top:calc({{headStyles.height}} + 10px)">
+        <view class="message-box">
+            <view class="filter"></view>
+            <view catch:tap="close" class="message-close">
+                <image class="message-close__img" src="https://smart-static.wosaimg.com/99zhe/icon/close_order_message.png"></image>
+            </view>
+            <view class="flex-row flex-center-y">
+                <view class="message-bell-wrap flex-row flex-center">
+                    <image class="message-bell" src="https://smart-static.wosaimg.com/emenu/message_bell.svg"></image>
+                </view>
+                <view class="message-content flex-item">
+                    <view class="flex-row flex-center-y">
+                        <view class="flex-row flex-center-y">
+                            <text>{{utils.i18n.t('取单号',i18nData)}}：</text>
+                            <text class="order-num">{{order.order_seq}}</text>
+                        </view>
+                        <view class="order-status">
+                            <text class="line"></text>{{utils.i18n.t('商家已接单',i18nData)}}</view>
+                    </view>
+                    <view class="order-goods flex-row flex-center-y">
+                        <view class="table_no" wx:if="{{order.table_no}}">{{utils.i18n.t('桌号',i18nData)+order.table_no}}</view>
+                        <view class="flex-item ellipsis">{{goodsName}}{{goodsCount>1?utils.i18n.t( '等{}件商品',i18nData,[goodsCount] ):''}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="message-triangle"></view>
+    </view>
+</view>

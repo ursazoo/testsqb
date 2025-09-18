@@ -1,0 +1,22 @@
+<smart-ui-dialog useSlot customClass="custom-class {{customClass}} dialog-user-counter-class {{dialogUserCounterClass}} {{lang}}" id="user-counter-dialog" show="{{show}}" showConfirmButton="{{false}}">
+    <view class="user-count-comp-wrap">
+        <view class="select-key-number-content">
+            <view class="user-count-title">
+                <view>{{utils.i18n.t('客官, 您几位?',i18nData)}}</view>
+                <view class="table-num" wx:if="{{tableName}}">{{utils.i18n.t('桌号',i18nData)}}: {{tableName}}</view>
+            </view>
+            <view class="user-count-select-key-wrap grid">
+                <view catchtap="{{editMode&&item.key==='more'?'':'clickKeyNumber'}}" class="key-item {{utils.classNames( {keyItemSelected:item.key===count&&!editMode} )}}" data-key="{{item.key}}" wx:for="{{nums}}">
+                    <view wx:if="{{item.key!=='more'||!editMode}}">{{utils.i18n.t(item.name,i18nData)}}</view>
+                    <view wx:if="{{item.key===count&&!editMode}}"></view>
+                    <view class="enter-count-input" wx:if="{{editMode&&item.key==='more'}}">
+                        <view class="cursor-wrap">{{count}}</view>
+                    </view>
+                </view>
+            </view>
+            <view catchtap="submitClick" class="user-count-submit-wrap">{{utils.i18n.t(btnText,i18nData)}}</view>
+            <view catchtap="cancelClick" class="user-count-cancel" wx:if="{{canClose}}">{{utils.i18n.t('取消',i18nData)}}</view>
+        </view>
+    </view>
+</smart-ui-dialog>
+<keyboard catch:delete="onDelete" catch:inputVal="onInput" customStyle="height:400rpx" wx:if="{{editMode}}"></keyboard>

@@ -1,0 +1,34 @@
+<x-dialog visible="{{visible}}">
+    <view class="coupon-rule-dialog custom-class" style="{{themeStyle}}">
+        <view class="coupon-rule-dialog__title">使用规则</view>
+        <scroll-view scrollY class="coupon-rule-dialog__scroll-view">
+            <view class="coupon-rule-dialog__content">
+                <view>优惠券：</view>
+                <view>{{dialog.bizTypeFormatted}}</view>
+                <block wx:if="{{dialog.canUseStores}}">
+                    <view>可用门店：</view>
+                    <view>{{dialog.canUseStores||'-'}}</view>
+                </block>
+                <block wx:if="{{dialog.canUseGoods}}">
+                    <view wx:if="{{dialog.isEffectiveSkuList===false}}">不参与商品：</view>
+                    <view wx:elif="{{dialog.bizType===2}}">抵用商品：</view>
+                    <view wx:else>适用商品：</view>
+                    <view>{{dialog.canUseGoods}}</view>
+                </block>
+                <block wx:if="{{dialog.effectiveOrderTypesFormatted}}">
+                    <view>适用场景：</view>
+                    <view>{{dialog.effectiveOrderTypesFormatted||'-'}}</view>
+                </block>
+                <block wx:if="{{dialog.availableCycle}}">
+                    <view>可用周期：</view>
+                    <view>{{dialog.availableCycle}}</view>
+                </block>
+                <block wx:if="{{dialog.availableCount}}">
+                    <view>可用数量：</view>
+                    <view>{{dialog.availableCount}}</view>
+                </block>
+            </view>
+        </scroll-view>
+        <view bindtap="onClose" class="coupon-rule-dialog__button">我知道了</view>
+    </view>
+</x-dialog>

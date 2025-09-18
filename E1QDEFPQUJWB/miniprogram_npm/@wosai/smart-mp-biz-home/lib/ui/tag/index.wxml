@@ -1,0 +1,8 @@
+<view class="{{utils.bem( 'tag',[ type,size,{mark:mark,plain:plain,round:round} ] )}} custom-class {{customClass}}" style="{{computed.rootStyle( {plain:plain,bgColor:bgColor,textColor:textColor,fontSize:fontSize,radius:radius,border:border,width:width,height:height} )}}">
+    <smart-image class="{{utils.bem('tag__image')}}" fit="contain" src="{{src}}" wx:if="{{type==='image'||src}}"></smart-image>
+    <block wx:else>
+        <smart-icon customClass="icon-class {{iconClass}}" customStyle="{{iconCustomStyle}}" name="{{icon}}" wx:if="{{icon}}"></smart-icon>
+        <slot></slot>
+        <view class="after" wx:if="{{dot}}"></view>
+    </block>
+</view>

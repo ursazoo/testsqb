@@ -1,0 +1,1 @@
+.auth-outer-nobordered,.auth-outer-nobordered::after{border:none;border-radius:0}

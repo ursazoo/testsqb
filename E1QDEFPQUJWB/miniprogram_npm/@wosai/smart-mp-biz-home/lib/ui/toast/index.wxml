@@ -1,0 +1,14 @@
+<smart-overlay customStyle="{{mask?'':'background-color: transparent;'}}" show="{{show}}" zIndex="{{zIndex}}" wx:if="{{mask||forbidClick}}"></smart-overlay>
+<smart-transition customClass="smart-toast__container" customStyle="z-index: {{zIndex}}" show="{{show}}">
+    <view catch:touchmove="noop" class="smart-toast smart-toast--{{type==='text'||type==='html'?'text':'icon'}} smart-toast--{{position}}">
+        <text wx:if="{{type==='text'}}">{{message}}</text>
+        <rich-text nodes="{{message}}" wx:elif="{{type==='html'}}"></rich-text>
+        <block wx:else>
+            <smart-loading color="white" customClass="smart-toast__loading" type="{{loadingType}}" wx:if="{{type==='loading'}}"></smart-loading>
+            <view class="smart-toast__sqb-loading" wx:if="{{type==='sqbLoading'}}"></view>
+            <smart-icon class="smart-toast__icon" name="{{type}}" wx:else></smart-icon>
+            <text class="smart-toast__text" wx:if="{{message}}">{{message}}</text>
+        </block>
+        <slot></slot>
+    </view>
+</smart-transition>

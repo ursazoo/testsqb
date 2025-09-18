@@ -1,0 +1,4 @@
+<view class="goods-item__sales" wx:if="{{info.hot_sale&&(info.hot_sale_seq<=ranking||info.sale_count>0)}}">
+    <smart-tag-sales-rank disabled="{{!isOnSale||info.out_of_stock}}" hotSaleRankingText="{{utils.i18n.t( utils.transTempToStr(hotSaleRankingText,'{}'),i18nData,[info.hot_sale_seq] )}}" hotSaleSeqTagType="{{hotSaleSeqTagType}}" rankSeq="{{info.hot_sale_seq}}" wx:if="{{info.hot_sale_seq<=ranking}}"></smart-tag-sales-rank>
+    <smart-ui-info customClass="goods-item__sales-count {{utils.classNames( {grayscale:!isOnSale||info.out_of_stock} )}}" info="{{utils.i18n.t('销量',i18nData)}}: {{info.sale_count||0}}" wx:if="{{info.sale_count>0}}"></smart-ui-info>
+</view>

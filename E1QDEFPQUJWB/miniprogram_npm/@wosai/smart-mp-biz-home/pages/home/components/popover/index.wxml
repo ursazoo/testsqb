@@ -1,0 +1,10 @@
+<smart-ui-overlay catch:onClick="onClick" catch:onClose="onClose" customClass="flex flex-center" show="{{showPopup}}" zIndex="1099" wx:if="{{content}}">
+    <view class="block">
+        <view class="flex flex-right mb-20">
+            <view catch:tap="onClose" class="ad-close"></view>
+        </view>
+        <view catch:tap="onClickPopup" class="ad-content">
+            <image class="ad-image" defaultImage="" mode="aspectFit" src="{{content.image}}"></image>
+        </view>
+    </view>
+</smart-ui-overlay>

@@ -1,0 +1,66 @@
+<view class="page-address smart-page theme-style bg-f6 h-full" style="{{computed.toCSSVars(theme.style)}}">
+    <smart-main-provider fullHeight id="main-provider" theme="theme-style">
+        <smart-i18n-provider id="smart-i18n-provider" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}">
+            <smart-full-loading errors="{{loadingErrors}}" show="{{loading}}" sqbBridge="{{sqbBridge}}"></smart-full-loading>
+            <view class="address-container bg-f6 pt-30">
+                <form bind:submit="onSubmit">
+                    <view class="w-auto bg-white mx-20 rounded-12 overflow-hidden">
+                        <smart-ui-cell center customClass="pd-30" title="{{utils.i18n.t('联系人',i18nData)}}" titleClass="color-black text-30">
+                            <input class="text-30 color-black block pl-0" disabled="{{disabled}}" maxlength="10" name="userName" placeholder="{{utils.i18n.t('请填写联系人姓名',i18nData)}}" placeholderClass="text-30 color-ccc" type="text" value="{{currentAddress.userName||''}}"></input>
+                        </smart-ui-cell>
+                        <smart-ui-divider customClass="divider-class"></smart-ui-divider>
+                        <smart-ui-cell center class="gender" customClass="pd-30 text-32 color-black" name="gender" valueClass="flex-row flex-right">
+                            <view class="flex-row gender-item flex-center-y color-black" wx:for="{{GENDERS}}" wx:key="value">
+                                <view catch:tap="onSelectedGender" class="radio-wrap mr-20" data-value="{{item.value}}">
+                                    <smart-ui-icon class="checked-radio" customClass="checked-radio" name="tick" wx:if="{{gender===item.value}}"></smart-ui-icon>
+                                    <view class="radio" wx:else></view>
+                                </view>
+                                <text class="text">{{item.name}}</text>
+                            </view>
+                        </smart-ui-cell>
+                        <smart-ui-divider customClass="divider-class"></smart-ui-divider>
+                        <smart-ui-cell center customClass="pd-30 text-30 color-black" title="{{utils.i18n.t('手机号',i18nData)}}">
+                            <input controlled bindinput="onInputPhone" class="text-30 color-black block pl-0" name="cellphone" placeholder="{{utils.i18n.t('请填写联系人手机号',i18nData)}}" placeholderClass="text-30 color-ccc" type="number" value="{{phone}}"></input>
+                        </smart-ui-cell>
+                        <block wx:if="{{!isOnlySchool}}">
+                            <smart-ui-divider customClass="divider-class"></smart-ui-divider>
+                            <smart-ui-cell center isLink catch:click="onChooseAddress" customClass="pd-30" iconRotate="180" rightIconClass="choose-address" title="{{utils.i18n.t('地址',i18nData)}}" titleClass="text-30 color-black" value="{{location.name||currentAddress.address||utils.i18n.t('请选择收货地址',i18nData)}}" valueClass="text-30 choose-address-value"></smart-ui-cell>
+                        </block>
+                        <block wx:if="{{(currentAddress.type===1||currentAddress.type===undefined)&&isInCampus}}">
+                            <smart-ui-divider customClass="divider-class"></smart-ui-divider>
+                            <smart-ui-cell center catch:click="onChooseAddress" customClass="pd-30" data-jump="{{false}}" iconRotate="180" isLink="{{isOnlySchool}}" rightIconClass="choose-address" title="{{utils.i18n.t('选择区域',i18nData)}}" titleClass="text-30 color-black" value="{{currentAddress.campusName||utils.i18n.t('请选择所在学校',i18nData)}}" valueClass="text-30 choose-address-value"></smart-ui-cell>
+                            <smart-ui-divider customClass="divider-class"></smart-ui-divider>
+                            <smart-ui-cell center catch:click="{{useStructuredAddress?'onSelectstructAddress':''}}" customClass="pd-30" iconRotate="180" isLink="{{useStructuredAddress}}" rightIconClass="choose-address" title="{{utils.i18n.t('选择楼栋',i18nData)}}" titleClass="text-30 color-black" valueClass="text-30 choose-address-value">
+                                <view class="text-30 {{addressName?'color-black':'color-ccc'}}" wx:if="{{useStructuredAddress}}">{{addressName?area+','+addressName:'请选择楼栋'}}</view>
+                                <input bindinput="onBuildingNumber" class="text-30 color-black block pl-0" maxlength="20" name="buildingNumber" placeholder="{{utils.i18n.t('请填写宿舍楼/教学楼号',i18nData)}}" placeholderClass="color-ccc text-30" showCount="{{false}}" value="{{schoolInfoMap['buildingNumber'+currentAddress.campusId]||''}}" wx:else></input>
+                            </smart-ui-cell>
+                            <smart-ui-divider customClass="divider-class" wx:if="{{displayHouseNumber}}"></smart-ui-divider>
+                            <smart-ui-cell center customClass="pd-30" title="{{utils.i18n.t('门牌号',i18nData)}}" titleClass="text-30 color-black" valueClass="text-30 color-black" wx:if="{{displayHouseNumber}}">
+                                <input bindinput="onHouseNumber" class="text-30 color-black block pl-0" maxlength="20" name="houseNumber" placeholder="{{utils.i18n.t('详细地址,例:1号2003室',i18nData)}}" placeholderClass="text-30 color-ccc" showCount="{{false}}" value="{{schoolInfoMap['houseNumber'+currentAddress.campusId]||''}}"></input>
+                            </smart-ui-cell>
+                        </block>
+                        <block wx:elif="{{!isMerchantAddress}}">
+                            <smart-ui-divider customClass="divider-class"></smart-ui-divider>
+                            <smart-ui-cell center customClass="pd-30" title="{{utils.i18n.t('门牌号',i18nData)}}" titleClass="text-30 color-black">
+                                <input class="color-black text-30 block pl-0" maxlength="20" name="houseNumber" placeholder="{{utils.i18n.t('详细地址,例:1号2003室',i18nData)}}" placeholderClass="text-30 color-ccc" showCount="{{false}}" value="{{currentAddress.houseNumber||''}}"></input>
+                            </smart-ui-cell>
+                        </block>
+                    </view>
+                    <smart-ui-button class="w-full" customClass="save" formType="submit" hoverClass="pointer">{{utils.i18n.t('保存',i18nData)}}</smart-ui-button>
+                    <smart-ui-button catch:click="onDel" class="w-full" customClass="delete" wx:if="{{isEdit}}">{{utils.i18n.t('删除',i18nData)}}</smart-ui-button>
+                </form>
+            </view>
+            <smart-ui-dialog showCancelButton showConfirmButton cancelButtonClass="suggestion-phone-cancel" cancelButtonText="{{utils.i18n.t('取消',i18nData)}}" catch:close="onCancel" catch:confirm="onConfirm" confirmButtonClass="suggestion-phone-confirm" confirmButtonText="{{utils.i18n.t('确定',i18nData)}}" customClass="suggestion-phone" message="{{utils.i18n.t('确认删除该收货地址吗?',i18nData)}}" show="{{isConfirm}}"></smart-ui-dialog>
+            <smart-ui-action-sheet catch:click-right-title="onEnsureStructuredAddress" catch:close="onCloseStructuredAddress" customClass="address-action-sheet-class" rightTitleClass="text-26 address-action-sheet-right-title-class" rightTitle="{{utils.i18n.t('确定',i18nData)}}" show="{{showStructuredAddress}}" title="{{utils.i18n.t('请选择楼栋',i18nData)}}" titleClass="px-30 text-32" zIndex="1000002">
+                <scroll-view class="scroll flex-item px-30 box-border text-28" scrollY="{{true}}">
+                    <view class="mb-18" wx:for="{{campusAddresses}}" wx:for-index="areaListIndex" wx:for-item="areaListItem" wx:key="index">
+                        <view class="text-26 color-666 mb-24 font-regular">{{areaListItem.area}}</view>
+                        <view class="flex-row flex-wrap">
+                            <view catch:tap="onSelectedArea" class="area-item ellipsis {{item.name.length<6?'limit-6':''}} {{( selectedCode||areaListIndex===0&&areaListItem.buildings[0]['code'] )===item.code?'area-item-selected':''}}" data-area="{{areaListItem.area}}" data-code="{{item.code}}" data-name="{{item.name}}" wx:for="{{areaListItem.buildings}}" wx:key="code">{{item.name}}</view>
+                        </view>
+                    </view>
+                </scroll-view>
+            </smart-ui-action-sheet>
+        </smart-i18n-provider>
+    </smart-main-provider>
+</view>

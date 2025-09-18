@@ -1,0 +1,2 @@
+<jinyi-pay catchcancel="onJinYiPayCancel" catchfail="onJinYiPayFail" catchsuccess="onJinYiPaySuccess" mpBridge="{{mpBridge}}" paymentParams="{{paymentParams}}" visible="{{visibleJinYiPay}}"></jinyi-pay>
+<lexin-pay catchcancel="onLeXinPayCancel" catchfail="onLeXinPayFail" catchsuccess="onLeXinPaySuccess" mpBridge="{{mpBridge}}" paymentParams="{{paymentParams}}" phone="{{leXinPayParams.phone}}" visible="{{visibleLeXinPay}}"></lexin-pay>

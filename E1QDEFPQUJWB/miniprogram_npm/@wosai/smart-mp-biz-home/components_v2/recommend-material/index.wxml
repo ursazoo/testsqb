@@ -1,0 +1,13 @@
+<view class="recommend-material-wrap">
+    <view class="pl-30 py-18 mb-20 custom-class recommend-materials {{customClass}}">
+        <view class="flex flex-center w-full-100">
+            <view class="recommend-materials-cover mr-30"></view>
+            <view class="ml-26 materials-container flex-row">
+                <view catchtap="onSelectMaterial" class="recommend-material-content bg-white text-22 color-black flex-row flex-center {{tmp.selected?'selected':''}}" data-id="{{tmp.id}}" data-material="{{tmp}}" data-material-index="{{index}}" data-record-id="{{record.id}}" wx:for="{{record.recommend_materials}}" wx:for-item="tmp" wx:key="id">
+                    <view class="ellipsis mr-8">{{tmp.name}}</view>
+                    <smart-price customClass="recommend-material-price" price="{{utils.toYuan(tmp.price)}}"></smart-price>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

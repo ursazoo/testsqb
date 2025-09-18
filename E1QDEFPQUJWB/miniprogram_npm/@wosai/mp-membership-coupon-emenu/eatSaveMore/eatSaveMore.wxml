@@ -1,0 +1,21 @@
+<view bindtap="onEatSaveMore" class="eat-save-more">
+    <block wx:if="{{userAllActiveEatSaveMoreCard}}">
+        <view class="eat-save-more-title">
+            <view class="eat-save-more-title-text">越吃越优惠卡</view>
+            <view class="eat-save-more-title-desc">已累计消费{{userAllActiveEatSaveMoreCard.payTimesNow}}次<block wx:if="{{currentDiscount}}">
+                    <view>, 每次消费</view>
+                    <view class="eat-save-more-title-desc-text">享{{currentDiscount}}折</view>
+                </block>
+            </view>
+        </view>
+        <view class="eat-save-more-only-wechat">*仅微信支付有效</view>
+    </block>
+    <block wx:elif="{{maxPayTimesEatSaveMoreRules}}">
+        <view class="eat-save-more-title">
+            <view class="eat-save-more-title-text">越吃越优惠卡</view>
+            <view class="eat-save-more-title-desc">每笔最高消费<view class="eat-save-more-title-desc-text">享{{maxPayTimesEatSaveMoreRules.discountFormatted}}折</view>
+            </view>
+        </view>
+        <view class="eat-save-more-button">立即领卡</view>
+    </block>
+</view>

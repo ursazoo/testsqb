@@ -1,0 +1,17 @@
+<view class="smart-page page-remark theme-style bg-f6 h-full-100 flex flex-column px-30" style="{{computed.toCSSVars(theme.style)}}">
+    <smart-main-provider fullHeight customClass="h-full-100" id="main-provider" theme="theme-style">
+        <smart-i18n-provider id="smart-i18n-provider" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}">
+            <view class="content-wrap rounded-12 pd-20 mt-20">
+                <textarea bindinput="bindinput" class="w-f100 h-full text-28 color-black" maxlength="50" placeholder="{{utils.i18n.t('请输入备注要求，最多50个字',i18nData)}}" placeholderClass="text-28 color-999" showConfirmBar="true" showCount="{{false}}" value="{{remark}}"></textarea>
+                <view class="tip color-ccc text-24">{{remark.length}}/50</view>
+            </view>
+            <view wx:if="{{itemLists.length}}">
+                <view class="color-666 mt-30 mb-16 text-26">{{utils.i18n.t('快捷标签',i18nData)}}</view>
+                <view class="history-wrap">
+                    <view catch:tap="clickHistoryItem" class="history-content rounded-12 text-26 mb-16 ellipsis" data-index="{{index}}" hoverClass="hover-class-default" hoverStayTime="50" wx:for="{{itemLists}}" wx:key="index">{{item}}</view>
+                </view>
+            </view>
+            <smart-ui-button catch:click="submitRemark" customClass="remark-save text-32 fw-500">{{utils.i18n.t('保存',i18nData)}}</smart-ui-button>
+        </smart-i18n-provider>
+    </smart-main-provider>
+</view>

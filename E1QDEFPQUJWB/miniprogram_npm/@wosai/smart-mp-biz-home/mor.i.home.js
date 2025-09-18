@@ -1,0 +1,1 @@
+require("./mor.r.home.js"),require("./mor.v.home.js"),require("./mor.c.home.js");

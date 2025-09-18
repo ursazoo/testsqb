@@ -1,0 +1,50 @@
+<i18n-provider id="provider-stores-main" mpBridge="{{mpBridge}}">
+    <view class="stores flex-item">
+        <open-setting catch:authorizeChange="onAuthorizeChange" catch:close="onCloseOpenSetting" scene="{{openSettingScene}}" show="{{showOpenSetting}}" sqbBridge="{{sqbBridge}}" wx:if="{{$appInfo.appId!==MY_CAMPUS_APP_ID}}"></open-setting>
+        <view class="stores-header {{scrollTop>10?'scrolled':''}}" style="padding-top:{{menuButtonTop}}PX;height:{{navHeight}}PX;">
+            <text>{{utils.i18n.t(title,i18nData)}}</text>
+            <view class="share-btn"></view>
+        </view>
+        <scroll-view bindrefresherrefresh="onRefresh" bindscrolltolower="onReachBottom" class="stores-scrollview" onScrollToLower="onReachBottom" refresherEnabled="{{isWechat}}" refresherTriggered="{{isTriggered}}" scrollY="{{true}}" style="padding-top:{{navHeight}}PX;">
+            <view class="schoolyard-card">
+                <campus-banner catch:click="goCampusHome" customStyle="margin-bottom:24rpx;" data="{{item}}" pure="{{true}}" wx:for="{{nearByCampus}}" wx:key="id"></campus-banner>
+            </view>
+            <view class="quick-comment-wrap" wx:if="{{isShowComment}}">
+                <view catch:tap="goComment" class="quick-comment flex-row flex-between">
+                    <text class="comment-tip">{{utils.i18n.t('对商家或菜品不满意，点击这里反馈意见',i18nData)}}</text>
+                    <view class="flex-row flex-between flex-center-y">
+                        <image alt="" class="edit-icon-img" src="https://smart-static.wosaimg.com/emenu/home_complain_icon.png"></image>
+                        <text class="comment-text">{{utils.i18n.t('去反馈',i18nData)}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="store-list-box">
+                <view class="store-list-header">
+                    <text class="flex-item">{{utils.i18n.t('附近的店',i18nData)}}</text>
+                    <view catch:tap="onSortSwitch" class="common-btn {{currSortKey===item.key?'active':''}}" data-sort="{{item}}" hoverClass="pointer" wx:for="{{SORT_TYPES}}" wx:key="key">
+                        <text>{{utils.i18n.t(item.name,i18nData)}}</text>
+                    </view>
+                </view>
+                <block wx:if="{{loading}}"></block>
+                <view class="image-holder" wx:elif="{{!stores.length}}">
+                    <image class="empty-pic" mode="aspectFit" src="{{DEFAULT_IMG_BASE64}}"></image>
+                    <view class="empty-text center">{{utils.i18n.t(EMPTY_TEXT,i18nData)}}</view>
+                </view>
+                <view class="store-list">
+                    <smart-store-item catch:click="goStore" customStyle="margin-bottom: 16rpx;" geoInfo="{{location}}" sqbBridge="{{sqbBridge}}" store="{{item}}" wx:for="{{stores}}" wx:key="id"></smart-store-item>
+                </view>
+                <view class="footer flex-row flex-middle flex-center-x">
+                    <view class="flex-item finished" wx:if="{{finished}}">{{utils.i18n.t(finishedText,i18nData)}}</view>
+                    <view class="flicker" wx:else>
+                        <view class="point"></view>
+                        <view class="point"></view>
+                        <view class="point"></view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+        <view catch:tap="onClickBookmark" class="bookmark {{isWechat?'WEAPP':'ALIPAY'}}" style="margin-top:{{navHeight+'PX'}}" wx:if="{{showBookmark&&isLoaded}}">
+            <text>{{utils.i18n.t(BOOKMARK_TEXT,i18nData)}}</text>
+        </view>
+    </view>
+</i18n-provider>

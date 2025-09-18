@@ -1,0 +1,6 @@
+<view class="mk--dialog-wrapper {{visible?'mk--dialog-wrapper-visible':''}}">
+    <view bindtap="onClose" catch:touchmove="catchTouchMove" class="mk--dialog-mask"></view>
+    <view class="mk--dialog-content mk--dialog-{{dialogType||'center'}} {{visible?'mk--dialog-content-visible':''}}" style="background:{{background}}">
+        <slot></slot>
+    </view>
+</view>

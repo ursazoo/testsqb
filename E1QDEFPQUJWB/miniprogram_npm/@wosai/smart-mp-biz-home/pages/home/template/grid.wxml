@@ -1,0 +1,35 @@
+<view class="body good-wrap">
+    <scroll-view enableFlex enablePassive enhanced fastDeceleration scrollWithAnimation scrollX class="categories-scroll-view category-wrap flex flex-row sticky px-30 box-border" scrollIntoView="{{categoryScrollIntoView}}" scrollLeft="{{categoryScrollLeft}}" showScrollbar="{{false}}" style="{{utils.toStyle(categoryWrapStyle)}}">
+        <view bindtap="{{home.onTapCategory}}" class="{{utils.classNames('text-28 color-999 flex-row flex-center-y category-item')}}" data-category-id="{{item.id}}" id="{{'menu-cid-'+item.id}}" index="{{index}}" wx:for="{{categories}}" wx:key="id">
+            <smart-ui-image asBackground customClass="category-item-icon mr-8 {{'category-icon-'+item.id}}" height="{{14}}" width="{{14}}" wx:if="{{SPECIAL_CATEGORIES[item.id]}}"></smart-ui-image>
+            <view class="category-name-text">{{SPECIAL_CATEGORIES[item.id].name||item.shortName||item.name}}</view>
+            <smart-badge customClass="grid-category-item-badge" value="{{item._addedToCartNum}}" wx:if="{{item._addedToCartNum}}"></smart-badge>
+        </view>
+    </scroll-view>
+    <view class="categories-scroll-view--decorator" style="top:{{headerBarHeight+46}}PX"></view>
+    <view class="home-goods-list--decorator" style="top:{{headerBarHeight+46}}PX"></view>
+    <view class="{{utils.classNames('goods-list flex-item goods-list--card')}}">
+        <view class="page {{!page.rendered?'with-skeleton':''}}" data-key="{{page.page}}" id="page-{{page.page}}" index="{{pageIndex}}" style="min-height:{{page.height}}PX;" wx:for="{{pages}}" wx:for-item="page" wx:key="key">
+            <view class="{{utils.classNames('category-group')}}" data-key="{{category.key}}" style="min-height:{{category.height}}PX;" wx:for="{{page.categories}}" wx:for-item="category" wx:key="key">
+                <view id="category-{{category.id}}-anchor" style="position:absolute;transform:translateY(-{{headerBarHeight+46}}PX);"></view>
+                <view class="{{category.key}} {{utils.classNames( 'category-name ellipsis bg-white flex-row flex-center-y',{samePrev:category.isSamePrev} )}} {{!SPECIAL_CATEGORIES[category.id]||!SPECIAL_CATEGORIES[category.id].pic?'category-name--card':''}}">
+                    <view class="category-container flex-row flex-center-y" wx:if="{{page.rendered}}">
+                        <view class="category-text flex-item flex-center-y">
+                            <view class="category-tag-icon {{category.id}}" wx:if="{{SPECIAL_CATEGORIES[category.id].type==='pic'}}"></view>
+                            <view class="category-text-name ellipsis" wx:else>{{SPECIAL_CATEGORIES[category.id].name||category.name}}</view>
+                            <view class="must-select-tip" wx:if="{{mustCategoryId===category.id&&isHighLight&&showMustTip&&!isSelectedMustGoods}}">必点商品哦～</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="grid-goods-list goods-wrap grid grid-cols-2" data-category-id="{{category.id}}" wx:if="{{category.data||category.data.length>1}}">
+                    <view class="goods-card-box" wx:for="{{category.data}}" wx:for-item="goods" wx:key="uuid">
+                        <smart-goods-item showStock badgeClass="goods-badge-class" catch:authOnce="onAuthOnceUser" catch:choose="onTapGoodItem" catch:click="onTapGoodItem" catch:dec="onRemoveFromCart" catch:focus="bindListfocusClick" catch:goodsClick="onGoodsClick" catch:plus="onAddToCart" catch:selectCombo="selectCombo" catch:showToast="handleToastMessage" categoryId="{{category.id}}" customClass="goods-item-class grid-goods-item" disabled="{{!canPlaceOrder}}" goodsFooterClass="pr-10" goodsImgHeight="{{goodsLayoutConfigs[goodsDisplayMode].imgHeight}}" goodsImgWidth="{{goodsLayoutConfigs[goodsDisplayMode].imgWidth}}" highlight="{{mustCategoryId===category.id&&isHighLight&&!isSelectedMustGoods}}" hotSaleSeqTagType="{{theme.config['sales-tag-class']}}" i18nData="{{i18nData}}" info="{{goods}}" input="{{true}}" isUseLocalCart="{{isUseLocalCart}}" layout="{{goodsLayoutConfigs[goodsDisplayMode].layout}}" originalPriceClass="text-24" priceClass="grid-goods-price {{goods.out_of_stock?'goods-price-out-of-stock':''}}" priceContainerClass="flex-end" ranking="{{ranking}}" scene="goods_grid" showAttachedInfo="{{false}}" showDescription="{{false}}" showDiscount="{{true}}" showUnit="{{false}}" sqbBridge="{{sqbBridge}}" stockIn="image" title="{{goods.name}}" weixinAuthData="{{weixinAuthData}}"></smart-goods-item>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="end-text py-32 color-gray">
+            <view class="end-text">{{utils.i18n.t('到底了，没有更多了',i18nData)}}</view>
+        </view>
+    </view>
+</view>

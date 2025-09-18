@@ -1,0 +1,27 @@
+<view class="coupon-goods-select-list">
+    <view class="coupon-goods-select-item {{item.disabled||item.disabledWhenUsageLimitReached?'coupon-goods-select-item--disabled':''}}" wx:for="{{coupons}}" wx:key="id">
+        <view bindtap="onCouponChecked" class="coupon-goods-select-item__content" data-coupon="{{item}}" data-index="{{index}}">
+            <view class="coupon-goods-select-item__content--left">
+                <view class="coupon-goods-select-item__content--title">{{(!item.haveSend&&item.sourceFrom&&item.sourceFrom.subType==='31'?'储值送':'')+item.redeemRuleFormatted.effective_sku_ids[0].name}}抵用券</view>
+                <view class="coupon-goods-select-item__content--date">{{item.effectiveTimeFormatted}} - {{item.expirationTimeFormatted}} {{translatedValue.couponGoodsDialog_available}}</view>
+            </view>
+            <view class="coupon-goods-select-item__content--center">
+                <view class="coupon-goods-select-item__content--price">
+                    <view class="coupon-goods-select-item__content--price-icon">¥</view>
+                    <view class="coupon-goods-select-item__content--price-content">{{item.faceValueFormatted}}</view>
+                </view>
+                <view class="coupon-goods-select-item__content--price-desc">{{item.redeemRuleFormatted.payAmountFormattedCN}}</view>
+            </view>
+            <view class="coupon-goods-select-item__content--right">
+                <view class="coupon-goods-select-item__content--check-icon-disabled" wx:if="{{item.disabled||item.disabledWhenUsageLimitReached}}"></view>
+                <view class="coupon-goods-select-item__content--check-icon-checked" wx:elif="{{item.checked}}">
+                    <mkss-iconfont mkssIconfontCustom="coupon-goods-select-item__content--check-icon-checked-font" type="check"></mkss-iconfont>
+                </view>
+                <view class="coupon-goods-select-item__content--check-icon-unchecked" wx:else></view>
+            </view>
+        </view>
+        <view class="coupon-goods-select-item__disabled-reason" wx:if="{{item.disabled&&item.disabledReason}}">{{item.disabledReason}}</view>
+        <view bindtap="onRuleVisibleChange" class="coupon-goods-select-item__rule" data-coupon="{{item}}">{{translatedValue.couponGoodsDialog_rule}}</view>
+        <view class="coupon-goods-select-item__disabled-icon" wx:if="{{item.disabled||item.disabledWhenUsageLimitReached}}"></view>
+    </view>
+</view>

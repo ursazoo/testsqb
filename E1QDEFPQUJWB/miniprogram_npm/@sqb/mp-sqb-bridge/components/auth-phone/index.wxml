@@ -1,0 +1,6 @@
+<button bindgetphonenumber="getPhoneNumber" class="class {{extClass}} {{!bordered?'auth-outer-nobordered':''}} auth-outer" disabled="{{disabled}}" hoverClass="hover-class" hoverStartTime="{{hoverStartTime}}" hoverStayTime="{{hoverStayTime}}" hoverStopPropagation="{{hoverStopPropagation}}" lang="{{lang}}" openType="getPhoneNumber" style="{{style}}" wx:if="{{needAuth}}">
+    <slot></slot>
+</button>
+<button bindtap="fakeAuth" class="class {{extClass}} {{!bordered?'auth-outer-nobordered':''}} auth-outer" disabled="{{disabled}}" hoverClass="hover-class" hoverStartTime="{{hoverStartTime}}" hoverStayTime="{{hoverStayTime}}" hoverStopPropagation="{{hoverStopPropagation}}" lang="{{lang}}" style="{{style}}" wx:else>
+    <slot></slot>
+</button>

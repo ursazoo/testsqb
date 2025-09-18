@@ -1,0 +1,3 @@
+<view class="emenu-ads-wrap custom-class {{customClass}}" style="{{customStyle}}" wx:if="{{adsQuery&&adsQuery.pid}}">
+    <ads-banner catch:requestShow="onRequestShow" mpBridge="{{adsMpBridge}}" query="{{adsQuery}}" sqbMpBridge="{{sqbBridge}}" wx:if="{{adsQuery&&adsQuery.pid}}"></ads-banner>
+</view>

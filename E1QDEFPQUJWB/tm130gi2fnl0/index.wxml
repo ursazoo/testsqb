@@ -1,0 +1,4 @@
+<view style="height:100vh;">
+    <page-component mpBridge="{{mpBridge}}" query="{{query}}"></page-component>
+</view>
+<privacy-confirm mpBridge="{{mpBridge}}"></privacy-confirm>

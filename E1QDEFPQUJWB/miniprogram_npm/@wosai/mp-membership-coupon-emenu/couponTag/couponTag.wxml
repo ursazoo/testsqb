@@ -1,0 +1,47 @@
+<view class="coupon-tag--wrapper custom-class" wx:if="{{priceBreakCouponActivity||combinedCouponActivity||goodsCoupon||superActivity}}">
+    <view bindtap="onClickCouponSuperActivity" class="coupon-tag--tag coupon-tag--super-activity" wx:if="{{superActivity&&visibleCoupons.superActivity}}">
+        <view class="coupon-tag--content">
+            <image class="coupon-tag--content-img" mode="aspectFill" src="https://images.wosaimg.com/10/ad9ae5d087b0732f76aaa99153c4b34524fbc4.png"></image>
+            <view class="coupon-tag--content-desc coupon-tag--content-goods">{{superActivity.text}}</view>
+        </view>
+        <view class="coupon-tag--tips">{{translatedValue.couponTag_receive}}</view>
+        <view class="coupon-tag--circle-icon-top"></view>
+        <view class="coupon-tag--circle-icon-bottom"></view>
+    </view>
+    <view bindtap="onClickCouponFree" class="coupon-tag--tag coupon-tag--free" wx:if="{{priceBreakCouponActivity&&visibleCoupons.priceBreakCouponActivity}}">
+        <view class="coupon-tag--content">
+            <block wx:if="{{priceBreakCouponActivity.discountType===5}}">
+                <view class="coupon-tag--content-desc">满</view>
+                <view class="coupon-tag--price view-inline">{{priceBreakCouponActivity.cardPayAmountFormat}}</view>
+                <view class="coupon-tag--content-desc">减</view>
+                <view class="coupon-tag--price view-inline">{{priceBreakCouponActivity.discountFormat}}</view>
+            </block>
+            <block wx:if="{{priceBreakCouponActivity.discountType===4}}">
+                <view class="coupon-tag--discount view-inline">{{priceBreakCouponActivity.discountFormat}}</view>
+                <view class="coupon-tag--content-desc">折优惠券</view>
+            </block>
+        </view>
+        <view class="coupon-tag--tips">{{translatedValue.couponTag_receive}}</view>
+        <view class="coupon-tag--circle-icon-top"></view>
+        <view class="coupon-tag--circle-icon-bottom"></view>
+    </view>
+    <view bindtap="onClickCouponCombine" class="coupon-tag--tag coupon-tag--combined" wx:if="{{combinedCouponActivity&&visibleCoupons.combinedCouponActivity}}">
+        <view class="coupon-tag--content">
+            <view class="coupon-tag--price-prefix view-inline">¥</view>
+            <view class="coupon-tag--price view-inline">{{combinedCouponActivity.priceFormat}}</view>
+        </view>
+        <view class="coupon-tag--tips">{{translatedValue.couponTag_snapUp}}</view>
+        <view class="coupon-tag--circle-icon-top"></view>
+        <view class="coupon-tag--circle-icon-bottom"></view>
+    </view>
+    <view bindtap="onClickCouponGoods" class="coupon-tag--tag coupon-tag--goods" wx:if="{{goodsCoupon&&visibleCoupons.goodsCoupon}}">
+        <view class="coupon-tag--content">
+            <view class="coupon-tag--content-desc coupon-tag--content-goods">{{goodsCoupon.name}}</view>
+            <view class="coupon-tag--content-desc coupon-tag--content-goods-icon">x</view>
+            <view class="coupon-tag--price">{{goodsCoupon.number}}</view>
+        </view>
+        <view class="coupon-tag--tips">{{translatedValue.couponTag_receive}}</view>
+        <view class="coupon-tag--circle-icon-top"></view>
+        <view class="coupon-tag--circle-icon-bottom"></view>
+    </view>
+</view>

@@ -1,0 +1,3 @@
+<view class="stores smart-page">
+    <stores-main mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}" title="首页"></stores-main>
+</view>

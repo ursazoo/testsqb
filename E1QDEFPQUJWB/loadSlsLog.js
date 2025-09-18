@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.loadSlsLog=function(o){require("../slslog-indep/miniprogram_npm/@sqb/mp-sqb-bridge-slslog/index.js",(function(e){o.slsLog.loadImplementation(e.mpSlsLog)}),(function(o){var e=o.mod,s=o.errMsg;console.error("mp-sqb-bridge-slslog 异步引用失败 path: ".concat(e,", ").concat(s))}))};

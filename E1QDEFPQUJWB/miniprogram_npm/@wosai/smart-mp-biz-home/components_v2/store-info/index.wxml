@@ -1,0 +1,32 @@
+<view class="store-info-container custom-class {{customClass}}">
+    <smart-card shadow customClass="w-auto mt-80 p-20 card-custom-class store-info-card {{cardCustomClass}} flex-column " theme="theme">
+        <view slot="header">
+            <smart-ui-cell customClass="pb-14 store-info-header" title="{{store.storeName}}" titleClass="font-38 fw-500 title-class title {{titleClass}}" valueClass="flex-initial value-class {{valueClass}}">
+                <view slot="right-icon">
+                    <smart-ui-button round bind:click="onServiceTypeClick" buttonTextClass="service-button-text-container" customClass="pd-0 button-class button {{buttonClass}}" customStyle="{{utils.toStyle( {width:'156rpx',height:'44rpx',padding:0} )}}" icon="switch" iconClass="right-icon primary-foreground-color {{iconClass}} icon-class icon" iconSize="22rpx" type="primary">
+                        <text class="button-text">{{serviceName}}</text>
+                    </smart-ui-button>
+                </view>
+            </smart-ui-cell>
+        </view>
+        <slot></slot>
+        <view slot="footer">
+            <view class="{{utils.classNames( 'notice-wrap text-24 flex-row mt-24',{show:bulletin} )}}">
+                <block wx:if="{{bulletin}}">
+                    <view>{{utils.i18n.t('公告',i18nData)}}：</view>
+                    <view class="bullet-select flex-item flex-row">
+                        <view class="bullet-context bullet-select {{utils.classNames( {ellipsis:!bulletinExpand} )}}">
+                            <view class="bullet-select" wx:if="{{bulletinExpand&&utils.getNexLine(bulletin).length>1}}">
+                                <view wx:for="{{utils.getNexLine(bulletin)}}" wx:key="*this">{{item}}</view>
+                            </view>
+                            <view class="{{utils.classNames( {ellipsis:!bulletinExpand} )}}" wx:else>{{bulletin}}</view>
+                        </view>
+                    </view>
+                    <view class="flex flex-end">
+                        <smart-expand expandIcon catch:click="onBulletinExpand" closeText="{{utils.i18n.t('折叠',i18nData)}}" customClass="flex-baseline expand-custom-class" expand="{{bulletinExpand}}" expandText="{{utils.i18n.t('展开',i18nData)}}" wx:if="{{bulletinExpandShow}}"></smart-expand>
+                    </view>
+                </block>
+            </view>
+        </view>
+    </smart-card>
+</view>

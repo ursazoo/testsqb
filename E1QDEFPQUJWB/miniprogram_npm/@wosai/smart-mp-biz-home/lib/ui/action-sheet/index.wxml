@@ -1,0 +1,22 @@
+<smart-popup bind:close="onClickOverlay" closeOnClickOverlay="{{closeOnClickOverlay}}" customClass="smart-action-sheet custom-class {{customClass}}" duration="{{duration}}" overlay="{{overlay}}" position="bottom" rootPortal="{{rootPortal}}" round="{{round}}" safeAreaInsetBottom="{{safeAreaInsetBottom}}" show="{{show}}" zIndex="{{zIndex}}">
+    <view class="smart-action-sheet__header" wx:if="{{showActionSheetHeader}}">
+        <view bind:tap="onLeftTitleClick" class="left-title-class {{leftTitleClass}} smart-action-sheet__header__left" wx:if="{{leftTitle}}">{{leftTitle}}</view>
+        <slot name="header-left-slot" wx:else></slot>
+        <view class="title-class {{titleClass}}" wx:if="{{title}}">{{title}}</view>
+        <view bind:tap="onRightTitleClick" class="smart-action-sheet__header__right right-title-class {{rightTitleClass}}" wx:if="{{rightTitle}}">{{rightTitle}}</view>
+        <slot name="header-right-slot" wx:else></slot>
+    </view>
+    <view class="smart-action-sheet__description smart-hairline--bottom" wx:if="{{description}}">{{description}}</view>
+    <view class="list-class" wx:if="{{actions&&actions.length}}">
+        <button appParameter="{{appParameter}}" bindcontact="onContact" binderror="onError" bindgetphonenumber="onGetPhoneNumber" bindgetuserinfo="onGetUserInfo" bindlaunchapp="onLaunchApp" bindopensetting="onOpenSetting" bindtap="{{item.disabled||item.loading?'':'onSelect'}}" class="{{utils.bem( 'action-sheet__item',{disabled:item.disabled||item.loading} )}} {{item.className||''}}" data-index="{{index}}" hoverClass="smart-action-sheet__item--hover" lang="{{lang}}" openType="{{item.disabled||item.loading||canIUseGetUserProfile&&item.openType==='getUserInfo'?'':item.openType}}" sendMessageImg="{{sendMessageImg}}" sendMessagePath="{{sendMessagePath}}" sendMessageTitle="{{sendMessageTitle}}" sessionFrom="{{sessionFrom}}" showMessageCard="{{showMessageCard}}" style="{{item.color?'color: '+item.color:''}}" wx:for="{{actions}}" wx:key="index">
+            <block wx:if="{{!item.loading}}">{{item.name}}<view class="smart-action-sheet__subname" wx:if="{{item.subname}}">{{item.subname}}</view>
+            </block>
+            <smart-ui-loading customClass="smart-action-sheet__loading" size="22px" wx:else></smart-ui-loading>
+        </button>
+    </view>
+    <slot></slot>
+    <block wx:if="{{cancelText}}">
+        <view class="smart-action-sheet__gap"></view>
+        <view bind:tap="onCancel" class="smart-action-sheet__cancel" hoverClass="smart-action-sheet__cancel--hover" hoverStayTime="70">{{cancelText}}</view>
+    </block>
+</smart-popup>

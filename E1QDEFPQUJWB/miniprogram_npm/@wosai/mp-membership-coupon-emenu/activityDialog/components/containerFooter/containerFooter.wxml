@@ -1,0 +1,8 @@
+<view class="activityDialog__container-footer {{type==='STORED_VALUE'?'activityDialog__container-footer--stored-value':''}}">
+    <view class="activityDialog__container-footer-buttons">
+        <view bindtap="onButtonClick" class="activityDialog__container-footer-buttons-button">
+            <image src="{{dialogData.bottomPicture}}"></image>
+        </view>
+    </view>
+    <view class="activityDialog__container-footer-tips">若有疑问请及时联系商家</view>
+</view>

@@ -1,0 +1,18 @@
+<scroll-view enableFlex enablePassive enhanced scrollAnchoring scrollY bounces="{{false}}" class="smart-sidebar" id="smart-category-sidebar" showScrollbar="{{false}}" style="height:calc(100vh - {{headerBarHeight}}PX);top:{{headerBarHeight}}PX">
+    <view class="sidebar-scroll-content">
+        <view catch:tap="{{home.onTapCategory}}" class="smart-sidebar-item" data-category-id="{{item.id}}" hoverClass="smart-sidebar-item--hover" hoverStayTime="70" id="category-{{item.id}}" wx:if="{{!item.isHidden}}" wx:for="{{categories}}" wx:key="id">
+            <view class="smart-sidebar-item__text">
+                <view class="sidebar-item-title grid grid-flow-col flex-left items-center">
+                    <view class="sidebar-item-icon icon-{{item.id}}"></view>
+                    <text class="sidebar-item-title">{{item.name}}</text>
+                </view>
+            </view>
+            <view class="smart-sidebar-item__style smart-sidebar-item__left-top"></view>
+            <view class="smart-sidebar-item__style smart-sidebar-item__left-bottom"></view>
+            <view class="smart-sidebar-item__style smart-sidebar-item__right-top"></view>
+            <view class="smart-sidebar-item__style smart-sidebar-item__right-bottom"></view>
+            <smart-badge customClass="category-item-badge" value="{{item._addedToCartNum}}" wx:if="{{item._addedToCartNum}}"></smart-badge>
+        </view>
+        <view class="smart-sidebar-item smart-sidebar-item--empty"></view>
+    </view>
+</scroll-view>

@@ -1,0 +1,118 @@
+<view class="smart-page {{mpPlatform||''}}" style="{{computed.toCSSVars(theme.style)}}">
+    <smart-main-provider fullHeight customClass="relative smart-main-provider" dialogClass="dialog-class" id="main-provider" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}">
+        <smart-i18n-provider id="smart-i18n-provider" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}">
+            <view class=" {{utils.classNames( 'page-home theme-style',{gridMode:goodsDisplayMode===1,listMode:goodsDisplayMode!==1} )}}">
+                <scroll-view scrollY scrollAnchoring enhanced enablePassive enableFlex bindscroll="{{home.onScrollHomePage}}" bindscrolltolower="{{home.onScrollToLower}}" bounces="{{false}}" class="h-full relative container scroll-content-wrap" data-display-mode="{{goodsDisplayMode}}" data-is-retail="{{isRetail}}" data-simplepages="{{simplePages}}" data-status-bar-height="{{status_bar_height}}" data-viewport-height="{{systemInfo.windowHeight}}" lowerThreshold="{{100}}" onScrollToLower="{{home.onScrollToLower}}" scrollIntoView="{{currentCategoryIdAnchor}}" scrollTop="{{isRetail?'':goodsListScrollTop}}" style="pointer-events:{{isGoodsListRendered?'auto':'none'}};">
+                    <view id="top-view"></view>
+                    <view class="content" style="{{loading?'opacity: 0; pointer-events: none; will-change: opacity;':'opacity: 1; pointer-events: auto; will-change: opacity;'}}">
+                        <view class="header-icons-container sticky top-0 w-full z-99">
+                            <include src="./template/header-icons.wxml"></include>
+                        </view>
+                        <smart-store-info activity="{{activity}}" bulletin="{{bulletin}}" bulletinExpand="{{bulletinExpand}}" buttonClass="store-info-button-class" cardCustomClass="mx-30 store-info-card-custom-class" catch:bulletinExpand="onBulletinExpand" catch:serviceTypeClick="onTapChangeServiceType" customClass="store-info-class pb-16" discountTag="{{discountTag}}" i18nData="{{i18nData}}" iconClass="store-info-icon-class" mpBridge="{{mpBridge}}" serviceName="{{utils.i18n.t(serviceTypeList[currentServiceTypeIndex].name,i18nData)}}" sqbBridge="{{sqbBridge}}" store="{{store}}" titleClass="store-info-title-class">
+                            <view>
+                                <mkss-coupon-tag activities="{{activity}}" catch:hidden="onMkssCouponTagHidden" config="{{config}}" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}" storeId="{{store.id||store.storeId}}" theme="{{mkssTheme}}" themeName="{{config.themeName}}"></mkss-coupon-tag>
+                            </view>
+                            <view class="tag-info-wrap lh-1" wx:if="{{discountTag.length}}">
+                                <smart-ui-tag border customClass="px-10 mt-8 mx-4 leading-150 discount-tag-class" theme="{{theme}}" type="primary" wx:for="{{discountTag}}" wx:key="*this">
+                                    <text>{{item}}</text>
+                                </smart-ui-tag>
+                            </view>
+                        </smart-store-info>
+                        <mkss-store-member-info-card catch:onCustomerToMember="onCustomerToMember" catch:onMemberPoints="onMemberPoints" config="{{config}}" customClass="mkss-store-member-info-card mx-30 mt-4 mb-10" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}" storeId="{{store.id||store.storeId}}" theme="{{mkssTheme}}" wx:if="{{store.id||store.storeId}}"></mkss-store-member-info-card>
+                        <view class="address-container" wx:if="{{areas.enabled&&serviceTypeName===TAKE_OUT_ORDER}}">
+                            <smart-card>
+                                <smart-address-block areas="{{areas}}" catch:click="onOptAddressList" customClass="address-block" customTipsClass="custom-tips-class" i18nData="{{i18nData}}"></smart-address-block>
+                            </smart-card>
+                        </view>
+                        <view class="tabs-container mt-8">
+                            <smart-ui-tabs selectedUnderLine active="{{0}}" customClass="tabs" navClass="mx-30" tabActiveClass="tab-active-class" tabClass="flex-none" tabUnderlineClass="tab-underline-class" tabsClass="tabs-nav-class grid grid-flow-col flex-left" tabsContentClass="tabs-content-class">
+                                <view slot="nav-right">
+                                    <view class="table-info flex-center-y" wx:if="{{serviceType===2&&(jjzBusinessType===1||jjzBusinessType===2)}}">
+                                        <image class="table-info__icon" mode="aspectFit" src="https://smart-static.wosaimg.com/emenu/bell_black.png"></image>
+                                        <view class="table-info__name">{{utils.i18n.t('桌号',i18nData)}}：{{jjzBusinessType===1?tableName:utils.i18n.t('门店点单码',i18nData)}}</view>
+                                    </view>
+                                </view>
+                                <smart-ui-tab customClass="tab tab--order" title="{{utils.i18n.t('点单',i18nData)}}">
+                                    <view class="tab-content">
+                                        <view class="adsense-box">
+                                            <smart-adsense-list customClass="adsense-list-wrap" lists="{{adsenseLists}}" sqbBridge="{{sqbBridge}}" trackParams="{{aopTrackParams}}"></smart-adsense-list>
+                                            <smart-ads catch:success="onAdsBannerSuccess" customClass="adsense-list-wrap" customStyle="overflow: hidden;{{showAdsBanner?'height: 220rpx; border-radius: 16rpx;':'height: 0rpx; margin: 0rpx'}}" query="{{adsQuery}}" sqbBridge="{{sqbBridge}}" store="{{store}}" wx:if="{{showAdFlag&&!(adsenseLists&&adsenseLists.length)}}"></smart-ads>
+                                        </view>
+                                        <view class="recommend-container">
+                                            <smart-card customClass="mt-20 mx-30 w-ful-100 overflow-hidden card-class recommend-card-class" style="display:inline-flex" wx:if="{{recommendShowWay==='horizontal'&&recommends.length>0}}">
+                                                <smart-recommend-horizontal cardClass="recommend-card-class" catch:authOnce="onAuthOnceUser" catch:choose="onTapGoodChoose" catch:click="onTapGoodItem" catch:goodsClick="onGoodsClick" catch:plus="onAddToCart" catch:showToast="handleToastMessage" customClass="recommend-class" disabled="{{!canPlaceOrder}}" goodsItemClass="goods-item-class" i18nData="{{i18nData}}" isUseLocalCart="{{isUseLocalCart}}" key="{{store.id||store.storeId}}" recommendTitleClass="recommend-title-class" source="{{recommends}}" sqbBridge="{{sqbBridge}}" visible="{{recommendShowWay==='horizontal'&&recommends.length>0}}" weixinAuthData="{{weixinAuthData}}"></smart-recommend-horizontal>
+                                            </smart-card>
+                                        </view>
+                                        <view catchtap="onBackToTop" class="flex flex-center-x back-top-box back-top" style="{{utils.toStyle(backToTopStyle)}}">
+                                            <image class="back-top-img" src="https://smart-static.wosaimg.com/emenu/arrow_line.png"></image>
+                                        </view>
+                                        <include src="./template/retail.wxml" wx:if="{{isRetail}}"></include>
+                                        <include src="./template/grid.wxml" wx:elif="{{goodsDisplayMode===1}}"></include>
+                                        <include src="./template/list.wxml" wx:else></include>
+                                        <view>
+                                            <smart-submit-bar isShowSubmitBarMask actionSheetCustomClass="submit-bar-action-sheet" catch:authOnce="onAuthOnceUser" catch:downCartGoodsNum="onRemoveFromCart" catch:focus="bindCartFocusClick" catch:goodsClick="onGoodsClick" catch:onCouponGoodsCount="onCouponGoodsCount" catch:onVisibleChange="onVisibleChange" catch:showClearCartDialog="handleClearCartDialog" catch:showToast="handleToastMessage" catch:storedRuleSelectedChange="onStoredRuleSelectedChange" catch:submit="onPlaceOrder" catch:upCartGoodsNum="onAddToCart" customClass="submit-bar" discount="{{discount}}" goodsItemClass="goods-item-class" i18nData="{{i18nData}}" id="submit-bar" isStoredPaySelected="{{isStoredPaySelected}}" isUseLocalCart="{{isUseLocalCart}}" mpBridge="{{mpBridge}}" mustOrderTip="{{mustOrderTip}}" serviceType="{{serviceType}}" serviceTypeName="{{serviceTypeName}}" show="{{isCartShow}}" sqbBridge="{{sqbBridge}}" store="{{store}}" style="--popup-background-color:transparent" theme="{{mkssTheme}}" weixinAuthData="{{weixinAuthData}}" wx:if="{{!loading}}">
+                                                <view class="flex-center" style="width:100%;height:100%" wx:if="{{isSelectedMustGoods}}">
+                                                    <view wx:if="{{isLowerMinDeliveryPrice}}">{{!!actualPrice?utils.i18n.t( '还差{}元起送',i18nData,[ utils.toYuan(minusPrice) ] ):utils.i18n.t( '{}元起送',i18nData,[ utils.toYuan(minDeliveryPrice) ] )}}</view>
+                                                    <view catchtap="onTapAuthUser" style="width:100%;height:100%;position:relative" wx:else>
+                                                        <auth-login binddeny="onAuthPhoneCallbackDeny" binderror="onAuthPhoneCallbackError" bindsuccess="onAuthPhoneCallback" class="abs-full unvisible auth-phone" extClass="abs-full unvisible auth-phone" mpBridge="{{sqbBridge}}" needAuthPrivacyList="{{needAuthPrivacyList}}" target="{{authLoginTarget}}" wx:if="{{(weixinAuthData.shouldAuthPhone||aliShouldAuthPhone)&&!sqbBridge.is_MY_CAMPUS&&IS_ENABLE_AUTH_PHONE}}"></auth-login>
+                                                        <view catchtap="onPlaceOrder" class="flex-center" style="width:100%;height:100%">{{utils.i18n.t(submitText,i18nData)}}</view>
+                                                        <button class="auth-phone" onError="authPhoneReject" onGetAuthorize="authPhoneClick" openType="getAuthorize" scope="phoneNumber" wx:if="{{aliShouldAuthPhone&&sqbBridge.is_MY_CAMPUS&&IS_ENABLE_AUTH_PHONE}}"></button>
+                                                    </view>
+                                                </view>
+                                                <view wx:else>{{utils.i18n.t('未点必选品',i18nData)}}</view>
+                                            </smart-submit-bar>
+                                        </view>
+                                    </view>
+                                </smart-ui-tab>
+                                <smart-ui-tab customClass="tab tab--merchant" title="{{utils.i18n.t('商家',i18nData)}}">
+                                    <smart-merchant-detail i18nData="{{i18nData}}" merchant="{{store}}" serviceType="{{serviceType}}" serviceTypeList="{{serviceTypeList}}" serviceTypeName="{{serviceTypeName}}" show="{{!loading}}" sqbBridge="{{sqbBridge}}" style="flex:1" wx:if="{{!loading}}"></smart-merchant-detail>
+                                </smart-ui-tab>
+                            </smart-ui-tabs>
+                        </view>
+                    </view>
+                </scroll-view>
+                <smart-ui-dialog useSlot catch:close="onSaleDialogClose" confirmButtonText="{{utils.i18n.t('我知道了',i18nData)}}" controlMode="external" customClass="dialog-class" key="time-dialog" show="{{isSaleDialogShow}}" title="{{utils.i18n.t(salesTimeInfo.title,i18nData)}}" wx:if="{{isSaleDialogShow}}">
+                    <view class="flex-column flex-center text-black text-30 font-regular">
+                        <view>{{salesTimeInfo.date}}</view>
+                        <view class="pt-30">{{salesTimeInfo.cycle?salesTimeInfo.cycle+': ':''}}{{salesTimeInfo.times}}</view>
+                    </view>
+                </smart-ui-dialog>
+                <view class="service-type-dialog-container">
+                    <smart-ui-dialog useSlot bind:confirm="onServiceSwitchEnter" confirmButtonText="{{utils.i18n.t('确认',i18nData)}}" customClass="service-type-dialog-class" key="service-type-dialog" show="{{selectServiceTypeShow}}" title="{{utils.i18n.t('请选择服务方式',i18nData)}}">
+                        <view class="grid service-types">
+                            <view catchtap="onServiceSwitch" class="{{utils.classNames( 'service-types-item flex-row flex-center-y',{active:item.active} )}}" data-type="{{item.serviceTypeName}}" wx:for="{{serviceTypeList}}" wx:key="serviceTypeName">
+                                <view class="service-types-item-icon {{item.serviceTypeName}}"></view>
+                                <view class="flex-item pl-30">{{utils.i18n.t(item.alias,i18nData)||utils.i18n.t(item.name,i18nData)}}</view>
+                                <smart-ui-icon name="tick" size="22PX" wx:if="{{item.active}}"></smart-ui-icon>
+                            </view>
+                        </view>
+                    </smart-ui-dialog>
+                </view>
+                <smart-dialog-user-counter catch:showToast="handleToastMessage" catch:submit="selectUserCountCallback" i18nData="{{i18nData}}" lang="{{lang}}" show="{{showSelectUserCount}}" tableName="{{tableName}}" wx:if="{{showSelectUserCount}}"></smart-dialog-user-counter>
+                <smart-page-container catch:afterleave="onPageContainerAfterLeave" overlayStyle="background-color: transparent;" show="{{goodDetailShow}}" zIndex="{{11000}}">
+                    <smart-goods-detail cart="{{cartDataForGoodsDetail}}" catch:addToCart="onAddToCart" catch:authOnce="onAuthOnceUser" catch:close="onCloseGoodDetailSheet" catch:showToast="handleToastMessage" config="{{config}}" customClass="goods-detail" disabled="{{!canPlaceOrder}}" displayConfig="{{imageDisplayConfig}}" hotSaleSeqTagType="{{theme.config['sales-tag-class']}}" i18nData="{{i18nData}}" imageCustomClass="goods-detail-image" info="{{currentGood}}" isRetail="{{isRetail}}" mpBridge="{{mpBridge}}" ranking="{{ranking}}" show="{{goodDetailShow}}" sqbBridge="{{sqbBridge}}" store="{{store}}" theme="{{mkssTheme}}" weixinAuthData="{{weixinAuthData}}"></smart-goods-detail>
+                </smart-page-container>
+                <smart-ui-action-sheet closeOnClickOverlay catch:close="onAddressSheetClose" class="address-sheet-class" closeClass="action-sheet-close-class" customClass="address-sheet-class" show="{{showAddressSheet}}" title="{{utils.i18n.t('支持配送地址',i18nData)}}">
+                    <smart-ui-icon catch:click="onAddressSheetClose" class="address-sheet-close-icon" name="close" size="22" slot="header-right-slot"></smart-ui-icon>
+                    <scroll-view scrollY class="address-item-container">
+                        <view class="address-item" wx:for="{{areas.areas}}" wx:key="id">
+                            <smart-ui-cell center customClass="pt-30 pb-30" title="{{item.name}}" titleClass="text-30 text-black mr-20" value="{{item.distance}}" valueClass="address-item-value"></smart-ui-cell>
+                            <smart-ui-divider></smart-ui-divider>
+                        </view>
+                        <view class="color-999 text-24 mt-32 flex-row flex-center-x">{{utils.i18n.t('没有更多了～',i18nData)}}</view>
+                    </scroll-view>
+                </smart-ui-action-sheet>
+                <smart-notice-bar i18nData="{{i18nData}}" noticeBarClass="dialog-class" noticeShowType="{{noticeShowType}}" sqbBridge="{{sqbBridge}}" wx:if="{{noticeShowType}}"></smart-notice-bar>
+                <smart-preview catch:exitPreview="clearCachedData" mpBridge="{{mpBridge}}"></smart-preview>
+                <view style="display:{{selectServiceTypeShow||!aopDialogShow?'none':'block'}}">
+                    <smart-popover bind:requestShow="onAopRequestShow" catch:close="onAopClose" payload="{{store}}" requestType="order-popup" serviceType="{{serviceType}}" sqbBridge="{{sqbBridge}}"></smart-popover>
+                </view>
+                <view style="display:{{aopDialogShow?'none':'block'}}">
+                    <mkss-activity-dialog bindonClose="onCloseMkssActivityDialog" config="{{config}}" devCode="{{syncWechatDevCode}}" mpBridge="{{mpBridge}}" params="{{mkssActivityDialogParams}}" scene="{{serviceTypeName}}" sqbBridge="{{sqbBridge}}" storeId="{{store.id||store.storeId}}" theme="{{mkssTheme}}" visible="{{!selectServiceTypeShow&&activityDialogShow&&!activityDialogShowed}}" wx:if="{{ENABLE_MKSS_DIALOG}}"></mkss-activity-dialog>
+                </view>
+                <mkss-coupon-goods-dialog catch:onCouponChecked="onGoodsCouponDialogChecked" catch:onVisibleChange="onGoodsCouponDialogVisibleChange" config="{{config}}" emenuChannel="{{emenuChannel}}" merchantId="{{store.merchantId}}" mpBridge="{{mpBridge}}" serviceTypeName="{{serviceTypeName}}" sqbBridge="{{sqbBridge}}" storeId="{{store.storeId}}" theme="{{mkssTheme}}" themeName="{{config.themeName}}" visible="{{goodsCouponDialogVisible}}"></mkss-coupon-goods-dialog>
+                <smart-dialog-counter catch:cancel="cancelCountChange" catch:confirm="confirmCountChange" catch:showToast="handleToastMessage" i18nData="{{i18nData}}" info="{{currentEnterGoods}}" mbBridge="{{mbBridge}}" sqbBridge="{{sqbBridge}}" wx:if="{{enterCountShow}}"></smart-dialog-counter>
+            </view>
+        </smart-i18n-provider>
+    </smart-main-provider>
+</view>

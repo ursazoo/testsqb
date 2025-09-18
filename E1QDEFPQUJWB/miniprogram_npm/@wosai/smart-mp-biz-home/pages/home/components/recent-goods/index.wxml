@@ -1,0 +1,13 @@
+<view catch:tap="onClick" class="custom-class {{customClass}} recent-goods flex-row flex-center-y">
+    <view class="pic-wrap">
+        <smart-ui-image customClass="recent-goods-pic" height="{{24}}" showLoading="{{false}}" src="{{goods.photo_url||defaultImageUrl}}" width="{{24}}"></smart-ui-image>
+    </view>
+    <text class="recent-goods-name fw-500 flex-item ellipsis">{{goods.name}}</text>
+    <smart-price customClass="smart-price-class__recent mr-10" linePrice="{{originalPrice}}" linePricePosition="after" price="{{displayPrice}}" suffix="{{priceSuffix?utils.i18n.t(priceSuffix,i18nData):''}}"></smart-price>
+    <view class="recent-goods-counter relative">
+        <smart-counter catch:authOnce="onAuthorized" catch:plus="onPlus" catch:showToast="showToastMessage" counterClass="counter-class custom-counter-class {{counterClass}} {{counterCustomClass}}" disabled="{{disabled}}" iconClass="counter-icon-class {{counterIconClass}}" input="{{false}}" max="{{goods.sku}}" maxMessage="{{utils.i18n.t('仅剩余#{max}份',i18nData)}}" showMinusIcon="{{false}}" sqbBridge="{{sqbBridge}}" value="{{addedNum}}" weixinAuthData="{{weixinAuthData}}"></smart-counter>
+        <view class="badge-wrap" wx:if="{{addedNum}}">
+            <smart-badge bordered="{{true}}" customClass="recent-badge" value="{{addedNum}}"></smart-badge>
+        </view>
+    </view>
+</view>

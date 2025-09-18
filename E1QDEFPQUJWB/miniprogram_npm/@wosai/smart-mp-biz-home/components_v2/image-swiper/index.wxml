@@ -1,0 +1,10 @@
+<view class="smart-image-swiper swiper-wrap custom-class {{customClass}}" style="height:{{height}}">
+    <view class="smart-image-swiper__index">{{current+1}}/{{processedLists.length}}</view>
+    <swiper autoplay="{{autoPlay}}" bindchange="swiperChange" circular="{{true}}" current="{{current}}" interval="3000" style="height:100%">
+        <swiper-item wx:for="{{processedLists}}" wx:key="*this">
+            <view class="smart-image-swiper__item">
+                <smart-ui-image customClass="image-custom-class {{imageCustomClass}}" data-index="{{index}}" disableImageTransform="{{true}}" fit="contain" src="{{item}}" useOss="{{false}}" width="{{375}}" wx:if="{{item}}"></smart-ui-image>
+            </view>
+        </swiper-item>
+    </swiper>
+</view>

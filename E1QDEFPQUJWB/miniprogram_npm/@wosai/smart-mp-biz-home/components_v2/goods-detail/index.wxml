@@ -1,0 +1,141 @@
+<smart-ui-action-sheet catch:close="close" class="{{!show&&scene==='combo'?'goods-detail-closed':''}}" customClass="goods-detail-action-sheet" overlayStyle="z-index:1000000" show="{{show}}" showActionSheetHeader="{{false}}">
+    <view class="theme custom-class {{customClass}} smart-goods-detail container">
+        <view class="icons header flex">
+            <view class="goods-detail-icon" wx:if="{{scene!=='combo'}}">
+                <smart-ui-button customClass="share-btn icon" icon="share" iconClass="icon" openType="share" size="50rpx"></smart-ui-button>
+            </view>
+            <view class="goods-detail-icon">
+                <smart-ui-icon catch:click="close" color="#fff" customClass="close-btn icon" name="close"></smart-ui-icon>
+            </view>
+        </view>
+        <scroll-view enableFlex enablePassive enhanced scrollAnchoring scrollWithAnimation scrollY animationDuration="500" bounces="{{false}}" class="body" id="scroll-wrap-section" scrollTop="{{scrollTop}}" style="height:{{scrollHeight?scrollHeight+'px':'100%'}}" wx:if="{{show}}">
+            <view class="image-gallery" id="image-wrap-section">
+                <view style="width:100%;height:{{displayConfig.goodsImageDisplaySize}}" wx:if="{{item.photo_url_list&&item.photo_url_list.length==0}}">
+                    <smart-ui-image fit="cover" height="{{375}}" src="{{defaultImageUrl}}" style="--image-width:100%;--image-height:100%" width="{{375}}"></smart-ui-image>
+                </view>
+                <smart-image-swiper height="{{displayConfig.goodsImageDisplaySize}}" imageCustomClass="image-custom-class {{imageCustomClass}}" lists="{{item.photo_url_list}}" poster="{{poster}}" style="--image-width:100%;--image-height:100%" wx:else></smart-image-swiper>
+            </view>
+            <view class="info">
+                <view class="info-header">
+                    <view class="title-container">
+                        <view class="title">{{item.name}}{{specsName&&scene==='combo'?'('+specsName+')':''}}</view>
+                    </view>
+                    <view class="description-container" wx:if="{{item.description||goods.ingredient_names_str}}">
+                        <view class="description flex-start flex-row" wx:if="{{item.description}}">
+                            <view class="desc-name flex-shrink text-26 mr-20" wx:if="{{goods.ingredient_names_str}}">{{utils.i18n.t('商品描述',i18nData)}}</view>
+                            <view class="desc-content flex-item color-999">{{item.description}}</view>
+                        </view>
+                        <view class="description flex-start flex-row mt-20" wx:if="{{goods.ingredient_names_str}}">
+                            <view class="desc-name flex-shrink text-26 mr-20" wx:if="{{item.description}}">{{utils.i18n.t('原料',i18nData)}}</view>
+                            <view class="desc-content flex-item color-black">{{goods.ingredient_names_str}}</view>
+                        </view>
+                    </view>
+                    <view class="flex-column flex-start mb-30" wx:if="{{goods.hot_sale}}">
+                        <view class="flex gap-10" wx:if="{{goods.hot_sale_seq<=ranking}}">
+                            <smart-tag-sales-rank disabled="{{!isOnSale||goods.out_of_stock}}" hotSaleRankingText="{{utils.i18n.t( utils.transTempToStr(hotSaleRankingText,'{}'),i18nData,[goods.hot_sale_seq] )}}" hotSaleSeqTagType="{{hotSaleSeqTagType}}" rankSeq="{{goods.hot_sale_seq}}" wx:if="{{goods.hot_sale_seq<=ranking}}"></smart-tag-sales-rank>
+                        </view>
+                        <smart-ui-info customClass="mt-12 goods-detail-sale-count" info="{{utils.i18n.t('销量',i18nData)}}: {{goods.sale_count||0}}" wx:if="{{info.sale_count>0}}"></smart-ui-info>
+                    </view>
+                </view>
+                <view class="options-container options-specs-container" wx:if="{{scene!=='combo'}}">
+                    <view class="options options-specs" wx:if="{{specs&&specs.options&&specs.options.length}}">
+                        <view class="options-title color-666 text-26 mb-20">{{utils.i18n.t(specs.title,i18nData)}}</view>
+                        <view class="options-content">
+                            <view catchtap="clickSpecs" class="options-content-item {{utils.classNames( {optionsContentItemSelected:selectedSpecsIndex===index} )}}" data-index="{{index}}" data-item="{{item}}" style="{{selectedSpecsIndex===index?'':''}}" wx:for="{{specs.options}}" wx:key="id">{{item.name}}<block wx:if="{{item.discount_texts&&item.discount_texts.length}}">
+                                    <view class="text-center px-8 tag-discount" wx:if="{{index<1}}" wx:for="{{item.discount_texts}}">
+                                        <view class="tag-triangle"></view>
+                                        <view class="tag-content">{{item.discount_text}}</view>
+                                    </view>
+                                </block>
+                                <view wx:if="{{config.themeName==='mcDonald'&&selectedSpecsIndex===index}}"></view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="options-container options-attributes-container">
+                    <view class="options options-attributes" wx:for="{{goodsAttributes}}" wx:for-item="attribute" wx:key="id">
+                        <view class="options-title color-666 text-26 mb-20">{{attribute.title}}{{attribute.multiple?'('+utils.i18n.t('可多选',i18nData)+')':''}}</view>
+                        <view class="options-content">
+                            <view catchtap="clickAttribute" class="options-content-item {{utils.checkAttributeSelected(selectedAttributes,index,subIndex)?'options-content-item-selected':''}}" data-index="{{index}}" data-sub-index="{{subIndex}}" style="{{utils.checkAttributeSelected(selectedAttributes,index,subIndex)?'':''}}" wx:for="{{attribute.options}}" wx:for-index="subIndex" wx:for-item="subItem">{{subItem.name}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="options-container options-materials-container" wx:if="{{materials.length&&scene!=='combo'}}">
+                    <view class="options options-materials" wx:for="{{materials}}" wx:key="group_id">
+                        <view class="options-title color-666 text-26 mb-20">{{item.name}}</view>
+                        <view class="options-content material-box">
+                            <view catchtap="clickMaterial" class="flex-row flex-center material-item options-content-item {{utils.classNames( { optionsContentItemSelected:selectedMaterials[index+'_'+idx] } )}}" data-idx="{{idx}}" data-index="{{index}}" style="{{selectedMaterials[index+'_'+idx]?'':''}}" wx:for="{{item.materials}}" wx:for-index="idx" wx:for-item="tmp" wx:key="id">
+                                <smart-ui-image asBackground customClass="recommend-materials absolute" height="{{28}}" width="{{126}}" wx:if="{{tmp.__recommend_show__&&!hasSelectedMaterials}}"></smart-ui-image>
+                                <view class="tag-item-count tag-item-count-minus {{utils.classNames( { tagItemCountSelected:selectedMaterials[index+'_'+idx] } )}}" style="opacity:{{tmp.status!==0&&selectedMaterials[index+'_'+idx]?'1':'0'}};{{tmp.status!==0&&selectedMaterials[index+'_'+idx]?'':''}}">
+                                    <view catch:tap="minusMaterialClick" class="hotspot" data-idx="{{idx}}" data-index="{{index}}"></view>
+                                </view>
+                                <view class="material-text text-24 flex ml-8 mr-8 {{tmp.status===0?'disabled':''}}">
+                                    <view class="material-name mr-6">{{tmp.name}}</view>
+                                    <view class="flex-center-y">¥{{utils.toYuan(tmp.price)}}<text class="sold-out" wx:if="{{tmp.status===0}}">{{utils.i18n.t('已售罄',i18nData)}}</text>
+                                    </view>
+                                </view>
+                                <view class="tag-item-count tag-item-count-plus {{utils.classNames( { tagItemCountSelected:selectedMaterials[index+'_'+idx] } )}}" style="opacity:{{tmp.status!==0&&selectedMaterials[index+'_'+idx]?'1':'0'}};{{tmp.status!==0&&selectedMaterials[index+'_'+idx]?'':''}}">
+                                    <view catch:tap="plusMaterialClick" class="hotspot" data-idx="{{idx}}" data-index="{{index}}"></view>
+                                </view>
+                                <smart-badge customClass="option-badge-class {{optionBadgeClass}}" value="{{selectedMaterials[index+'_'+idx]}}" wx:if="{{selectedMaterials[index+'_'+idx]>0}}"></smart-badge>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+        <view class="footer-container footer-class {{footerClass}}" hidden="{{!show}}">
+            <view class="footer package-footer flex-right" wx:if="{{usePackageFooter}}">
+                <view class="text-24 color-gray flex-item" wx:if="{{result}}">{{result}}</view>
+                <view class="detail-footer_submit">
+                    <view wx:if="{{!item.custom_out_of_stock}}">
+                        <smart-ui-button round bind:click="addCartClick" customClass="add-cart-btn" size="normal" style="width:136px" type="primary">
+                            <text>{{utils.i18n.t('选好了',i18nData)}}</text>
+                        </smart-ui-button>
+                    </view>
+                    <view class="add-btn package-sale-out-btn flex-center color-white text-34" style="background:#999" wx:else>{{utils.i18n.t('抢光啦',i18nData)}}</view>
+                </view>
+            </view>
+            <view class="flex-column normal-footer" wx:else>
+                <view class="total-container">
+                    <view class="left">
+                        <view class="price-wrap flex-center-y">
+                            <view class="price-wrap__left">
+                                <smart-price customClass="smart-price-class__amount" customStyle="max-width: initial;" displayAmountClass="lh-1" displayCurrencyClass="lh-1" linePrice="{{total!==discountTotal?utils.toYuan(total):null}}" linePricePosition="after" price="{{utils.toYuan(discountTotal)}}"></smart-price>
+                            </view>
+                            <smart-ui-tag border customClass="discount-tag-class text-22 px-10 py-2 ml-20" type="primary" wx:if="{{discountText}}">{{discountText}}</smart-ui-tag>
+                        </view>
+                        <view class="description color-999 text-22 {{!result&&!(!item.custom_out_of_stock&&item.sku&&item.sku<=10)?'min-height-30':''}}">
+                            <text wx:if="{{result&&count&&count>1}}">{{utils.i18n.t('每份',i18nData)}}：</text>
+                            <text>{{result}}</text>
+                        </view>
+                    </view>
+                    <view class="goods-detail-total-count-wrap flex-column flex-center-y" wx:if="{{!item.custom_out_of_stock&&isOnSale&&!disabled}}">
+                        <smart-counter useCount catch:focus="bindFocusClick" catch:minus="minusCountClick" catch:plus="plusCountClick" catch:showToast="handleToastMessage" customClass="goods-detail-counter" max="{{item.sku}}" maxMessage="{{utils.i18n.t('仅剩余#{max}份',i18nData)}}" min="{{item.min_sale_num||1}}" value="{{count}}"></smart-counter>
+                        <view class="goods-detail-stock-wrap">
+                            <view class="text-22 mt-12 goods-detail-stock" wx:if="{{!item.custom_out_of_stock&&item.sku&&item.sku<=10}}">{{utils.i18n.t( '仅剩{}份',i18nData,[item.sku] )}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="footer">
+                    <mkss-stored-activity-in-material amount="{{discountTotal}}" customStyle="margin-right:20rpx;{{utils.toStyle(config.mkssStoredActivityInMaterialStyle)}}" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}" storeId="{{store.storeId}}" theme="{{theme}}" wx:if="{{storeId&&showMkssStoredActivity}}"></mkss-stored-activity-in-material>
+                    <view class="detail-footer_submit flex-item">
+                        <view class="add-btn flex-center color-white text-34 add-btn-disabled" wx:if="{{!isOnSale}}">{{utils.i18n.t('非可售时间',i18nData)}}</view>
+                        <view wx:elif="{{!item.custom_out_of_stock}}">
+                            <smart-ui-button round bind:click="addCartClick" customClass="add-cart-btn" size="large" style="width:100%" type="primary">
+                                <text wx:if="{{item.min_sale_num}}">+{{utils.i18n.t( '{}份起售',i18nData,[ utils.showMaxNum(item.min_sale_num) ] )}}</text>
+                                <text wx:else>{{utils.i18n.t('加入购物车',i18nData)}}</text>
+                                <auth-user catch:deny="authUserCallback" catch:error="authUserCallback" catch:success="authUserCallback" catchtap="onTapAuthUser" class="abs-full unvisible z-index-100" mpBridge="{{sqbBridge}}" wx:if="{{weixinAuthData.shouldAuthUser}}"></auth-user>
+                            </smart-ui-button>
+                        </view>
+                        <view class="add-btn flex-center color-white text-34" style="background:#999" wx:else>{{utils.i18n.t('抢光啦',i18nData)}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</smart-ui-action-sheet>
+<smart-dialog-counter isGoodsDetail absCount="{{count||1}}" catch:cancel="cancelCountChange" catch:confirm="confirmCountChange" catch:showToast="handleToastMessage" i18nData="{{i18nData}}" info="{{info}}" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}" wx:if="{{enterCountShow}}"></smart-dialog-counter>
+<view class="dialog-material-wrap">
+    <smart-dialog-material catch:cancel="onMaterialDialogCancel" catch:confirm="onMaterialDialogConfirm" goods="{{currentToCartGoods}}" i18nData="{{i18nData}}" show="{{showMaterialDialog}}" sqbBridge="{{sqbBridge}}"></smart-dialog-material>
+</view>

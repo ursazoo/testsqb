@@ -1,0 +1,26 @@
+<view class="store-member-info-card-data">
+    <view bindtap="toStoredAccount" class="store-member-info-card-data-item" wx:if="{{userAssets.balanceFormatted}}">
+        <view class="store-member-info-card-data-item-amount">{{userAssets.balanceFormatted||0}}</view>
+        <view class="store-member-info-card-data-item-title">{{translatedValue.storeMemberInfoCard_stored}}</view>
+    </view>
+    <view bindtap="toMemberAccount" class="store-member-info-card-data-item" wx:if="{{userAssets.membershipNum}}">
+        <view class="store-member-info-card-data-item-amount">{{userAssets.membershipNum}}</view>
+        <view class="store-member-info-card-data-item-title">{{translatedValue.storeMemberInfoCard_rightsCard}}</view>
+    </view>
+    <view bindtap="toCoupons" class="store-member-info-card-data-item" wx:if="{{userAssets.couponNum}}">
+        <view class="store-member-info-card-data-item-amount">{{userAssets.couponNum}}</view>
+        <view class="store-member-info-card-data-item-title">{{translatedValue.storeMemberInfoCard_coupons}}</view>
+    </view>
+    <view bindtap="toMemberPointsDetail" class="store-member-info-card-data-item" wx:if="{{userAssets.memberPoints!==undefined}}">
+        <view class="store-member-info-card-data-item-amount">{{userAssets.memberPoints}}</view>
+        <view class="store-member-info-card-data-item-title">{{translatedValue.storeMemberInfoCard_points}}</view>
+    </view>
+    <view bindtap="toStoredPay" class="store-member-info-card-data-item" wx:if="{{userAssets.balance}}">
+        <mkss-iconfont mkssIconfontCustom="store-member-info-card-data-item-qrcode" type="storeMemberInfoCardStoredCode"></mkss-iconfont>
+        <view class="store-member-info-card-data-item-title">{{isGroupMealMerchant?'消费码':translatedValue.storeMemberInfoCard_code}}</view>
+    </view>
+    <view bindtap="toMemberCode" class="store-member-info-card-data-item" wx:elif="{{userAssets.isMember}}">
+        <mkss-iconfont mkssIconfontCustom="store-member-info-card-data-item-qrcode" type="storeMemberInfoCardStoredCode"></mkss-iconfont>
+        <view class="store-member-info-card-data-item-title">{{translatedValue.storeMemberInfoCard_membershipCode}}</view>
+    </view>
+</view>

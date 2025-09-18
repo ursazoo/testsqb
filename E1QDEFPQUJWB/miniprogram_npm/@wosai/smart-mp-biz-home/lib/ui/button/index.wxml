@@ -1,0 +1,12 @@
+<button appParameter="{{appParameter}}" ariaLabel="{{ariaLabel}}" bindagreeprivacyauthorization="onAgreePrivacyAuthorization" bindchooseavatar="onChooseAvatar" bindcontact="onContact" binderror="onError" bindgetphonenumber="onGetPhoneNumber" bindgetrealtimephonenumber="onGetRealTimePhoneNumber" bindgetuserinfo="onGetUserInfo" bindlaunchapp="onLaunchApp" bindopensetting="onOpenSetting" businessId="{{businessId}}" catchtap="{{disabled||loading?'':'onClick'}}" class="custom-class {{customClass}} {{utils.bem( 'button',[ type,size,{block:block,round:round,plain:plain,square:square,loading:loading,disabled:disabled,hairline:hairline,unclickable:disabled||loading} ] )}} {{hairline?'smart-hairline--surround':''}}" data-detail="{{dataset}}" formType="{{formType}}" hoverClass="{{disabled||loading?'':'smart-button--active hover-class '+hoverClass}}" id="{{id||buttonId}}" lang="{{lang}}" openType="{{disabled||loading||canIUseGetUserProfile&&openType==='getUserInfo'?'':openType}}" sendMessageImg="{{sendMessageImg}}" sendMessagePath="{{sendMessagePath}}" sendMessageTitle="{{sendMessageTitle}}" sessionFrom="{{sessionFrom}}" showMessageCard="{{showMessageCard}}" style="{{computed.rootStyle( {plain:plain,color:color,customStyle:customStyle} )}}">
+    <block wx:if="{{loading}}">
+        <smart-loading color="{{computed.loadingColor( {type:type,color:color,plain:plain} )}}" customClass="loading-class {{loadingClass}}" size="{{loadingSize}}" type="{{loadingType}}"></smart-loading>
+        <view class="smart-button__loading-text" wx:if="{{loadingText}}">{{loadingText}}</view>
+    </block>
+    <block wx:else>
+        <smart-icon class="smart-button__icon" classPrefix="{{classPrefix}}" customClass="icon-class {{iconClass}}" customStyle="line-height: inherit;" name="{{icon}}" size="{{iconSize}}" wx:if="{{icon}}"></smart-icon>
+        <view class="smart-button__text button-text-class {{buttonTextClass}}">
+            <slot></slot>
+        </view>
+    </block>
+</button>

@@ -1,0 +1,21 @@
+<view class="sqb-price custom-class {{customClass}} ">
+    <block wx:if="{{linePricePosition==='before'}}">
+        <view class="sqb-price__line" wx:if="{{linePrice}}">
+            <text class="currency line-currency-class {{lineCurrencyClass}}">¥</text>
+            <text class="amount line-amount-class {{lineAmountClass}}">{{linePrice}}</text>
+        </view>
+    </block>
+    <view class="sqb-price__display">
+        <text class="minus" wx:if="{{minus}}">-</text>
+        <text class="currency display-currency-class {{displayCurrencyClass}}">¥</text>
+        <text class="amount display-amount-class {{displayAmountClass}}">{{price}}</text>
+    </view>
+    <text class="unit" wx:if="{{saleUnit}}">/{{saleUnit}}</text>
+    <text class="unit suffix" wx:if="{{suffix}}">{{suffix}}</text>
+    <block wx:if="{{linePricePosition==='after'}}">
+        <view class="sqb-price__line" wx:if="{{linePrice}}">
+            <text class="currency line-currency-class {{lineCurrencyClass}}">¥</text>
+            <text class="amount line-amount-class {{lineAmountClass}}">{{linePrice}}</text>
+        </view>
+    </block>
+</view>

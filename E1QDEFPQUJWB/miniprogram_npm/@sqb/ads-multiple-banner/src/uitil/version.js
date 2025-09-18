@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.version=exports.name=void 0;exports.version="2.43.0";exports.name="@sqb/ads-multiple-banner";

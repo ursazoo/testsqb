@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.loadSensors=function(e){require("../sensors-indep/miniprogram_npm/@sqb/mp-sqb-bridge-sensors/index.js",(function(s){e.sensors.loadImplementation(s.mpSensors)}),(function(e){var s=e.mod,o=e.errMsg;console.error("mp-sqb-bridge-sensors 异步引用失败 path: ".concat(s,", ").concat(o))}))};

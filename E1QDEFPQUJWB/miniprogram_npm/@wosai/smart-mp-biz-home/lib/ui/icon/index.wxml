@@ -1,0 +1,5 @@
+<view bindtap="onClick" class="custom-class {{customClass}} right-icon-class {{rightIconClass}} {{computed.rootClass( {classPrefix:classPrefix,name:name,disabled:disabled,isTrigger:isTrigger} )}}" style="{{computed.rootStyle( {customStyle:customStyle,color:color,size:size,fontSize:fontSize,width:width,height:height,bgColor:bgColor,borderColor:borderColor,radius:radius,rotate:rotate,round:round,border:border,lineHeight:lineHeight} )}}">
+    <image class="smart-icon__image" mode="aspectFit" src="{{name}}" wx:if="{{is.isImage(name)}}"></image>
+    <smart-info customClass="smart-icon__info info-class {{infoClass}}" dot="{{dot}}" info="{{info}}" wx:if="{{info!==undefined&&info!==null||dot}}"></smart-info>
+    <slot></slot>
+</view>

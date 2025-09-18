@@ -1,0 +1,57 @@
+<view class="smart-search-page smart-page" style="{{computed.toCSSVars(theme.style)}}">
+    <smart-main-provider fullHeight customClass="relative" dialogClass="dialog-class" id="main-provider" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}">
+        <smart-i18n-provider id="smart-i18n-provider" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}">
+            <view class="{{utils.classNames( 'search-component-wrap',{padding:isCartShow} )}}">
+                <view class="input-container">
+                    <view class="input-content flex-center">
+                        <smart-ui-icon color="#999" name="search-brief" size="20"></smart-ui-icon>
+                        <input bind:confirm="bindSearchConfirm" bindinput="bindinput" class="input-context" confirmType="search" placeholder="{{utils.i18n.t('请输入商品名',i18nData)}}" value="{{search}}"></input>
+                        <view catchtap="onClearSearch" class="flex-center close-icon-wrap" wx:if="{{search}}">
+                            <smart-ui-icon catch:click="onClearSearch" color="#ffffff" name="plus" rotate="{{45}}" size="20" width="20"></smart-ui-icon>
+                        </view>
+                    </view>
+                    <view catchtap="bindSearchConfirm" class="search-btn-text" style="{{utils.toStyle(config.btnSearchStyle)}}" wx:if="{{search}}">{{utils.i18n.t('搜索',i18nData)}}</view>
+                </view>
+                <view class="history-wrap" wx:if="{{!hasDone&&historyLists.length}}">
+                    <view class="history-title flex-row flex-center-y flex-between">
+                        <text>{{utils.i18n.t('历史记录',i18nData)}}</text>
+                        <smart-ui-icon catch:click="clearSearchHistory" color="#9B9B9B" name="trash" size="{{18}}" width="{{18}}"></smart-ui-icon>
+                    </view>
+                    <view class="flex-row flex-wrap">
+                        <view catchtap="clickHistoryItem" class="history-item" data-index="{{index}}" hoverClass="common-hover" wx:for="{{historyLists}}" wx:key="*this">{{item}}</view>
+                    </view>
+                </view>
+                <view class="content-container">
+                    <view class="list-wrap" wx:if="{{lists.length}}">
+                        <scroll-view scrollY bindscrolltolower="bindScrollLower" class="scroll-wrap">
+                            <view class="search-goods-wrap" wx:for="{{lists}}" wx:key="id">
+                                <smart-goods-item showStock showCounter catch:authOnce="onAuthOnceUser" catch:choose="clickGoodChoose" catch:click="clickGoodItem" catch:dec="decCartClick" catch:focus="bindListfocusClick" catch:goodsClick="onGoodsClick" catch:plus="addCartClick" catch:selectCombo="selectCombo" catch:showToast="handleToastMessage" customClass="search-goods-item" disabled="{{!canPlaceOrder}}" goodsImgHeight="{{79}}" goodsImgWidth="{{79}}" i18nData="{{i18nData}}" info="{{item}}" input="{{true}}" isRetail="{{isRetail}}" isUseLocalCart="{{isUseLocalCart}}" showAttachedInfo="{{false}}" sqbBridge="{{sqbBridge}}" useCount="{{goods.spu_type!=='PACKAGE'}}" weixinAuthData="{{weixinAuthData}}"></smart-goods-item>
+                            </view>
+                        </scroll-view>
+                    </view>
+                    <smart-ui-empty customClass="w-f100 empty-wrap" description="{{utils.i18n.t('没有搜到相关商品哦',i18nData)+'~'}}" image="default" wx:if="{{hasDone&&!lists.length}}"></smart-ui-empty>
+                </view>
+                <smart-notice-bar i18nData="{{i18nData}}" noticeBarClass="dialog-class" noticeShowType="{{noticeShowType}}" sqbBridge="{{sqbBridge}}" wx:if="{{noticeShowType}}"></smart-notice-bar>
+                <smart-submit-bar actionSheetCustomClass="submit-bar-action-sheet" cart="{{cart}}" catch:authOnce="onAuthOnceUser" catch:downCartGoodsNum="decCartClick" catch:focus="bindCartFocusClick" catch:goodsClick="onGoodsClick" catch:showClearCartDialog="handleClearCartDialog" catch:showToast="handleToastMessage" catch:storedRuleSelectedChange="onStoredRuleSelectedChange" catch:submit="submitClick" catch:upCartGoodsNum="addCartClick" customClass="submit-bar" discount="{{discount}}" i18nData="{{i18nData}}" isStoredPaySelected="{{isStoredPaySelected}}" isUseLocalCart="{{isUseLocalCart}}" mpBridge="{{mpBridge}}" serviceTypeName="{{serviceTypeName}}" show="{{isCartShow}}" sqbBridge="{{sqbBridge}}" weixinAuthData="{{weixinAuthData}}">
+                    <view class="flex-center" style="width:100%;height:100%">
+                        <view wx:if="{{isLowerMinDeliveryPrice}}">{{!!actualPrice?utils.i18n.t( '还差{}元起送',i18nData,[ utils.toYuan(minusPrice) ] ):utils.i18n.t( '{}元起送',i18nData,[ utils.toYuan(minDeliveryPrice) ] )}}</view>
+                        <view catchtap="onTapAuthUser" style="width:100%;height:100%;position:relative" wx:else>
+                            <view catchtap="submitClick" class="flex-center" style="width:100%;height:100%">{{utils.i18n.t(submitText,i18nData)}}</view>
+                            <button class="auth-phone" onError="authPhoneReject" onGetAuthorize="authPhoneClick" openType="getAuthorize" scope="phoneNumber" wx:if="{{aliShouldAuthPhone&&sqbBridge.is_MY_CAMPUS}}"></button>
+                        </view>
+                    </view>
+                </smart-submit-bar>
+                <smart-page-container catch:afterleave="onPageContainerAfterLeave" overlayStyle="background-color: transparent;" show="{{goodDetailShow}}" zIndex="{{11000}}">
+                    <smart-goods-detail cart="{{cartDataForGoodsDetail}}" catch:addToCart="addCartClick" catch:authOnce="onAuthOnceUser" catch:close="closeGoodDetailSheet" catch:showToast="handleToastMessage" customClass="search-goods-detail" disabled="{{!canPlaceOrder}}" displayConfig="{{imageDisplayConfig}}" i18nData="{{i18nData}}" imageCustomClass="goods-detail-image" info="{{currentGood}}" isRetail="{{isRetail}}" mpBridge="{{mpBridge}}" show="{{goodDetailShow}}" sqbBridge="{{sqbBridge}}" weixinAuthData="{{weixinAuthData}}"></smart-goods-detail>
+                </smart-page-container>
+                <smart-dialog-counter catch:cancel="cancelCountChange" catch:confirm="confirmCountChange" catch:showToast="handleToastMessage" i18nData="{{i18nData}}" info="{{currentEnterGoods}}" mbBridge="{{mbBridge}}" sqbBridge="{{sqbBridge}}" wx:if="{{enterCountShow}}"></smart-dialog-counter>
+                <smart-ui-dialog useSlot catch:close="dialogClick" confirmButtonText="{{utils.i18n.t('我知道了',i18nData)}}" customClass="dialog-class" key="time-dialog" show="{{isSaleDialogShow}}" title="{{salesTimeInfo.title}}" wx:if="{{isSaleDialogShow}}">
+                    <view class="flex-column flex-center text-black text-30 font-regular">
+                        <view wx:if="{{salesTimeInfo.date}}">{{salesTimeInfo.date}}</view>
+                        <view class="pt-30">{{salesTimeInfo.cycle?salesTimeInfo.cycle+': ':''}}{{salesTimeInfo.times}}</view>
+                    </view>
+                </smart-ui-dialog>
+            </view>
+        </smart-i18n-provider>
+    </smart-main-provider>
+</view>

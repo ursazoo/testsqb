@@ -1,0 +1,1 @@
+var style = require("p_./E1QDEFPQUJWB/miniprogram_npm/@wosai/smart-mp-biz-home/lib/ui/wxs/style.wxs");function barStyle(data){return(style(({'z-index':data.zIndex,'padding-top':data.safeAreaInsetTop ? data.statusBarHeight + 'px':0,'height':data.headerBarHeight + 'px','background':data.background,})))};module.exports = ({barStyle:barStyle,});

@@ -1,0 +1,12 @@
+<smart-ui-action-sheet round catch:click-left-title="close" catch:click-overlay="close" class="time-sheet-wrap time-sheet-class {{timeSheetClass}}" customClass="flex-column" leftTitleClass="text-26" leftTitle="{{utils.i18n.t('取消',i18nData)}}" show="{{show}}" title="{{TITLE_DICT[type]&&utils.i18n.t(TITLE_DICT[type].title,i18nData)}}" titleClass="text-32 color-black fw-500 px-40" zIndex="{{1000}}">
+    <view class="flex-row flex-item overflow-hidden time-sheet-wrap">
+        <scroll-view class="text-26 color-black day-wrap" scrollY="{{true}}">
+            <view catchtap="clickDay" class="flex-center day-item {{utils.classNames( {dayItemActive:_dayIndex===index} )}}" data-index="{{index}}" wx:for="{{days}}" wx:key="index">{{item}}</view>
+        </scroll-view>
+        <scroll-view class="flex-item time-list-wrap" scrollY="{{true}}">
+            <smart-ui-cell border center catch:click="clickTime" customClass="px-30" data-index="{{index}}" title="{{item}}" titleClass="text-26 color-black {{index===_timeIndex?'fw-500':''}}" wx:for="{{times[_dayIndex]}}" wx:key="index">
+                <smart-ui-icon customClass="selected-tag" name="tick" size="22PX" slot="right-icon" wx:if="{{index===_timeIndex}}"></smart-ui-icon>
+            </smart-ui-cell>
+        </scroll-view>
+    </view>
+</smart-ui-action-sheet>

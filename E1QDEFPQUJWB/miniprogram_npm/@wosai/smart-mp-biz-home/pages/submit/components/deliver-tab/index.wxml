@@ -1,0 +1,64 @@
+<smart-card customClass="deliver-tab-container custom-class {{customClass}} bg-white overflow-hidden">
+    <view class="deliver-tab-wrap flex-column items-center color-666 text-26" slot="header">
+        <view class="tab-wrap flex flex-end relative" wx:if="{{tabBarData.length>1}}">
+            <view catchtap="setOrderType" class="flex-center {{utils.classNames( item.value,{active:serviceTypeName===item.value} )}}" data-item="{{item}}" wx:for="{{tabBarData}}" wx:key="value">{{utils.i18n.t(item.name,i18nData)}}</view>
+        </view>
+    </view>
+    <view class="bg-white relative take-out-wrap" wx:if="{{serviceTypeName===TAKE_OUT_ORDER}}">
+        <view class="{{isShowAddressAndTimeTip?'address-time-unselected':''}}">
+            <view class="{{isShowAddressTip?'address-unselected':''}}">
+                <smart-ui-cell center isLink catch:click="clickAddress" customClass="pd-30" iconRotate="180" rightIconClass="right-icon-content" title="{{addressName&&defaultAddress.valid?addressName:!defaultAddress.valid?utils.i18n.t('请选择收货地址',i18nData):utils.i18n.t('新增收货地址',i18nData)}}" titleClass="color-black text-36 fw-500" useLabelSlot="{{true}}">
+                    <view class="text-26 color-666 font-regular fw-400" slot="label" wx:if="{{addressName&&defaultAddress.valid}}">
+                        <text>{{defaultAddress.userName}}({{defaultAddress.gender===1?utils.i18n.t('先生',i18nData):utils.i18n.t('女士',i18nData)}})</text>
+                        <text class="pl-10">{{defaultAddress.cellphone}}</text>
+                    </view>
+                </smart-ui-cell>
+            </view>
+            <view class="{{isShowTimeTip?'time-unselected':''}}">
+                <smart-ui-cell catch:click="clickSelectTime" customClass="pd-30" data-target="{{TAKE_OUT_ORDER}}" iconRotate="180" isLink="{{true}}" rightIconClass="right-icon-content" value="{{utils.i18n.t(currentTime,i18nData)||utils.i18n.t('选择送达时间',i18nData)}}" valueClass="text-26 fw-500 smart-deliver-time">
+                    <view class="flex-row flex-center-y" slot="title">
+                        <view class="pr-20 text-30 color-black">{{utils.i18n.t('送达时间',i18nData)}}</view>
+                        <smart-ui-tag customClass="flex flex-center smart-tag-content" wx:if="{{!isThirdPartyDelivery&&computed.hasMultipleTimes(predetermineTime)}}">{{utils.i18n.t('可预订',i18nData)}}</smart-ui-tag>
+                    </view>
+                </smart-ui-cell>
+            </view>
+        </view>
+        <view class="user-delivery bg-white pd-30" wx:if="{{floorData&&floorData.length}}">
+            <view class="px-20 pt-20 pb-26 bg-f6 rounded-b-12">
+                <view class="color-black text-32 fw-500">{{utils.i18n.t('是否配送上楼',i18nData)}}</view>
+                <view class="pt-20 pb-20 flex-row flex-between">
+                    <view catch:tap="onClickUserDelivery" class="user-delivery__item flex-row flex-center-y {{_userDeliveryData[index].status?'selected':''}}" data-index="{{index}}" data-item="{{item.id}}" wx:for="{{_userDeliveryData}}" wx:key="index">
+                        <smart-ui-icon customClass="pl-20 pr-12 user-delivery__icon" name="{{index===0?'upstairs':'downstairs'}}" size="28"></smart-ui-icon>
+                        <view class="user-delivery__detail flex-column">
+                            <view class="user-delivery__detail__name color-black text-30 fw-500 {{_userDeliveryData[index].status?'selected':''}}">{{utils.i18n.t(item.name,i18nData)}}</view>
+                            <view class="user-delivery__detail__floor color-black text-22" wx:if="{{item.floor}}">{{item.floor}}</view>
+                            <view class="text-22 color-999">{{utils.i18n.t(item.fee_desc,i18nData)}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="bg-white" wx:if="{{serviceTypeName===PRE_ORDER}}">
+        <smart-ui-cell customClass="pt-20 pb-26 px-30" label="{{store.storeAddress?store.storeAddress.address+(store.storeAddress.houseNumber||''):''}}" labelClass="label-content font-regular fw-400" title="{{store.storeName}}" titleClass="color-black text-36 fw-500"></smart-ui-cell>
+        <view class="{{isShowTimeTip?'time-unselected':''}}">
+            <smart-ui-cell catch:click="clickSelectTime" customClass="pt-20 pb-26 px-30" iconRotate="180" isLink="{{true}}" rightIconClass="right-icon-content" value="{{utils.i18n.t(currentTime,i18nData)}}" valueClass="text-26 fw-500 smart-deliver-time">
+                <view class="flex-row flex-center-y" slot="title">
+                    <view class="pr-20 text-30 color-black">{{utils.i18n.t('自取时间',i18nData)}}</view>
+                    <smart-ui-tag customClass="flex flex-center smart-tag-content">{{utils.i18n.t('可预订',i18nData)}}</smart-ui-tag>
+                </view>
+            </smart-ui-cell>
+        </view>
+        <smart-ui-cell center customClass="pt-20 pb-26 flex-center-y px-30" title="{{utils.i18n.t('预留电话',i18nData)}}" titleClass="text-30 color-black phone-content">
+            <view class="flex-row flex-right flex-center-y">
+                <input controlled adjustPosition="{{true}}" bindblur="onPhoneInputBlur" bindinput="onInputPhone" class="right-content pr-16" placeholder="{{utils.i18n.t('请输入手机号',i18nData)}}" type="number" value="{{phone}}"></input>
+                <view class="flex-center smart-phone-button relative" wx:if="{{!isWeixin}}">{{utils.i18n.t('自动填写',i18nData)}}<button class="abs-full alipay-phone" onError="authPhoneReject" onGetAuthorize="authPhoneClick" openType="getAuthorize" scope="phoneNumber" wx:if="{{sqbBridge.is_MY_CAMPUS}}"></button>
+                    <auth-phone catch:deny="onAuthPhoneCallback" catch:error="onAuthPhoneCallback" catch:success="onAuthPhoneCallback" catchtap="onTapAuthUser" class="abs-full unvisible" extClass="abs-full unvisible" mpBridge="{{sqbBridge}}" wx:else></auth-phone>
+                </view>
+            </view>
+            <view slot="right-icon" wx:if="{{isWeixin}}">
+                <smart-ui-icon customClass="right-icon-write-content" name="write"></smart-ui-icon>
+            </view>
+        </smart-ui-cell>
+    </view>
+</smart-card>

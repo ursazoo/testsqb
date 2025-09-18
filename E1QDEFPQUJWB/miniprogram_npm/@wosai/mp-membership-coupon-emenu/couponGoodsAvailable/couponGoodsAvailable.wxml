@@ -1,0 +1,11 @@
+<view catchtap="onVisibleChange" class="coupon-goods-available" wx:if="{{count>0}}">
+    <view class="coupon-goods-available__content">
+        <view class="coupon-goods-available__count">
+            <view class="coupon-goods-available__count-number">{{count}}</view>
+            <view class="coupon-goods-available__count-unit">张</view>
+        </view>
+        <view class="coupon-goods-available__desc">{{translatedValue.couponGoodsAvailable_vouchers}}</view>
+    </view>
+    <view class="coupon-goods-available__use-button">{{translatedValue.couponGoodsAvailable_use}}</view>
+    <view class="coupon-goods-available__arrow-icon"></view>
+</view>

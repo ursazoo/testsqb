@@ -1,0 +1,27 @@
+<view class="create-member-in-submit__eat-save-more" wx:if="{{eatSaveMoreDetail&&(eatSaveMoreDetail.userAllActiveEatSaveMoreCards.length>0||eatSaveMoreDetail.storeEatSaveMoreCard)}}">
+    <eat-save-more bindonEatSaveMoreActivity="onEatSaveMoreActivity" eatSaveMoreDetail="{{eatSaveMoreDetail}}" mpBridge="{{mpBridge}}" storeId="{{storeId}}"></eat-save-more>
+</view>
+<view class="create-member-in-submit-page" wx:if="{{show}}">
+    <view class="create-member-in-submit-page-content_card">
+        <view class="create-member-in-submit-page-header">
+            <view class="create-member-in-submit-page-title">成为会员可享更多专属权益</view>
+            <view class="create-member-in-submit-page-join_btn">立即入会<x-auth-phone authTarget="{{authTarget}}" bindonPhoneNumberSuccess="onPhoneNumberSuccess" checkIsLogin="{{true}}" isLogin="{{false}}" mpBridge="{{mpBridge}}" needAuthPrivacyList="{{needAuthPrivacyList}}" sceneCode="20005" wx:if="{{!isLogin}}"></x-auth-phone>
+                <view bindtap="onJoin" class="mkss--button mkss--hidden-holder" hoverClass="mkss--pointer" wx:else></view>
+            </view>
+        </view>
+        <view class="create-member-in-submit-page-items">
+            <view class="create-member-in-submit-page-item" wx:if="{{discountInfo.member_global_discount&&discountInfo.member_global_discount.compute_rule&&discountInfo.member_global_discount.compute_rule[0]}}">
+                <image class="create-member-in-submit-page-item-image" src="https://images.wosaimg.com/5c/c1b2524699a7883899b3ece64e993addf20af5.png"></image>会员全场{{discountInfo.member_global_discount.compute_rule[0].compute_amount/10}}折</view>
+            <view class="create-member-in-submit-page-item" wx:if="{{discountInfo.member_goods_discount&&discountInfo.member_goods_discount.compute_rule&&discountInfo.member_goods_discount.compute_rule[0]}}">
+                <image class="create-member-in-submit-page-item-image" src="https://images.wosaimg.com/3d/8d0889a0accfbf14ac07e07fbbe15f6fa4962f.png"></image>部分商品{{discountInfo.member_goods_discount.compute_rule[0].compute_amount/10}}折起</view>
+            <view class="create-member-in-submit-page-item" wx:if="{{discountInfo.member_price_discount}}">
+                <image class="create-member-in-submit-page-item-image" src="https://images.wosaimg.com/88/e77d49d1b7711c760af04be32efd6477ed36ac.png"></image>商品会员价</view>
+        </view>
+        <view class="create-member-in-submit-page-protocol">
+            <view bindtap="onToggleProtocol" class="create-member-in-submit-page-protocol_checkbox">
+                <mkss-iconfont mkssIconfontCustom="create-member-in-submit-page-protocol_checkbox-checked" type="check" wx:if="{{isProtocolChecked}}"></mkss-iconfont>
+                <view class="create-member-in-submit-page-protocol_checkbox-unchecked" wx:else></view>
+            </view>同意<view catchtap="onViewProtocol" class="create-member-in-submit-page-protocol_link">《会员技术服务协议》</view>
+        </view>
+    </view>
+</view>

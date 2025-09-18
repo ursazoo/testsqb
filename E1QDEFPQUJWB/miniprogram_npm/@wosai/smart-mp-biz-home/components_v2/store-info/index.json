@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"smart-card":"../card/index","smart-ui-icon":"../../lib/ui/icon/index","smart-ui-cell":"../../lib/ui/cell/index","smart-ui-button":"../../lib/ui/button/index","smart-ui-tag":"../../lib/ui/tag/index","smart-expand":"../expand/index"}}

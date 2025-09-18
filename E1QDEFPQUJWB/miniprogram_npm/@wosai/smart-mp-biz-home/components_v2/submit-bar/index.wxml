@@ -1,0 +1,74 @@
+<view class="smart-submit-bar-mask" wx:if="{{isShowSubmitBarMask}}"></view>
+<view catchtouchmove class="smart-submit-bar {{cartDetailShow?'submit-bar-opened':''}} custom-class {{customClass}} {{config.themeName}}">
+    <view class="submit-bar-tip">
+        <view class="flex-center tip-wrap {{utils.classNames( {tipWrapShow:addCartTipShow} )}}" hidden="{{!addCartTipShow}}">
+            <image class="header" src="{{last.user_icon}}"></image>
+            <block wx:if="{{last.last_deal_type==='ADD'}}">
+                <view>{{last.user_name}}{{utils.i18n.t('点了',i18nData)}}</view>
+                <view class="good-name ellipsis">{{last.name}}</view>
+                <view style="font-weight:bold;font-size:28rpx">+{{last.last_add_num}}</view>
+            </block>
+            <block wx:if="{{last.last_deal_type==='CLEAN'}}">
+                <view>{{last.user_name}}</view>
+                <view>{{utils.i18n.t('清空了购物车',i18nData)}}</view>
+            </block>
+        </view>
+        <view hidden="{{_isPayFirstRoundMeal||cartDetailShow||addCartTipShow||_cart.sn}}">
+            <mkss-coupon-goods-available catch:onCouponGoodsCount="onCouponGoodsCount" catch:onVisibleChange="onVisibleChange" merchantId="{{store.merchantId}}" mpBridge="{{mpBridge}}" serviceTypeName="{{serviceTypeName}}" storeId="{{store.storeId}}" theme="{{theme}}" themeName="{{config.themeName}}"></mkss-coupon-goods-available>
+        </view>
+    </view>
+    <view class="flex-row flex-center-y submit-bar-content-wrap">
+        <view catchtap="clickCartIcon" class="flex-item flex-row flex-center-y cart h-full {{utils.classNames( {cartEmpty:_cart.total<=0} )}}">
+            <view class="relative" id="cart" wx:if="{{!isZeroPay}}">
+                <view catch:tap="clickCartIcon" class="cart-icon-bg"></view>
+                <smart-badge customClass="absolute  z-99 badge-var" value="{{_cart.total}}" wx:if="{{_cart.total>0}}"></smart-badge>
+            </view>
+            <view class="price-box color-black text-30 fw-500" wx:else>
+                <smart-price customClass="smart-price-class grid-flow-col" price="{{utils.toYuan(0)}}"></smart-price>
+            </view>
+            <view class="price-box flex-column" wx:if="{{_cart.total_price>=0&&_cart.total>0}}">
+                <view class="hide-price pl-16 text-28" wx:if="{{hideTotalPrice&&serviceTypeName===SUBSCRIBE_ORDER}}">已点{{_cart.total||0}}份菜品</view>
+                <block wx:elif="{{!isStoredPaySelected}}">
+                    <view class="flex-row flex-baseline">
+                        <smart-price customClass="smart-price-class grid-flow-col" linePrice="{{totalDiscount&&showDiscount?utils.toYuan(_cart.total_price):''}}" linePricePosition="after" price="{{utils.toYuan(showDiscount?_cart.total_price-totalDiscount:_cart.total_price)}}"></smart-price>
+                    </view>
+                    <view class="flex-row flex-center-y stored-exclusive-tag" wx:if="{{isStoredRedeemDiscount}}">{{utils.i18n.t('储值专享价',i18nData)}}</view>
+                </block>
+                <block wx:else>
+                    <view class="amount price">
+                        <text>{{utils.toYuan(customAmount)}}</text>
+                    </view>
+                    <view class="submit-bar-description ellipsis-2" wx:if="{{customDescription}}">{{customDescription}}<text class="submit-bar-description___price" wx:if="{{_cart.total_price}}">¥{{utils.toYuan(_cart.total_price-totalDiscount)}}</text>
+                    </view>
+                </block>
+            </view>
+        </view>
+        <view catchtap="submitClick" class="flex-center submit {{utils.classNames( {submitEmpty:!hasCartDataShow&&!isZeroPay,submitEn:!is_CN} )}}" hoverClass="{{hasCartDataShow?'common-hover':''}}">
+            <slot wx:if="{{hasCartDataShow}}"></slot>
+            <view catch:tap="clickPay" wx:elif="{{isZeroPay}}">{{utils.i18n.t('立即支付',i18nData)}}</view>
+            <view wx:else>{{utils.i18n.t('去结算',i18nData)}}</view>
+        </view>
+    </view>
+    <slot name="agreement"></slot>
+</view>
+<smart-ui-action-sheet bind:close="closeSheet" customClass="action-sheet-custom-class {{actionSheetCustomClass}} {{cartDetailShow?'':'action-sheet-custom-class-hide'}}" destroyed="{{false}}" duration="{{actionSheetDuration}}" show="{{cartDetailShow}}" showActionSheetHeader="{{false}}" zIndex="998">
+    <view catchtouchmove class="cart-goods-list overflow-hidden rounded-t-20" style="position:relative">
+        <view class="title-wrap">
+            <view class="text-26 text-black fw-400">
+                <text>{{utils.i18n.t('已选商品',i18nData)}}</text>
+            </view>
+            <view catchtap="clearSheet" class="clear-wrap">
+                <smart-ui-icon color="#9B9B9B" name="trash" size="18" width="18"></smart-ui-icon>
+                <text class="clear-wrap-text" style="margin-left:6rpx">{{utils.i18n.t('清空',i18nData)}}</text>
+            </view>
+        </view>
+        <scroll-view class="cart-detail {{showMkssStoredActivity?'cart-detail-mkss':''}}" disableLowerScroll="out-of-bounds" disableUpperScroll="out-of-bounds" scrollY="{{true}}" trapScroll="{{true}}">
+            <view class="cart-item" key="{{item.id}}" wx:if="{{item.num>0}}" wx:for="{{cartData.records}}" wx:key="uuid">
+                <smart-goods-item useCount showDiscountFlag showDescExpand isShowSecondText isCartShow authUserProps="{{authUserProps}}" bind:dec="decCart" bind:plus="plusCart" catch:authOnce="onAuthOnceUser" catch:focus="bindfocusClick" catch:goodsClick="onGoodsClick" catch:showToast="handleToastMessage" customClass="cart-goods-item-class {{cartGoodsItemClass}}" goodsImgHeight="{{75}}" goodsImgWidth="{{75}}" i18nData="{{i18nData}}" index="{{index}}" info="{{item}}" isExpandDes="{{item.spu_type==='PACKAGE'}}" isUseLocalCart="{{isUseLocalCart}}" scene="cart" showActivityPrice="true" showGiftCard="{{false}}" showPriceSuffix="{{false}}" size="sm" sqbBridge="{{sqbBridge}}" weixinAuthData="{{weixinAuthData}}"></smart-goods-item>
+            </view>
+        </scroll-view>
+        <view class="mkss-stored-activity-in-cart" wx:if="{{showMkssStoredActivity}}">
+            <mkss-stored-activity-in-cart amount="{{_cart.total_price?_cart.total_price-totalDiscount:0}}" bind:storedRuleSelectedChange="onStoredRuleSelectedChange" cartVisible="{{cartDetailShow}}" config="{{config}}" isSelected="{{isStoredPaySelected}}" isStoredRedeemDiscount="{{isStoredRedeemDiscount}}" mpBridge="{{mpBridge}}" originalPrice="{{_cart.total_price}}" sqbBridge="{{sqbBridge}}" storeId="{{store.storeId}}" theme="{{theme}}" wx:if="{{storeId}}"></mkss-stored-activity-in-cart>
+        </view>
+    </view>
+</smart-ui-action-sheet>

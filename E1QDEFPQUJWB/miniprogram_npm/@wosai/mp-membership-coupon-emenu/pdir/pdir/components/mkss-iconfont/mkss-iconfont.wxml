@@ -1,0 +1,1 @@
+<view class="mkss-iconfont mkss-iconfont-{{type}} mkss-iconfont-custom" wx:if="{{type}}"></view>

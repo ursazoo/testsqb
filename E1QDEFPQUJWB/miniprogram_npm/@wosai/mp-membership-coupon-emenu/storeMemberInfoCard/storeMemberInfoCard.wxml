@@ -1,0 +1,72 @@
+<template name="user-assets-bottom">
+    <view class="{{classPrefix}}-user-data-bottom" wx:if="{{banner.userAssetsBottom}}">
+        <view bindtap="toMemberAccount" wx:if="{{banner.userAssetsBottom.membershipNum}}">
+            <view>{{translatedValue.storeMemberInfoCard_rightsCard}}</view>
+            <view class="{{classPrefix}}-user-data-bottom-amount">{{banner.userAssetsBottom.membershipNum}}</view>
+        </view>
+        <view bindtap="toCoupons" wx:if="{{banner.userAssetsBottom.couponNum}}">
+            <view>{{translatedValue.storeMemberInfoCard_coupons}}</view>
+            <view class="{{classPrefix}}-user-data-bottom-amount">{{banner.userAssetsBottom.couponNum}}</view>
+        </view>
+        <view bindtap="toMemberPointsDetail" wx:if="{{banner.userAssetsBottom.memberPoints!==undefined}}">
+            <view>{{translatedValue.storeMemberInfoCard_points}}</view>
+            <view class="{{classPrefix}}-user-data-bottom-amount">{{banner.userAssetsBottom.memberPoints}}</view>
+        </view>
+    </view>
+</template>
+<view class="{{classPrefix}}-wrapper custom-class" style="{{themeStyle}}" wx:if="{{banner.type==='ACTIVITY_NOT_MEMBER_NO_ASSETS'}}">
+    <view class="{{classPrefix}}-loading-wrapper" wx:if="{{loading}}"></view>
+    <view class="{{classPrefix}} {{classPrefix}}-with-become-member">
+        <view>
+            <view class="{{classPrefix}}-become-member-title">{{translatedValue.storeMemberInfoCard_beAMemberTip}}</view>
+            <view class="{{classPrefix}}-become-member-icon">
+                <view class="{{classPrefix}}-become-member-icon-discount">
+                    <mkss-iconfont mkssIconfontCustom="{{classPrefix}}-become-member-icon-discount-icon" type="storeMemberInfoCardBecomeDiscount"></mkss-iconfont>
+                </view>
+                <view>会员折扣</view>
+                <view class="{{classPrefix}}-become-member-icon-goods">
+                    <mkss-iconfont mkssIconfontCustom="{{classPrefix}}-become-member-icon-goods-icon" type="storeMemberInfoCardBecomeGoods"></mkss-iconfont>
+                </view>
+                <view>商品特价</view>
+            </view>
+        </view>
+        <view class="{{classPrefix}}-right-content-button">{{translatedValue.storeMemberInfoCard_beAMember}}</view>
+    </view>
+    <x-auth-phone authTarget="{{authTarget}}" bindonPhoneNumberSuccess="onPhoneNumberSuccess" checkIsLogin="{{true}}" isLogin="{{isLogin}}" mpBridge="{{mpBridge}}" needAuthPrivacyList="{{needAuthPrivacyList}}" sceneCode="20005" wx:if="{{!isLogin}}"></x-auth-phone>
+    <view bindtap="onBecomeMemberWithAuthPrivacy" class="mkss--button mkss--hidden-holder" hoverClass="mkss--pointer" wx:else></view>
+</view>
+<view class="{{classPrefix}}-wrapper custom-class" style="{{themeStyle}}" wx:if="{{banner.type==='MEMBER'||banner.type==='ACTIVITY_NOT_MEMBER_ASSETS'||banner.type==='ACTIVITY_MEMBER_CLOSED_ASSETS'||banner.type==='NO_ACTIVITY_NOT_MEMBER_ASSETS'}}">
+    <view class="{{classPrefix}}-loading-wrapper" wx:if="{{loading}}"></view>
+    <view class="{{classPrefix}} {{classPrefix}}-{{banner.userAssetsBottom?'with-bottom-data':''}}">
+        <view class="{{classPrefix}}-user-info-wrapper">
+            <user-info isMember="{{banner.isMember}}" userInfo="{{userInfo}}"></user-info>
+        </view>
+        <view>
+            <user-data bindtoCoupons="toCoupons" bindtoMemberAccount="toMemberAccount" bindtoMemberCode="toMemberCode" bindtoMemberPointsDetail="toMemberPointsDetail" bindtoStoredAccount="toStoredAccount" bindtoStoredPay="toStoredPay" isGroupMealMerchant="{{isGroupMealMerchant}}" translatedValue="{{translatedValue}}" userAssets="{{banner.userAssetsRight}}"></user-data>
+        </view>
+        <template is="user-assets-bottom" data="{{banner:banner,classPrefix:classPrefix,translatedValue:translatedValue}}"></template>
+    </view>
+    <view bindtap="toMemberDetail" class="{{classPrefix}}-bottom" wx:if="{{banner.type==='MEMBER'}}">
+        <view>{{translatedValue.storeMemberInfoCard_daysWithYou}}</view>
+        <view>{{translatedValue.storeMemberInfoCard_viewDetails}}></view>
+    </view>
+    <view class="{{classPrefix}}-bottom" wx:if="{{banner.type==='ACTIVITY_NOT_MEMBER_ASSETS'}}">
+        <view class="{{classPrefix}}-bottom-break-line" wx:if="{{!banner.userAssetsBottom}}"></view>
+        <view class="{{classPrefix}}-bottom-register-wrapper">
+            <view>{{translatedValue.storeMemberInfoCard_registerMember}}</view>
+            <view>{{translatedValue.storeMemberInfoCard_register}}></view>
+        </view>
+        <x-auth-phone authTarget="{{authTarget}}" bindonPhoneNumberSuccess="onPhoneNumberSuccess" checkIsLogin="{{true}}" isLogin="{{isLogin}}" mpBridge="{{mpBridge}}" needAuthPrivacyList="{{needAuthPrivacyList}}" sceneCode="20005" wx:if="{{!isLogin}}"></x-auth-phone>
+        <view bindtap="onBecomeMemberWithAuthPrivacy" class="mkss--button mkss--hidden-holder" hoverClass="mkss--pointer" wx:else></view>
+    </view>
+</view>
+<view class="{{classPrefix}}-wrapper custom-class" style="{{themeStyle}}" wx:if="{{banner.type==='STORED_ACTIVITY'}}">
+    <view class="{{classPrefix}}">
+        <view class="{{classPrefix}}-loading-wrapper" wx:if="{{loading}}"></view>
+        <view>
+            <view class="{{classPrefix}}-stored-title">{{translatedValue.storeMemberInfoCard_rechargeDiscount}}</view>
+            <view class="{{classPrefix}}-stored-content">{{banner.content}}</view>
+        </view>
+        <view bindtap="toStoredActivity" class="{{classPrefix}}-right-content-button">{{translatedValue.storeMemberInfoCard_recharge}}</view>
+    </view>
+</view>

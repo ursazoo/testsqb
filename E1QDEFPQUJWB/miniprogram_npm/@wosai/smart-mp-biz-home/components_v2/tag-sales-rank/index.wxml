@@ -1,0 +1,20 @@
+<view class="goods-item__sales-rank">
+    <view class="goods-item__sales-tag {{hotSaleSeqTagType}}" wx:if="{{hotSaleSeqTagType==='style1'}}">
+        <smart-ui-tag customClass="{{hotSaleSeqTagType}} {{utils.classNames( 'px-10',{grayscale:disabled} )}} hot-sale-seq-tag-class {{hotSaleTagClass}}">
+            <view class="hot-sale-seq-tag-text">{{hotSaleRankingText}}</view>
+        </smart-ui-tag>
+    </view>
+    <view class="goods-item__sales-tag {{hotSaleSeqTagType}}" wx:elif="{{hotSaleSeqTagType==='style2'}}">
+        <smart-ui-tag border customClass="{{hotSaleSeqTagType}} text-22 px-10 py-2 hot-sale-seq-tag-class {{utils.classNames( {grayscale:disabled} )}}">
+            <view class="hot-sale-seq-tag-text">{{hotSaleRankingText}}</view>
+        </smart-ui-tag>
+    </view>
+    <view class="goods-item__sales-tag {{hotSaleSeqTagType}}" wx:elif="{{hotSaleSeqTagType==='style3'}}">
+        <smart-ui-tag dot customClass="px-10 hot-sale-seq-tag-class-left {{utils.classNames( {grayscale:disabled} )}}" fontSize="20rpx">
+            <view class="hot-sale-seq-tag-text-left">门店销量</view>
+        </smart-ui-tag>
+        <smart-ui-tag border customClass="ml-10 text-22 px-10 py-2 hot-sale-seq-tag-class-right {{utils.classNames( {grayscale:disabled} )}}" type="primary">
+            <view class="hot-sale-seq-tag-text-right">第{{rankSeq}}名</view>
+        </smart-ui-tag>
+    </view>
+</view>

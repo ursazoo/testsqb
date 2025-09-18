@@ -1,0 +1,4 @@
+<view class="home-page wechat" style="background:#fff">
+    <smart-full-loading show="{{!isReady}}" sqbBridge="{{mpBridge}}"></smart-full-loading>
+    <home config="{{config}}" homeQuery="{{homeQuery}}" id="home" isReady="{{isReady}}" mpBridge="{{mpBridge}}" query="{{query}}" sqbBridge="{{mpBridge}}" wx:if="{{isReady}}"></home>
+</view>

@@ -1,0 +1,70 @@
+<view class="custom-class {{customClass}}">
+    <view class="payp-wrap">
+        <view class="payp-paytools-title-wrap">
+            <view class="payp-paytools-title">{{tPayToolsLabel}}</view>
+            <view class="payp-paytools-title-aop">
+                <image src="{{payToolsTitleAopContent}}" wx:if="{{isPayToolsTitleContentImgSrc}}"></image>
+                <view wx:else>{{payToolsTitleAopContent}}</view>
+            </view>
+        </view>
+        <view class="payp-divider"></view>
+        <view class="payp-paytool" wx:for="{{m.payToolsComputed( {payTools:payTools,depositAmountLevel:depositAmountLevel,aopContentsByFieldCode:aopContentsByFieldCode},{tCanBeCombined:tCanBeCombined} )}}" wx:key="key">
+            <view class="payp-paytool-item {{item.content?'payp-paytool-item-code':''}}">
+                <view ariaRole="button" bindtap="onChoose" class="payp-paytool-btn" data-code="{{item.code}}" data-id="{{item.id}}" hoverClass="payp-paytool-hover">
+                    <view class="payp-row" style="width:100%;justify-content:space-between;">
+                        <view class="payp-row payp-paytool-left">
+                            <image class="payp-paytool-icon" src="{{defaultIcons['icon_'+item.id]}}"></image>
+                            <view class="payp-paytool-name">{{item.name}}</view>
+                            <view class="payp-paytool-name-right-tip" wx:if="{{payToolsExtendTexts[item.id].nameRightTip}}">{{payToolsExtendTexts[item.id].nameRightTip}}</view>
+                            <view class="payp-balance" wx:if="{{item.showBalance}}">(¥{{m.fen2yuan(item.balance)}})</view>
+                        </view>
+                        <view class="payp-row payp-paytool-right">
+                            <view class="payp-promotion-tag" wx:if="{{payToolsExtendTexts[item.id].promotionTag}}">{{payToolsExtendTexts[item.id].promotionTag}}</view>
+                            <view class="payp-row payp-paytool-amount" wx:elif="{{item.rightAmountVisible}}">
+                                <view class="payp-paytool-amount-label">{{tBalance}}</view>
+                                <view class="payp-paytool-amount-value">¥{{m.fen2yuan(item.rightAmount)}}</view>
+                            </view>
+                            <view class="payp-balance" wx:elif="{{item.balanceNoticeVisible}}">{{item.balanceNoticeText}}</view>
+                            <view class="payp-checkbox-wrap {{item.selectable?'':'payp-checkbox-disabled'}} {{item.selected?'payp-checkbox-checked':''}}">
+                                <view class="payp-checkbox-icon"></view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="payp-paytool-desc" wx:if="{{payToolsExtendTexts[item.id].description}}">{{payToolsExtendTexts[item.id].description}}</view>
+                </view>
+                <view class="payp-field payp-field-wx" wx:if="{{item.content}}">
+                    <view class="payp-field-text" wx:if="{{item.field_style==='paytool_mk_txt'}}">{{item.content}}</view>
+                    <image src="{{item.content}}" wx:if="{{item.field_style==='paytool_mk'}}"></image>
+                </view>
+                <slot name="{{item.code}}"></slot>
+            </view>
+            <view style="padding-left:16px;" wx:if="{{index!==payTools.length-1}}">
+                <view class="payp-divider"></view>
+            </view>
+        </view>
+    </view>
+    <view class="payp-footer-wrap" wx:if="{{!hideFooter}}">
+        <slot name="ABOVE_SUBMIT"></slot>
+        <view class="payp-footer">
+            <view class="payp-line-wrap-embedded">
+                <view class="payp-footer-left-wrap">
+                    <view class="payp-footer-amount-wrap">
+                        <view class="payp-footer-amount-prefix" wx:if="{{amount}}">¥</view>
+                        <view class="payp-footer-amount">{{displayAmount}}</view>
+                    </view>
+                    <view class="payp-footer-desc-amount-desc">{{amountDescription}}</view>
+                </view>
+                <view ariaRole="button" bindtap="onSubmit" class="payp-submit payp-btn {{isLoading||globalDisabled?'payp-submit-disabled':''}}" disabled="{{isLoading||globalDisabled}}" hoverClass="payp-submit-hover">
+                    <view class="payp-submit-text-wrap">
+                        <view class="payp-submit-text">{{submitButtonText}}</view>
+                        <view class="payp-submit-subtext" wx:if="{{submitButtonSubText}}">{{submitButtonSubText}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="payp-footer-tip-holder">
+            <view class="payp-footer-tip" wx:if="{{globalTips}}">{{globalTips[0]}}</view>
+        </view>
+    </view>
+    <request-payment-ui mpBridge="{{mpBridge}}" payChannel="{{payChannel}}"></request-payment-ui>
+</view>

@@ -1,0 +1,5 @@
+<scroll-view scrollX bindscroll="onScroll" class="recommend-scroll custom-class {{customClass}}">
+    <view class="recommend-goods-wrap box-border flex">
+        <smart-goods-item divide badgeClass="recommend-badge-class" catch:authOnce="authOnceCallback" catch:choose="onTapGoodChoose" catch:click="onTapGoodChoose" catch:goodsClick="onGoodsClick" catch:plus="onAddToCart" catch:showToast="handleToastMessage" counterMode="single" customClass="goods-item-class recommend-goods-item {{goodsItemClass}}" disabled="{{disabled}}" goodsImgHeight="{{97}}" goodsImgWidth="{{97}}" i18nData="{{i18nData}}" info="{{item}}" isUseLocalCart="{{isUseLocalCart}}" large="{{recommends.length<=3}}" layout="vertical" plusIconClass="plus-icon-class {{plusIconClass}}" showDescription="{{false}}" showDiscount="{{true}}" showDiscountNum="{{1}}" showGiftCard="{{false}}" showMinusIcon="{{false}}" showPriceSuffix="{{false}}" showSalesInfo="{{false}}" showUnit="{{false}}" sqbBridge="{{sqbBridge}}" stockIn="image" weixinAuthData="{{weixinAuthData}}" wx:for="{{recommends}}" wx:key="uuid"></smart-goods-item>
+    </view>
+</scroll-view>

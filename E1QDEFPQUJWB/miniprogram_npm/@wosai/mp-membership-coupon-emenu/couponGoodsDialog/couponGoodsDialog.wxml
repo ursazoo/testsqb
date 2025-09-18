@@ -1,0 +1,18 @@
+<x-dialog background="transparent" bindonClose="onVisibleChange" dialogType="bottom" visible="{{visible}}">
+    <view class="coupon-goods-dialog" style="{{themeStyle}}">
+        <view bindtap="onVisibleChange" class="coupon-goods-dialog-close"></view>
+        <view class="coupon-goods-dialog-title-wrapper">
+            <view class="coupon-goods-dialog-title">{{translatedValue.couponGoodsDialog_memberPrice}}</view>
+            <view class="coupon-goods-dialog-sub-title" wx:if="{{coupons.length>0&&useLimit>-1}}">该商户限定每笔订单最多可使用{{useLimit}}张抵用券</view>
+        </view>
+        <view class="coupon-goods-dialog-list">
+            <x-loading global="{{false}}" wx:if="{{loading&&coupons.length===0}}"></x-loading>
+            <view class="coupon-goods-dialog-list-empty" wx:elif="{{coupons.length===0}}">{{translatedValue.couponGoodsDialog_noCoupon}}</view>
+            <select-list bindonCouponChecked="onCouponChecked" bindonRuleVisibleChange="onRuleVisibleChange" coupons="{{coupons}}" mpBridge="{{mpBridge}}" wx:else></select-list>
+        </view>
+        <view class="coupon-goods-dialog-bottom">
+            <view bindtap="onConfirm" class="coupon-goods-dialog-bottom__confirm-button" hoverClass="coupon-goods-dialog-bottom__hover">{{translatedValue.couponGoodsDialog_confirm}}</view>
+        </view>
+    </view>
+</x-dialog>
+<coupon-rule-dialog bindonClose="onDialogClose" coupon="{{couponRule}}" theme="{{theme}}"></coupon-rule-dialog>

@@ -1,0 +1,1 @@
+require("../../../mor.i.home.js"),(wx.mor_modules_c_home_1_8_0=wx.mor_modules_c_home_1_8_0||[]).push([[2239],{iD2Y:function(r,e,t,o){(0,t("at1o").H)({properties:{color:String,vertical:Boolean,type:{type:String,value:"circular"},size:String,textSize:String},data:{array12:Array.from({length:12})}})}},function(r){r.O(0,[482],(function(){return e="iD2Y",r(r.s=e);var e}));r.O()}]);

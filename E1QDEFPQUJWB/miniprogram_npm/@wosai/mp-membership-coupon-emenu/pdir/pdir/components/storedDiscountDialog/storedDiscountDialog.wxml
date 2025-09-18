@@ -1,0 +1,11 @@
+<x-dialog visible="{{visible}}">
+    <view class="stored-discount-dialog custom-class" style="{{themeStyle}}">
+        <view class="stored-discount-dialog-title">储值折扣优惠计算</view>
+        <view class="stored-discount-dialog-content">
+            <view>余额折扣均以充值时获得的折扣为准</view>
+            <view>{{discountBeforeContent}}</view>
+            <view class="stored-discount-dialog-content-compute">{{discountComputeContent}}</view>
+        </view>
+        <view bind:tap="onConfirm" class="stored-discount-dialog-footer-button" hoverClass="stored-discount-dialog-footer-button-hover">我知道了</view>
+    </view>
+</x-dialog>

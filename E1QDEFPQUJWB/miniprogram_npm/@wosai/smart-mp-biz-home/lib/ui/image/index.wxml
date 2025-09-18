@@ -1,0 +1,19 @@
+<view bind:tap="onClick" class="custom-class {{customClass}} {{utils.bem( 'image',{round:round} )}}" style="{{computed.rootStyle( {width:width,height:height,radius:radius} )}}">
+    <view class="image" style="{{computed.imageStyles(imageStyles)}}" wx:if="{{asBackground}}"></view>
+    <image bind:error="onError" bind:load="onLoad" class="image-class smart-image__img {{imageClass}}" lazyLoad="{{lazyLoad}}" mode="{{computed.mode(fit)}}" showMenuByLongpress="{{showMenuByLongpress}}" src="{{imageUrl}}" webp="{{webp}}" wx:if="{{!error&&!asBackground&&imageUrl}}"></image>
+    <view class="smart-image__header">
+        <slot name="header"></slot>
+    </view>
+    <view class="smart-image__footer">
+        <slot name="footer"></slot>
+    </view>
+    <view class="smart-image__mask" wx:if="{{mask}}"></view>
+    <view class="loading-class smart-image__loading {{loadingClass}}" wx:if="{{loading&&showLoading&&!asBackground}}">
+        <slot name="loading" wx:if="{{useLoadingSlot}}"></slot>
+        <smart-icon customClass="smart-image__loading-icon" name="photo" wx:else></smart-icon>
+    </view>
+    <view class="error-class smart-image__error {{errorClass}}" wx:if="{{error&&showError}}">
+        <slot name="error" wx:if="{{useErrorSlot}}"></slot>
+        <smart-icon customClass="smart-image__error-icon" name="photo-fail" wx:else></smart-icon>
+    </view>
+</view>

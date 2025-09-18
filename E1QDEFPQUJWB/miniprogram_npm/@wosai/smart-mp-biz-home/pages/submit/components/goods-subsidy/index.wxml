@@ -1,0 +1,12 @@
+<smart-card class="goods-subsidy-wrap" customClass="custom-class overflow-hidden {{customClass}}" radius="12rpx" width="auto">
+    <view class="bg-white goods-subsidy-title" slot="header">{{utils.i18n.t('随心搭配',i18nData)}}</view>
+    <view class="pd-30 bg-white">
+        <view class="subsidy-content-wrap rounded-12 {{isSingle?'subsidy-content-singleWrap':''}}" style="background-image:url({{info.activity_image}})">
+            <scroll-view scrollX class="{{isSingle?'':'px-30'}} box-border">
+                <view class="flex-row {{info.items&&info.items.length<3?'flex-center-x':''}}">
+                    <smart-goods-item useCounter isUseLocalCart catch:minus="onDecClick" catch:plus="onAddClick" class="subsidy-content-inner-wrap {{!isSingle?'single':''}}" customClass="box-border goods-subsidy-item-class {{goodsSubsidyItemClass}} {{!isSingle?'pt-12 block goods-subsidy-class':'py-18 pl-20 pr-30 goods-subsidy-single-class'}}" data-index="{{index}}" descClass="line-clamp-2 subsidy-goods-item-desc" goodsImgHeight="{{!isSingle?79:85}}" goodsImgWidth="{{!isSingle?79:85}}" imageContainer="flex-center subsidy-goods-image-container" info="{{item}}" infoClass="{{!isSingle?'block':'flex-column h-full-100'}}" infoContainerClass="{{!isSingle?'px-12':''}}" input="{{false}}" optionsClass="subsidy-goods-options" priceContainerClass="subsidy-price-container-class" showGoodsNum="{{false}}" title="{{item.name}}" titleClass="pt-6" wx:for="{{info.items}}"></smart-goods-item>
+                </view>
+            </scroll-view>
+        </view>
+    </view>
+</smart-card>

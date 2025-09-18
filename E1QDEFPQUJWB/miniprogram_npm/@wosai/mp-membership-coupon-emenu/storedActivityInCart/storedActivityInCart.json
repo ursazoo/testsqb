@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"x-auth-phone":"../pdir/pdir/components/authPhone/authPhone"},"styleIsolation":"apply-shared","componentGenerics":{"auth-login":true}}

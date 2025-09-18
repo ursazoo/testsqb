@@ -1,0 +1,3 @@
+<view catch:tap="onLink" class="campus-banner flex-row flex-center-y" data-campus="{{campus}}" style="{{customStyle}}" wx:if="{{campus}}">
+    <image class="campus-banner-img" mode="aspectFill" src="{{campus.cover}}"></image>
+</view>

@@ -1,0 +1,6 @@
+<view catchtouchmove bind:transitionend="onTransitionEnd" class="custom-class {{customClass}} {{classes}} {{utils.bem( 'popup',[ position,{round:round,safe:safeAreaInsetBottom,safeTop:safeAreaInsetTop,safeTabBar:safeAreaTabBar} ] )}}" style="{{computed.popupStyle( {zIndex:zIndex,currentDuration:currentDuration,display:display} )}}" wx:if="{{inited}}">
+    <slot></slot>
+    <smart-icon bind:tap="onClickCloseIcon" class="close-icon-class smart-popup__close-icon smart-popup__close-icon--{{closeIconPosition}}" name="{{closeIcon}}" wx:if="{{closeable}}"></smart-icon>
+</view>
+<wxs module="utils" src="../wxs/ui-utils.wxs"/>
+<wxs module="computed" src="index.wxs"/>

@@ -1,0 +1,1 @@
+<smart-ui-split-tag customClass="goods-item__gift-card {{utils.classNames( {grayscale:!isOnSale||info.out_of_stock} )}}" label="{{utils.i18n.t('储值专享价',i18nData)}}" labelClass="pl-6 pr-16" round="4px" type="primary" value="¥{{info.gift_card_discount_price_text||0}}" valueClass="lato-bold" wx:if="{{info.gift_card_discount_price_text}}"></smart-ui-split-tag>

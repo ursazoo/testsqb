@@ -1,0 +1,15 @@
+<view class="{{utils.classNames( 'sqb-icon smart-counter flex-row flex-center',{disabled:disabled} )}} custom-class {{customClass}} counter-class {{counterClass}}">
+    <block wx:if="{{type==='counter'}}">
+        <block wx:if="{{value&&showMinusIcon||forceShowMinusIcon}}">
+            <smart-ui-icon round customClass="icon-class {{iconClass}} smart-counter__icon smart-counter__icon--minus {{utils.classNames( {grayscale:isMinDisabled||disabled} )}}" isTrigger="{{isCounterTrigger}}" name="minus">
+                <view catch:longpress="onLongPress" catch:tap="onMinus" class="smart-counter__hotspot"></view>
+            </smart-ui-icon>
+            <view catchtap="bindFocusClick" class="count-enter" wx:if="{{useCount||input}}">{{value}}</view>
+            <view class="sqb-plus-counter-count" style="{{countStyle}};" wx:else>{{value}}</view>
+        </block>
+        <smart-ui-icon round customClass="icon-class {{iconClass}} smart-counter__icon smart-counter__icon--plus {{utils.classNames( '',{grayscale:maxDisabled||disabled} )}}" disabled="{{maxDisabled||disabled}}" isTrigger="{{isCounterTrigger}}" name="plus">
+            <view catch:longpress="onLongPress" catch:tap="onPlus" class="smart-counter__hotspot smart-counter__hotspot--plus" data-type="plus"></view>
+        </smart-ui-icon>
+    </block>
+    <view class="w-full-100 text-30 color-666 text-right c-nowrap" wx:else>x {{value}}</view>
+</view>

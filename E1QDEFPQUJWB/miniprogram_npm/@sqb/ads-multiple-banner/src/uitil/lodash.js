@@ -1,0 +1,1 @@
+Object.defineProperty(exports,"__esModule",{value:!0}),exports.isEmpty=void 0,require("../../../../../../E1QDEFPQUJWB/@babel/runtime/helpers/Objectentries"),require("../../../../../../E1QDEFPQUJWB/@babel/runtime/helpers/Arrayincludes");exports.isEmpty=function(e){return[Object,Array].includes((e||{}).constructor)&&!Object.entries(e||{}).length};

@@ -1,0 +1,40 @@
+<block wx:if="{{info}}">
+    <view catch:tap="onTapGoods" class="custom-class {{customClass}} goods-item goods-item--{{layout}} {{info.gift_card_discount_price_text?'goods-item__with-gift-card':''}} {{highlight?'goods-item--must':''}}" style="{{customStyle}}" wx:if="{{layout==='horizontal'||layout==='vertical'}}">
+        <view class="goods-item__image">
+            <smart-ui-image customClass="image-class goods-item__image-class" disableImageTransform="{{true}}" height="{{goodsImgHeight}}" mask="{{info.sku===0||!isOnSale}}" showLoading="{{false}}" src="{{goodsCover}}" width="{{goodsImgWidth}}" wx:if="{{goodsCover}}">
+                <view class="goods-item__image-tags" slot="header">
+                    <smart-ui-tag customClass="goods-item__hot-sale-tag" wx:if="{{info.hot_sale}}"></smart-ui-tag>
+                    <view class="goods-item__custom-tag" style="{{computed.toCSSVars(goodsItem.getItemTagInfo(info).style)}}" wx:elif="{{goodsItem.getItemTagInfo(info).title}}">{{goodsItem.getItemTagInfo(info).title}}</view>
+                </view>
+                <view class="relative" slot="footer">
+                    <view catch:tap="onClickImageTips" class="goods-item__tips" wx:if="{{utils.when(!isOnSale,'查看可售时间')}}">{{utils.i18n.t('查看可售时间',i18nData)}}</view>
+                    <view class="goods-item__stock-tag-container absolute" wx:elif="{{stockIn==='image'&&!info.out_of_stock&&info.sku&&info.sku<=10}}">
+                        <smart-ui-tag customClass="goods-item__stock-tag" type="primary">{{utils.i18n.t( '仅剩{}份',i18nData,[info.sku] )}}</smart-ui-tag>
+                    </view>
+                </view>
+            </smart-ui-image>
+        </view>
+        <view class="goods-item__content {{!isOnSale||info.out_of_stock?'goods-item__content--disabled':''}}">
+            <view class="goods-item__header">
+                <view class="goods-item__title">
+                    <smart-ui-tag round customClass="goods-item__title-must-order-tag px-10 mr-4" type="primary" wx:if="{{showDiscountFlag&&info.open_table_must_order}}">{{utils.i18n.t('必点',i18nData)}}</smart-ui-tag>
+                    <smart-ui-tag customClass="goods-item__title-discount-tag mr-4" wx:if="{{showDiscountFlag&&info.__discount_tag}}">{{info.__discount_tag}}</smart-ui-tag>
+                    <smart-ui-tag round customClass="goods-item__title-brand-act-tag px-10 mr-4" type="primary" wx:if="{{showDiscountFlag&&info.brand_act}}">{{utils.i18n.t('加购',i18nData)}}</smart-ui-tag>
+                    <text class="goods-item__title-name">{{info.name}}</text>
+                </view>
+                <view class="goods-item__desc {{showDescExpand?'goods-item__desc-expand':'goods-item__desc-ellipsis'}}" wx:if="{{info.description&&showDescription}}">{{info.description}}</view>
+                <view catch:tap="onTapDesc" class="goods-item__desc {{showDescExpand?'goods-item__desc-expand':'goods-item__desc-ellipsis'}} {{isDescExpanded?'goods-item__desc-open':'goods-item__desc-close'}} {{isDescOverflow?'goods-item__desc-overflow':''}}" wx:if="{{scene==='cart'&&info.attached_info}}">
+                    <view class="expand-icon" wx:if="{{showDescExpand&&isDescOverflow}}">
+                        <smart-ui-icon color="#999999" name="arrow" rotate="{{isDescExpanded?90:270}}" size="10"></smart-ui-icon>
+                    </view>{{info.attached_info}}</view>
+                <include src="./template/_sales-info.wxml" wx:if="{{showSalesInfo}}"></include>
+                <include src="./template/_discount-info.wxml"></include>
+            </view>
+            <view class="goods-item__footer" wx:if="{{showGoodsFooter}}">
+                <include src="./template/_price-info.wxml"></include>
+                <include src="./template/_goods-action-button.wxml" wx:if="{{isOnSale}}"></include>
+            </view>
+            <include src="./template/_gift-card-price.wxml" wx:if="{{showGiftCard}}"></include>
+        </view>
+    </view>
+</block>

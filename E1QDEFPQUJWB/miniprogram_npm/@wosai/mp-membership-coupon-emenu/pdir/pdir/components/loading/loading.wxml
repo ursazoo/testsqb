@@ -1,0 +1,3 @@
+<view catchtouchmove="true" class="mkss-loading-wrapper" style="position:{{global?'fixed':'absolute'}}">
+    <view class="mkss-loading-icon"></view>
+</view>

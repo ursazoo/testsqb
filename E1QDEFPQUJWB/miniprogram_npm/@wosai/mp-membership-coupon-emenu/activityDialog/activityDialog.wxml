@@ -1,0 +1,195 @@
+<x-dialog background="transparent" visible="{{dialogData&&dialogData.windowStatus==='OPEN'&&isHeaderImageLoaded}}" wx:if="{{visible}}">
+    <view class="activityDialog" wx:if="{{dialogData&&dialogData.windowStatus==='OPEN'}}">
+        <block wx:if="{{dialogData.windowType==='EAT_SAVE_MORE_PROMOTE'}}">
+            <image src="{{dialogData.headPicture}}" style="height:{{headerImageHeight}}rpx"></image>
+            <view class="activityDialog__container activityDialog__eatSaveMore">
+                <view class="activityDialog__store-name">{{dialogData.storeName}}</view>
+                <view class="activityDialog__store-name__placeholder"></view>
+                <view class="activityDialog__container-header"></view>
+                <view class="activityDialog__container-body">
+                    <view class="activityDialog__container-body-item"></view>
+                </view>
+                <container-footer bindonButtonClick="onEatSaveMore" dialogData="{{dialogData}}" type="EAT_SAVE_MORE_PROMOTE"></container-footer>
+            </view>
+            <view bindtap="onClose" class="activityDialog__close" style="margin-top:-40rpx;"></view>
+        </block>
+        <block wx:if="{{dialogData.windowType==='MEMBER'}}">
+            <view bindtap="onClose" class="activityDialog__close"></view>
+            <image src="{{dialogData.headPicture}}" style="height:{{headerImageHeight}}rpx"></image>
+            <view class="activityDialog__container activityDialog__member">
+                <view class="activityDialog__store-name">{{dialogData.storeName}}</view>
+                <view class="activityDialog__container-header">
+                    <view class="activityDialog__container-header-items">
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberGlobalDiscount}}">
+                            <image src="https://images.wosaimg.com/6f/c5cc05238470705d2555c5fd72423029602b94.png"></image>
+                            <view class="text">会员全场{{dialogData.memberPopCouponInfo.memberGlobalDiscount.computeRule[0].computeAmount/10}}折</view>
+                        </view>
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberGoodsDiscount}}">
+                            <image src="https://images.wosaimg.com/fe/b4cc82042238cc31172775013ce2c86e014915.png"></image>
+                            <view class="text">部分商品{{dialogData.memberPopCouponInfo.memberGoodsDiscount.computeRule[0].computeAmount/10}}折起</view>
+                        </view>
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberPriceDiscount}}">
+                            <image src="https://images.wosaimg.com/44/ea5a742cfd1f2bba4156c8150f8bc0ae881e61.png"></image>
+                            <view class="text">商品会员价</view>
+                        </view>
+                    </view>
+                </view>
+                <view>
+                    <view class="activityDialog__container-body">入会即同意<view bindtap="openService" class="service-agreement">《会员技术服务协议》</view>
+                    </view>
+                    <container-footer bindonButtonClick="onMember" dialogData="{{dialogData}}"></container-footer>
+                </view>
+            </view>
+        </block>
+        <block wx:if="{{dialogData.windowType==='COUPON'||dialogData.windowType==='MEMBER_AND_COUPON_PROMOTE'}}">
+            <view bindtap="onClose" class="activityDialog__close"></view>
+            <image src="{{dialogData.headPicture}}" style="height:{{headerImageHeight}}rpx"></image>
+            <view class="activityDialog__container activityDialog__coupon">
+                <view class="activityDialog__store-name">{{dialogData.storeName}}</view>
+                <view class="activityDialog__store-name__placeholder" wx:if="{{dialogData.windowType==='COUPON'}}"></view>
+                <view class="activityDialog__container-header">
+                    <view class="activityDialog__container-header-items" wx:if="{{dialogData.windowType==='MEMBER_AND_COUPON_PROMOTE'}}">
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberGlobalDiscount}}">
+                            <image src="https://images.wosaimg.com/b2/a694d823010d4a1d2e77dfeb57281b5d9548ca.png"></image>
+                            <view class="text">会员全场{{dialogData.memberPopCouponInfo.memberGlobalDiscount.computeRule[0].computeAmount/10}}折</view>
+                        </view>
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberGoodsDiscount}}">
+                            <image src="https://images.wosaimg.com/07/9d9d2ee9cbbad78b046660164bf70e1f3d2f47.png"></image>
+                            <view class="text">部分商品{{dialogData.memberPopCouponInfo.memberGoodsDiscount.computeRule[0].computeAmount/10}}折起</view>
+                        </view>
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberPriceDiscount}}">
+                            <image src="https://images.wosaimg.com/8d/ae55db62617520cb6868898c7eb5ab2b8627a3.png"></image>
+                            <view class="text">商品会员价</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="activityDialog__container-body">
+                    <view class="activityDialog__container-body-items__member-placeholder" wx:if="{{dialogData.windowType==='MEMBER_AND_COUPON_PROMOTE'}}"></view>
+                    <view class="activityDialog__container-body-items">
+                        <view class="activityDialog__container-body-items-item" wx:for="{{dialogData.coupons}}" wx:key="index">
+                            <view class="amount">
+                                <view class="amount-symbol {{item.discountAmountFormatted.length>3?'amount-symbol-small':''}}">¥</view>
+                                <view class="amount-text {{item.discountAmountFormatted.length>3?'amount-text-small':''}}">{{item.discountAmountFormatted}}</view>
+                            </view>
+                            <view class="title">
+                                <view class="title-content">{{item.bizType===2?'商品券x'+item.number:'满减券'}}</view>
+                                <block wx:if="{{item.orderTypesWithIcon.length}}" wx:for="{{item.orderTypesWithIcon}}" wx:for-item="typeItem" wx:key="typeItem">
+                                    <view class="title-take_out_order" wx:if="{{typeItem==='take_out_order'}}">外卖</view>
+                                    <view class="title-subscribe_order" wx:if="{{typeItem==='subscribe_order'}}">堂食</view>
+                                </block>
+                            </view>
+                            <view class="desc" wx:if="{{item.limitAmount}}">满{{item.limitAmountFormatted}}元可用</view>
+                            <view class="desc" wx:else>无门槛</view>
+                        </view>
+                    </view>
+                </view>
+                <container-footer bindonButtonClick="onCoupon" dialogData="{{dialogData}}"></container-footer>
+            </view>
+        </block>
+        <block wx:if="{{dialogData.windowType==='MEMBER_CARD'||dialogData.windowType==='MEMBER_AND_MEMBER_CARD_PROMOTE'}}">
+            <image src="{{dialogData.headPicture}}" style="height:{{headerImageHeight}}rpx"></image>
+            <view class="activityDialog__container activityDialog__member-card">
+                <view class="activityDialog__store-name">{{dialogData.storeName}}</view>
+                <view class="activityDialog__store-name__placeholder" wx:if="{{dialogData.windowType==='MEMBER_CARD'}}"></view>
+                <view class="activityDialog__container-header">
+                    <view class="activityDialog__container-header-items" wx:if="{{dialogData.windowType==='MEMBER_AND_MEMBER_CARD_PROMOTE'}}">
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberGlobalDiscount}}">
+                            <image src="https://images.wosaimg.com/b2/a694d823010d4a1d2e77dfeb57281b5d9548ca.png"></image>
+                            <view class="text">会员全场{{dialogData.memberPopCouponInfo.memberGlobalDiscount.computeRule[0].computeAmount/10}}折</view>
+                        </view>
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberGoodsDiscount}}">
+                            <image src="https://images.wosaimg.com/07/9d9d2ee9cbbad78b046660164bf70e1f3d2f47.png"></image>
+                            <view class="text">部分商品{{dialogData.memberPopCouponInfo.memberGoodsDiscount.computeRule[0].computeAmount/10}}折起</view>
+                        </view>
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberPriceDiscount}}">
+                            <image src="https://images.wosaimg.com/8d/ae55db62617520cb6868898c7eb5ab2b8627a3.png"></image>
+                            <view class="text">商品会员价</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="activityDialog__container-body">
+                    <scroll-view scrollY="{{dialogData.memberCards.length>3}}" style="height:{{dialogData.memberCards.length>3?'390rpx':'auto'}}">
+                        <view class="activityDialog__container-body-items__member-placeholder" wx:if="{{dialogData.windowType==='MEMBER_AND_MEMBER_CARD_PROMOTE'}}"></view>
+                        <view class="activityDialog__container-body-items">
+                            <view class="activityDialog__container-body-items-item" wx:for="{{dialogData.memberCards}}" wx:key="index">
+                                <view class="title">{{item.name}}</view>
+                                <view class="activityDialog__container-body-items-item_price">
+                                    <view class="amount" wx:if="{{item.price>0}}">{{item.price/100}}元</view>
+                                    <view class="amount" wx:else>免费</view>
+                                </view>
+                            </view>
+                        </view>
+                    </scroll-view>
+                </view>
+                <container-footer bindonButtonClick="onMemberCard" dialogData="{{dialogData}}"></container-footer>
+            </view>
+            <view bindtap="onClose" class="activityDialog__close"></view>
+        </block>
+        <block wx:if="{{dialogData.windowType==='STORED_VALUE'||dialogData.windowType==='MEMBER_AND_STORED_PROMOTE'}}">
+            <image src="{{dialogData.headPicture}}" style="height:{{headerImageHeight}}rpx"></image>
+            <view class="activityDialog__container activityDialog__stored-value">
+                <view class="activityDialog__store-name">{{dialogData.storeName}}</view>
+                <view class="activityDialog__store-name__placeholder" wx:if="{{dialogData.windowType==='STORED_VALUE'}}"></view>
+                <view class="activityDialog__container-header">
+                    <view class="activityDialog__container-header-items" wx:if="{{dialogData.windowType==='MEMBER_AND_STORED_PROMOTE'}}">
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberGlobalDiscount}}">
+                            <image src="https://images.wosaimg.com/b2/a694d823010d4a1d2e77dfeb57281b5d9548ca.png"></image>
+                            <view class="text">会员全场{{dialogData.memberPopCouponInfo.memberGlobalDiscount.computeRule[0].computeAmount/10}}折</view>
+                        </view>
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberGoodsDiscount}}">
+                            <image src="https://images.wosaimg.com/07/9d9d2ee9cbbad78b046660164bf70e1f3d2f47.png"></image>
+                            <view class="text">部分商品{{dialogData.memberPopCouponInfo.memberGoodsDiscount.computeRule[0].computeAmount/10}}折起</view>
+                        </view>
+                        <view class="activityDialog__container-header-items-item" wx:if="{{dialogData.memberPopCouponInfo.memberPriceDiscount}}">
+                            <image src="https://images.wosaimg.com/8d/ae55db62617520cb6868898c7eb5ab2b8627a3.png"></image>
+                            <view class="text">商品会员价</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="activityDialog__container-body">
+                    <view class="activityDialog__container-body-items__member-placeholder" wx:if="{{dialogData.windowType==='MEMBER_AND_STORED_PROMOTE'}}"></view>
+                    <view class="activityDialog__container-body-items">
+                        <view class="activityDialog__container-body-items-item {{dialogData.hasStoredValueGiftBagAmountPointRule?'has-gift-bag-amount-point':''}} {{item.isSmall?'activityDialog__container-body-items-item-small':''}}" wx:for="{{dialogData.storedValueRuleContents}}" wx:key="index">
+                            <view class="activityDialog__container-body-items-item-left">
+                                <view>充</view>
+                                <view class="amount">{{item.depositAmountLevelFormatted}}</view>
+                                <view>元</view>
+                            </view>
+                            <view class="activityDialog__container-body-items-item-split"></view>
+                            <view class="activityDialog__container-body-items-item-right">
+                                <view class="activityDialog__container-body-items-item-sub" wx:if="{{item.discountAmountLevel||item.redeemDiscount}}">
+                                    <block wx:if="{{item.discountAmountLevel}}">
+                                        <view>送</view>
+                                        <view class="amount">{{item.discountAmountLevelFormatted}}</view>
+                                        <view>元</view>
+                                    </block>
+                                    <block wx:if="{{item.redeemDiscount}}">
+                                        <view>且享</view>
+                                        <view class="amount">{{item.redeemDiscountFormatted}}</view>
+                                        <view>折</view>
+                                    </block>
+                                </view>
+                                <view class="activityDialog__container-body-items-item-sub" wx:if="{{item.giftBagAmount}}">
+                                    <view>送</view>
+                                    <view class="amount">{{item.giftBagAmountFormatted}}</view>
+                                    <view>元专享礼包</view>
+                                </view>
+                                <view class="activityDialog__container-body-items-item-sub" wx:if="{{item.point}}">
+                                    <view>送</view>
+                                    <view class="amount">{{item.point}}</view>
+                                    <view>积分</view>
+                                </view>
+                            </view>
+                            <view class="activityDialog__container-body-items-item-recommend" wx:if="{{item.recommend}}"></view>
+                            <view class="activityDialog__container-body-items-item-redeemDiscountFormatted" wx:if="{{item.redeemDiscountFormatted}}"></view>
+                        </view>
+                    </view>
+                    <view class="activityDialog__container-body-tips">注：礼包以商家实际赠送内容为准</view>
+                </view>
+                <container-footer bindonButtonClick="onStoredValue" dialogData="{{dialogData}}" type="STORED_VALUE"></container-footer>
+            </view>
+            <view bindtap="onClose" class="activityDialog__close"></view>
+        </block>
+    </view>
+</x-dialog>
+<image binderror="onHeaderImageLoadFail" bindload="onHeaderImageLoaded" class="activityDialog__placeholder-header-image" mode="widthFix" src="{{dialogData.headPicture}}" wx:if="{{dialogData&&dialogData.windowStatus==='OPEN'&&dialogData.headPicture}}"></image>

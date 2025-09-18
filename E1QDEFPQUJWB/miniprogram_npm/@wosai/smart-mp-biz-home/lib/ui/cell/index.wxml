@@ -1,0 +1,23 @@
+<view bind:tap="onClick" class="custom-class {{customClass}} {{utils.bem( 'cell',[ size,{center:center,required:required,borderless:!border,clickable:isLink||clickable} ] )}}" hoverClass="smart-cell--hover hover-class {{hoverClass}}" hoverStayTime="70" style="{{customStyle}}">
+    <view class="smart-cell__left {{center?'smart-cell--center':''}}">
+        <smart-icon class="smart-cell__left-icon-wrap" customClass="smart-cell__left-icon" name="{{icon}}" wx:if="{{icon}}"></smart-icon>
+        <slot name="icon" wx:else></slot>
+        <view class="smart-cell__title title-class {{titleClass}}" style="{{computed.titleStyle( {titleWidth:titleWidth,titleStyle:titleStyle} )}}">
+            <block wx:if="{{title}}">{{title}}</block>
+            <slot name="title" wx:else></slot>
+            <view class="smart-cell__label label-class {{labelClass}}" wx:if="{{label||useLabelSlot}}">
+                <slot name="label" wx:if="{{useLabelSlot}}"></slot>
+                <block wx:elif="{{label}}">{{label}}</block>
+            </view>
+        </view>
+    </view>
+    <view class="smart-cell__right {{center?'smart-cell--center':''}}">
+        <view class="smart-cell__value value-class {{valueClass}}">
+            <block wx:if="{{value||value===0}}">{{value}}</block>
+            <slot wx:else></slot>
+        </view>
+        <smart-icon class="smart-cell__right-icon-wrap right-icon-class {{rightIconClass}}" customClass="smart-cell__right-icon" name="{{arrowDirection?rightIcon+'-'+arrowDirection:rightIcon}}" rotate="{{iconRotate}}" style="{{computed.arrowStyle( {display:display,align:align,justify:justify} )}}" wx:if="{{isLink}}"></smart-icon>
+        <slot name="right-icon" wx:else></slot>
+        <slot name="extra"></slot>
+    </view>
+</view>

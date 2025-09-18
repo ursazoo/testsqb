@@ -1,0 +1,1 @@
+require("../../../../mor.i.js"),(wx.mor_modules_c__wosai_mp_membership_coupon_emenu_=wx.mor_modules_c__wosai_mp_membership_coupon_emenu_||[]).push([[405],{dVJi:function(e,o,_,i){(0,_("67lL").e)({properties:{global:{type:Boolean,value:!0}},data:{},methods:{}})}},function(e){e.O(0,[993],(function(){return"dVJi",e(e.s="dVJi")})),e.O()}]);

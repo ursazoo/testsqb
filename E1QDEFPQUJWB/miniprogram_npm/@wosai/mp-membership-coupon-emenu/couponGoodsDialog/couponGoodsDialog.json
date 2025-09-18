@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"select-list":"./selectList/selectList","x-dialog":"../pdir/pdir/components/dialog/dialog","x-loading":"../pdir/pdir/components/loading/loading","coupon-rule-dialog":"../pdir/pdir/components/couponRuleDialog/couponRuleDialog"}}

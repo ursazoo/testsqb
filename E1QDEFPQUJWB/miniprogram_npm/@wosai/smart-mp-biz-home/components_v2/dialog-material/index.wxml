@@ -1,0 +1,42 @@
+<smart-ui-dialog useSlot useTitleSlot config="{{config}}" footer="{{false}}" show="{{show}}" showConfirmButton="{{false}}" titleStyle="height:100rpx">
+    <view class="smart-material-dialog material-dialog-title flex-column flex-center-x" slot="title">
+        <view class="title-animation flex-center">{{utils.i18n.t('加多了吗?',i18nData)}}</view>
+        <view class="material-dialog-title-wrap" wx:if="{{titleInfo&&titleInfo.goodsName}}">
+            <text>{{utils.i18n.t('您一共点了',i18nData)}}</text>
+            <text class="title-spec-count">
+                <text>{{titleInfo.goodsCount}}</text>
+                <text class="unit">{{utils.i18n.t('份',i18nData)}}</text>
+            </text>
+            <text>{{titleInfo.goodsName}}</text>
+            <text wx:if="{{titleInfo.materialsList&&titleInfo.materialsList.length}}">
+                <text>, {{utils.i18n.t('加了',i18nData)}}</text>
+                <text wx:for="{{titleInfo.materialsList}}">
+                    <text class="title-spec-count">
+                        <text>{{item.number}}</text>
+                        <text class="unit">{{utils.i18n.t('份',i18nData)}}</text>
+                    </text>
+                    <text>{{item.name}}</text>
+                    <text wx:if="{{index!==titleInfo.materialsList.length-1}}">、</text>
+                </text>
+            </text>
+        </view>
+    </view>
+    <scroll-view scrollY class="material-dialog-content">
+        <view class="goods-item flex-row" wx:for="{{goodsList}}" wx:key="index">
+            <view class="goods-item-index flex-shrink mt-8 mr-8 bold">{{index+1}}</view>
+            <view class="goods-item-info flex-item flex-row flex-wrap">
+                <text class="goods-item-name">{{item.item.name}}</text>
+                <view class="goods-item-material" wx:for="{{item.materials}}" wx:for-index="idx" wx:for-item="material">
+                    <text class="goods-item-material-name">{{material.name}}*{{material.number}}</text>
+                    <smart-ui-icon round customClass="smart-counter__icon--minus" isTrigger="{{false}}" name="minus">
+                        <view catch:tap="onMinus" class="hotspot" data-idx="{{idx}}" data-index="{{index}}"></view>
+                    </smart-ui-icon>
+                </view>
+            </view>
+        </view>
+    </scroll-view>
+    <view class="material-dialog-footer-wrap flex-center">
+        <view catchtap="onCancel" class="footer-cancel flex-center">{{utils.i18n.t('取消',i18nData)}}</view>
+        <view catchtap="onConfirm" class="footer-confirm flex-center">{{utils.i18n.t('确认加购',i18nData)}}</view>
+    </view>
+</smart-ui-dialog>

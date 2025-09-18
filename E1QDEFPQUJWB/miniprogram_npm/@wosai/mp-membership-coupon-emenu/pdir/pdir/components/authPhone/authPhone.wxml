@@ -1,0 +1,5 @@
+<view class="auth-phone-wrapper" wx:if="{{checkIsLogin?!isLogin:!isLoginInner}}">
+    <auth-login binddeny="onPhoneNumberDeny" binderror="onPhoneNumberError" bindsuccess="onAuthLoginSuccess" class="mkss--hidden-holder" extClass="mkss--hidden-holder" hoverClass="mkss--pointer" mpBridge="{{mpBridge}}" needAuthPrivacyList="{{needAuthPrivacyList}}" target="{{authTarget}}" wx:if="{{useAuthLogin}}"></auth-login>
+    <auth-phone binddeny="onPhoneNumberDeny" binderror="onPhoneNumberError" bindsuccess="onGetWechatPhoneNumber" class="mkss--hidden-holder" extClass="mkss--hidden-holder" hoverClass="mkss--pointer" mpBridge="{{mpBridge}}" target="{{authTarget}}" wx:else></auth-phone>
+</view>
+<slot wx:else></slot>

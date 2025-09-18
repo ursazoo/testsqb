@@ -1,0 +1,1 @@
+require("../../../mor.i.js"),(wx.mor_modules_c__wosai_mp_membership_coupon_emenu_=wx.mor_modules_c__wosai_mp_membership_coupon_emenu_||[]).push([[263],{bXIq:function(e,o,_,u){(0,_("67lL").e)({properties:{userInfo:{type:Object,value:{}},isMember:{type:Boolean,value:!1}}})}},function(e){e.O(0,[993],(function(){return"bXIq",e(e.s="bXIq")})),e.O()}]);

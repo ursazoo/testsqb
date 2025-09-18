@@ -1,0 +1,3 @@
+<image class="{{avatarClass}} class" src="{{avatarUrl}}" style="{{avatarStyle}}" wx:if="{{avatarUrl&&!isAvatarExpired}}"></image>
+<view class="{{defaultAvatarClass||avatarClass}} default-class user-avatar--default-avatar" style="{{defaultAvatarStyle}}" wx:else></view>
+<image bindload="onAvatarLoaded" src="{{avatarUrl}}" style="display:none" wx:if="{{avatarUrl}}"></image>

@@ -1,0 +1,12 @@
+<view bindtap="openDialog" class="{{extClass}}" style="{{style}}">
+    <slot></slot>
+</view>
+<view class="dcp" wx:if="{{show}}">
+    <view class="dcp-content">
+        <view class="dcp-text">{{tChangePhoneTxt}}</view>
+        <view class="dcp-btns">
+            <view bindtap="closeDialog" class="dcp-cancel">{{tDialogCancel}}</view>
+            <button bindgetphonenumber="getPhoneNumber" class="dcp-confirm" lang="{{lang}}" openType="getPhoneNumber">{{tChangePhoneConfirm}}</button>
+        </view>
+    </view>
+</view>

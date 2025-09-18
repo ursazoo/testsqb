@@ -1,0 +1,20 @@
+<view class="goods-item__price grid grid-flow-col gap-4 {{utils.classNames( {disabled:!isOnSale||info.out_of_stock} )}}">
+    <view class="goods-item__price-line" wx:if="{{scene==='cart'&&linePrice&&frontLinePrice}}">
+        <text>¥</text>
+        <text class="goods-item__price-line-val">{{utils.toYuan(linePrice)}}</text>
+    </view>
+    <view class="price-current" wx:if="{{showPrice}}">
+        <text class="price-current__currency">¥</text>
+        <text class="price-current__amount price-class {{priceClass}}">{{scene==='cart'?utils.toYuan(info.price):displayPrice}}</text>
+    </view>
+    <text class="goods-item__price-suffix" wx:if="{{priceSuffix&&showPriceSuffix}}">{{utils.i18n.t(priceSuffix,i18nData)}}</text>
+    <view class="price-line" wx:if="{{showOriginalPrice&&scene==='cart'&&info.linePrice&&info.linePrice!==info.price}}">
+        <text class="price-line__currency">¥</text>
+        <text class="price-line__amount">{{utils.toYuan(info.linePrice)}}</text>
+    </view>
+    <view class="price-line" wx:elif="{{originalPrice}}">
+        <text class="price-line__currency">¥</text>
+        <text class="price-line__amount">{{originalPrice}}</text>
+    </view>
+    <text class="ml-12 goods-item__price-second-text" wx:if="{{scene==='cart'&&isShowSecondText&&info.__discount_sub_type==21&&info.num>1}}">{{utils.i18n.t( '含1份{}商品',i18nData,[info.__discount_off] )}} </text>
+</view>

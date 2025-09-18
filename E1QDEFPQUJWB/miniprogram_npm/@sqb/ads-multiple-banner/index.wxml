@@ -1,0 +1,42 @@
+<view class="ads-multi-banner">
+    <view class="wrap" wx:for="{{adsData.data}}" wx:for-index="idx" wx:for-item="value">
+        <view bind:tap="onAds" class="ads-choice" data-adsKey="{{idx}}" style="opacity:{{value.ads.badge.opacity||'1'}}" wx:if="{{value.ads.badge.enabled}}">{{value.ads.badge.text||'广告'}}</view>
+        <image bind:tap="onAdsIcon" data-adsKey="{{idx}}" src="https://images.wosaimg.com/db/f4bce4c26d038f1e226eba42d692cd42a6f672.png" style="position:absolute;width:80px;height:50px;margin-top:10px" wx:if="{{key===idx&&showAdsIcon}}"></image>
+        <view style="width:100%;height:100px;padding-top:40px;line-height:1.5;" wx:if="{{key===idx&&!showAdsIcon}}">
+            <view style="text-align:center;font-size:12px">感谢你的反馈</view>
+            <view style="text-align:center;font-size:12px">我们会努力为你推荐更优质的内容</view>
+        </view>
+        <view>
+            <ad binderror="adError" bindload="adLoad" data-type="wx_gdt_banner" unitId="{{value.ads.landing_page}}" wx:if="{{value.is_gdt&&value.gdt_style==='banner'}}"></ad>
+            <ad adTheme="white" adType="video" binderror="adError" bindload="adLoad" data-type="wx_gdt_banner" unitId="{{value.ads.landing_page}}" wx:if="{{value.is_gdt&&value.gdt_style==='video'}}"></ad>
+            <ad-custom binderror="adError" bindload="adLoad" data-type="wx_gdt_banner" unitId="{{value.ads.landing_page}}" wx:if="{{value.is_gdt&&value.gdt_style==='custom'}}"></ad-custom>
+            <image bind:tap="jump" binderror="adError" bindload="adLoad" class="banner-img" data-adsData="{{value}}" data-clickType="MateNPMbannerClick" data-keyAds="ads" data-params="{{params}}" data-type="wx_banner" mode="widthFix" src="{{value.ads.creative.url?value.ads.creative.url:''}}" wx:if="{{showBanner&&!value.is_gdt&&value.ads.scenario_type==='bannerLink'&&value.ads.creative.url}}"></image>
+        </view>
+    </view>
+    <view catchtouchmove="stopTouch" style="display:{{show?'block':'none'}}">
+        <view bind:tap="bindClose" class="wrap-module" data-adsData="{{value}}" data-clickType="MateNPMNonInterstitialClick" wx:if="{{!value.is_gdt&&value.ads.scenario_type==='chapingLink'}}" wx:for="{{adsData.data}}" wx:for-index="idx" wx:for-item="value">
+            <view class="wrap-modal">
+                <view class="wrap-modal-top" hoverClass="none" hoverStopPropagation="false">
+                    <image catch:tap="bindClose" class="inter-ads-close" data-adsData="{{value}}" data-clickType="MateNPMInterstitialCloseClick" mode="widthFix" src="https://images.wosaimg.com/ads/cy-close.png"></image>
+                </view>
+                <image bind:tap="jump" binderror="adError" bindload="adLoad" class="banner-img" data-adsData="{{value}}" data-clickType="MateNPMInterstitialClick" data-keyAds="ads" data-params="{{params}}" data-type="wx_interstitial" mode="widthFix" src="{{value.ads.creative.url?value.ads.creative.url:''}}"></image>
+            </view>
+        </view>
+    </view>
+    <view class="mySwiper" id="mySwiper">
+        <view class="wrap-swiper" wx:for="{{adsData.data}}" wx:for-index="idx" wx:for-item="value">
+            <swiper autoplay="{{true}}" circular="{{true}}" indicatorActiveColor="#fff" indicatorColor="rgba(255,255,255,0.3)" indicatorDots="{{true}}" interval="{{2500}}" style="height:{{containerHeight||'0px'}}" wx:if="{{value.ads.scenario_type==='carouselBannerLink'&&value.ads.creatives&&value.ads.creatives.length!==0}}">
+                <swiper-item class="img-wrap" wx:for="{{value.ads.creatives}}" wx:for-item="swiperItem" wx:key="*this">
+                    <image class="wrap-swiper-image" mode="{{swiperImgStyle[idx].mode}}" onerror="adError" onload="adLoad" src="{{swiperItem.url}}" style="height:{{swiperImgStyle[idx].height}};width:{{swiperImgStyle[idx].width}};border-radius:10pt"></image>
+                </swiper-item>
+            </swiper>
+        </view>
+    </view>
+    <view style="display:none" wx:for="{{adsData.data}}" wx:for-index="idx" wx:for-item="value">
+        <image src="{{item}}" style="display:none" wx:for="{{value.ads.imp_tracking_urls}}"></image>
+    </view>
+    <view class="list-banner-img" style="display:none" wx:if="{{clientC}}" wx:for="{{clientC}}" wx:for-item="item_child">
+        <image class="s-img" src="{{item_child}}"></image>
+    </view>
+    <web-view id="webview" src="{{webviewSrc}}" wx:if="{{webviewSrc!==''}}"></web-view>
+</view>

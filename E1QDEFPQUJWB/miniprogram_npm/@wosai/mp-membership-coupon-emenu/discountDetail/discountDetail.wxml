@@ -1,0 +1,52 @@
+<view class="mkss-discount-detail-wrapper custom-class" style="{{themeStyle}}">
+    <view class="mkss-discount-detail-item" wx:for="{{flatDiscount}}" wx:key="discount_name">
+        <view class="mkss-discount-detail-item-title">{{item.message||item.name}}</view>
+        <view class="mkss-discount-detail-item-content">
+            <view class="mkss-discount-detail-item-price">
+                <view class="mkss-discount-detail-item-price__unit">-¥</view>
+                <view class="mkss-discount-detail-item-price__value">{{item.discountAmountFormatted}}</view>
+            </view>
+            <view bindtap="onStoredDiscountShow" class="mkss-discount-detail-item-help" data-pass-through-info="{{item.pass_through_info}}" wx:if="{{item.sub_type===24&&item.pass_through_info&&item.pass_through_info.discountBalance}}"></view>
+        </view>
+    </view>
+    <view bindtap="onMerchantDiscount" class="mkss-discount-detail-item" hoverClass="mkss-discount-detail-item-hover">
+        <view class="mkss-discount-detail-item-title">{{translate.discountDetail_merchantDiscount}}</view>
+        <view class="mkss-discount-detail-item-content">
+            <view class="mkss-discount-detail-item-warn" wx:if="{{discount&&discount.mk_custom_info&&discount.mk_custom_info.gift_card_warn}}">{{discount.mk_custom_info.gift_card_warn}}</view>
+            <block wx:elif="{{discount&&discount.mk_custom_info&&discount.mk_custom_info.current_biz_id}}">
+                <block wx:if="{{merchantDiscount.discount_amount}}">
+                    <view class="mkss-discount-detail-item-tag mkss-discount-detail-item-tag__ghost" wx:if="{{merchantDiscount.discount_name}}">{{merchantDiscount.discount_name}}</view>
+                    <view class="mkss-discount-detail-item-price">
+                        <view class="mkss-discount-detail-item-price__unit">-¥</view>
+                        <view class="mkss-discount-detail-item-price__value">{{merchantDiscount.discountAmountFormatted}}</view>
+                    </view>
+                </block>
+                <view class="mkss-discount-detail-item-warn" wx:elif="{{mkCustomInfo&&mkCustomInfo.none_coupon}}">{{translate.discountDetail_notSelected}}</view>
+            </block>
+            <view class="mkss-discount-detail-item-warn" wx:else>{{translate.discountDetail_noCoupon}}</view>
+            <view class="mkss-discount-detail-item-arrow"></view>
+        </view>
+    </view>
+    <view bindtap="onGoodsCouponDiscount" class="mkss-discount-detail-item" hoverClass="mkss-discount-detail-item-hover" wx:if="{{goodsCouponCount}}">
+        <view class="mkss-discount-detail-item-title">{{translate.discountDetail_goodsCoupon}}</view>
+        <view class="mkss-discount-detail-item-content">
+            <view class="mkss-discount-detail-item-price" wx:if="{{goodsCouponDiscount}}">
+                <view class="mkss-discount-detail-item-price__unit">-¥</view>
+                <view class="mkss-discount-detail-item-price__value">{{goodsCouponDiscount.discountAmountFormatted}}</view>
+            </view>
+            <view class="mkss-discount-detail-item-tag mkss-discount-detail-item-tag__primary" wx:else>{{goodsCouponCount}} {{translate.discountDetail_goodsCouponUnit}}</view>
+        </view>
+        <view class="mkss-discount-detail-item-arrow"></view>
+    </view>
+    <view bindtap="onMemberPointsDiscount" class="mkss-discount-detail-item" hoverClass="mkss-discount-detail-item-hover" wx:if="{{totalMemberPoints&&totalMemberPoints>0}}">
+        <view class="mkss-discount-detail-item-title">积分抵扣</view>
+        <view class="mkss-discount-detail-item-content">
+            <view class="mkss-discount-detail-item-price">
+                <view class="mkss-discount-detail-item-price__unit">-¥</view>
+                <view class="mkss-discount-detail-item-price__value">{{memberPointsDiscount?memberPointsDiscount.discountAmountFormatted:'0'}}</view>
+            </view>
+            <view class="mkss-discount-detail-item-arrow"></view>
+        </view>
+    </view>
+</view>
+<stored-discount-dialog bind:onVisibleChange="onStoredDiscountVisibleChange" discountBalances="{{storedDiscountBalances}}" theme="{{theme}}" visible="{{storedDiscountVisible}}"></stored-discount-dialog>

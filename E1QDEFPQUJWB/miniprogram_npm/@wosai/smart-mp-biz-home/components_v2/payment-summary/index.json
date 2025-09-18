@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"smart-card":"../card/index","smart-ui-cell":"../../lib/ui/cell/index","smart-ui-divider":"../../lib/ui/divider/index","smart-price":"../price/index"},"componentGenerics":{"mkss-discount-detail":true}}

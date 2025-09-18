@@ -1,0 +1,8 @@
+<view class="goods-item__discount" wx:if="{{showDiscount&&info.discount_texts&&info.discount_texts.length}}">
+    <view class="goods-item__discount-items" wx:if="{{info.discount_texts.length}}">
+        <smart-ui-split-tag border divide customClass="{{utils.classNames( 'goods-item__discount-tag split-tag-class',{grayscale:!isOnSale||info.out_of_stock} )}} discount-tag-class {{discountTagClass}}" label="{{item.discount_text}}" round="2" type="primary" value="{{item.quota_count?utils.i18n.t( '限{}份',i18nData,[item.quota_count] ):''}}" wx:if="{{index<showDiscountNum}}" wx:for="{{info.discount_texts}}" wx:key="discount_text"></smart-ui-split-tag>
+    </view>
+</view>
+<view class="goods-item__stock" wx:if="{{stockIn=='body'&&!info.out_of_stock&&info.sku&&info.sku<=10}}">
+    <smart-ui-info customClass="goods-item__stock-info" info="{{utils.i18n.t( '仅剩{}份',i18nData,[info.sku] )}}"></smart-ui-info>
+</view>

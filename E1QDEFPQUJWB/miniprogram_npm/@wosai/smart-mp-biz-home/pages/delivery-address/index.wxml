@@ -1,0 +1,12 @@
+<view class="smart-page page-delivery-address theme-style h-full bg-f6" style="{{computed.toCSSVars(theme.style)}}">
+    <smart-i18n-provider id="smart-i18n-provider" mpBridge="{{mpBridge}}" sqbBridge="{{sqbBridge}}">
+        <smart-main-provider fullHeight id="main-provider" theme="theme-style">
+            <view class="pt-20"></view>
+            <smart-card class="w-auto mx-20 mt-20 rounded-12 overflow-hidden bg-white">
+                <smart-ui-cell center catch:click="onSelected" customClass="px-30 pt-30 pb-30" data-id="{{item.id}}" label="{{item.address}}" labelClass="text-24 color-999 mt-10" title="{{areas.type==='campus'?item.campus_page_name:item.name}}" titleClass="text-30 color-black" wx:for="{{areas.areas}}" wx:key="id">
+                    <view class="checkbox {{selectedId===item.id?'checked':''}}" slot="right-icon"></view>
+                </smart-ui-cell>
+            </smart-card>
+        </smart-main-provider>
+    </smart-i18n-provider>
+</view>

@@ -1,0 +1,44 @@
+<block wx:if="{{counterMode==='single'&&!disabled}}">
+    <view class="out-of-stock secondary-color text-22 grayscale-0" wx:if="{{info.out_of_stock}}">{{utils.i18n.t('已售罄',i18nData)}}</view>
+    <view class="relative flex" wx:elif="{{!isSoldOut}}">
+        <smart-ui-icon customClass="plus-icon-class {{plusIconClass}} plus-icon counter-icon" disabled="{{disabled}}" isTrigger="{{false}}" name="plus" wx:if="{{info.need_choose_spec||info.package}}">
+            <view catch:tap="onTapGoods" class="hotspot"></view>
+        </smart-ui-icon>
+        <view class="flex-center relative" wx:elif="{{isOnSale}}">
+            <smart-ui-icon customClass="plus-icon-class {{plusIconClass}} plus-icon counter-icon {{utils.classNames( '',{grayscale:disabled,disabled:disabled} )}}" disabled="{{disabled}}" isTrigger="{{false}}" name="plus">
+                <view catchtap="onPlus" class="hotspot"></view>
+            </smart-ui-icon>
+            <auth-user catch:deny="onAuthUserCallback" catch:error="onAuthUserCallback" catch:success="onAuthUserCallback" catchtap="onTapAuthUser" class="abs-full unvisible" mpBridge="{{sqbBridge}}" wx:if="{{weixinAuthData.shouldAuthUser}}"></auth-user>
+        </view>
+        <smart-badge customClass="badge-class {{badgeClass}} badge-icon" value="{{addedNum}}" wx:if="{{addedNum||info.num}}"></smart-badge>
+    </view>
+</block>
+<block wx:else>
+    <view class="out-of-stock secondary-color text-22 grayscale-0" wx:if="{{info.out_of_stock}}">{{utils.i18n.t('已售罄',i18nData)}}</view>
+    <view catch:tap="onPlus" class="{{utils.classNames( 'btn',{btnDisabled:disabled,grayscale:disabled} )}}" wx:elif="{{isSwitchable||info.package||info.min_sale_num&&addedNum<info.min_sale_num&&scene!=='cart'}}">
+        <view class="btn-text">
+            <block wx:if="{{isSwitchable}}">{{utils.i18n.t('选规格',i18nData)}}</block>
+            <block wx:elif="{{info.package}}">{{utils.i18n.t('选套餐',i18nData)}}</block>
+            <block wx:elif="{{info.min_sale_num&&addedNum<info.min_sale_num}}">{{'+'+utils.i18n.t( '{}份起售',i18nData,[info.min_sale_num] )}}</block>
+            <block wx:else>{{utils.i18n.t('加入购物车',i18nData)}}</block>
+        </view>
+        <smart-badge customClass="badge-class {{badgeClass}} badge-icon" value="{{addedNum}}" wx:if="{{addedNum||info.num}}"></smart-badge>
+    </view>
+    <view class="counter relative" wx:else>
+        <view class="text-30 color-666" wx:if="{{info.open_table_must_order&&!info.open_table_must_order_editable}}">x {{info.num}}</view>
+        <view class="{{utils.classNames( 'sqb-icon sqb-plus-counter flex-row flex-center',{disabled:disabled,grayscale:disabled} )}}" wx:elif="{{showCounter}}">
+            <block wx:if="{{addedNum&&showMinusIcon||forceShowMinusIcon}}">
+                <smart-ui-icon border round customClass="minus-icon-class {{minusIconClass}} minus-icon counter-icon" disabled="{{disabled||isMinDisabled}}" isTrigger="{{false}}" name="minus">
+                    <view catch:longpress="onLongPress" catch:tap="onMinus" class="hotspot test-minus"></view>
+                </smart-ui-icon>
+                <view catchtap="onClickNumberInput" class="count-enter" wx:if="{{useCount||input}}">{{addedNum}}</view>
+                <view class="sqb-plus-counter-count count-enter" style="{{countStyle}};" wx:else>{{addedNum}}</view>
+            </block>
+            <smart-ui-icon round customClass="plus-icon-class {{plusIconClass}} plus-icon counter-icon" disabled="{{maxDisabled||disabled}}" isTrigger="{{false}}" name="{{config.themeName==='mcDonald'?'plus-round':'plus'}}">
+                <view catch:longpress="onLongPress" catch:tap="onPlus" class="hotspot test-plus"></view>
+            </smart-ui-icon>
+            <auth-user catch:deny="onAuthUserPlusCallback" catch:error="onAuthUserPlusCallback" catch:success="onAuthUserPlusCallback" catchtap="onTapAuthUser" class="abs-full unvisible z-index-100" mpBridge="{{sqbBridge}}" style="transform:scale(2)" wx:if="{{weixinAuthData.shouldAuthUser}}"></auth-user>
+        </view>
+    </view>
+</block>
+<wxs module="utils" src="../../../../wxs/utils.wxs"/>

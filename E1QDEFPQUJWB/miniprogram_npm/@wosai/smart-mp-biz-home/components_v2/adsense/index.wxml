@@ -1,0 +1,3 @@
+<view catchtap="onClick" class="adsense" style="height:{{loaded?'178rpx':'0px'}};{{customStyle}}" wx:if="{{banner.pic}}">
+    <image bindload="onImageLoad" class="adsense-banner" mode="{{mode}}" src="{{banner.pic}}"></image>
+</view>

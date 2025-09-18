@@ -1,0 +1,114 @@
+<view class="mk-submit--wrapper custom-class" style="{{customStyle}}">
+    <view class="mk-submit--header-login" wx:if="{{!isLogin&&balance===0}}">登录使用储值余额<x-auth-phone authTarget="{{authTarget}}" bindonPhoneNumberSuccess="onPhoneNumberSuccess" checkIsLogin="{{true}}" isLogin="{{false}}" mpBridge="{{mpBridge}}" needAuthPrivacyList="{{needAuthPrivacyList}}" sceneCode="20002"></x-auth-phone>
+    </view>
+    <view class="mk-submit--header-wrapper" wx:elif="{{isStoredPaySelected}}">
+        <view class="mk-submit--header-tip" wx:if="{{campusActivity.serviceType===1&&(campusActivity.groupBuyingActivity.activityId||campusActivity.groupId)}}">用储值余额支付，无法参加拼团活动</view>
+        <view class="mk-submit--header-recharge" wx:if="{{depositAmountLevelIndex>-1}}">
+            <view>充值后可用</view>
+            <view class="mk-submit--header-recharge-icon">¥</view>
+            <view class="mk-submit--header-recharge-price">{{rechargeBalanceFormatted}}</view>
+            <block wx:if="{{isNoEnoughBalanceWithRecharge}}">
+                <view>，余额不足，</view>
+                <view bindtap="onToStoredActivity" class="mk-submit--header-no-enough-balance-recharge">去充值></view>
+            </block>
+            <block wx:elif="{{balanceRemnant}}">
+                <view>，核销本单后剩余</view>
+                <view class="mk-submit--header-recharge-icon">¥</view>
+                <view class="mk-submit--header-recharge-price">{{balanceRemnant}}</view>
+            </block>
+        </view>
+        <view class="mk-submit--header-no-enough-balance" wx:if="{{isNoEnoughBalance&&depositRulesFormatted.length===0}}">
+            <view>余额不足</view>
+            <block wx:if="{{storedActivityFormatted}}">
+                <view>，</view>
+                <view bindtap="onToStoredActivity" class="mk-submit--header-no-enough-balance-recharge">去充值></view>
+            </block>
+        </view>
+    </view>
+    <view class="mk-submit--header-tip usage-rules" wx:if="{{groupMealMerchantInfo}}">
+        <view bindtap="onToggleUsageRules" class="mk-submit--header-tip-usage-rules">查看余额分布和使用规则</view>
+        <view bindtap="onToStoredActivity" class="mk-submit--header-no-enough-balance-recharge" wx:if="{{!!groupMealMerchantInfo.mobilePay&&groupMealMerchantInfo.isCustomRecharge===1}}">去充值></view>
+    </view>
+    <block wx:if="{{!hasDeliveryFee}}">
+        <view class="mk-submit--deposit-rule-wrapper" wx:if="{{depositRulesFormatted.length}}">
+            <view class="mk-submit--deposit-rule-title">
+                <view class="mk-submit--deposit-rule-tips-wrapper">
+                    <view bindtap="onStoredRuleBundledInfoShow" class="mk-submit--deposit-rule-tips" wx:if="{{depositRulesFormatted[depositAmountLevelIndex].giftBagAmount}}">
+                        <view>{{translatedValue.mkInPayPlugin_viewStoredValuePlansDetail}}</view>
+                        <view class="mk-submit--deposit-rule-tips-icon"></view>
+                    </view>
+                </view>
+                <scroll-view scrollX class="mk-submit--deposit-rule-scroll-view">
+                    <view bindtap="depositAmountLevelIndexChange" class="mk-submit--deposit-rule-scroll-view-item {{isStoredPaySelected&&index===depositAmountLevelIndex?'mk-submit--deposit-rule-active':''}}" data-index="{{index}}" wx:for="{{depositRulesFormatted}}" wx:key="ruleId">
+                        <view class="mk-submit--deposit-rule-recommend-icon" wx:if="{{item.recommend}}"></view>
+                        <view class="mk-submit--deposit-rule-deposit-amount-wrapper">
+                            <view class="mk-submit--deposit-rule-deposit-amount-desc">充值</view>
+                            <view class="mk-submit--deposit-rule-deposit-amount">{{item.depositAmountLevelFormat}}</view>
+                            <view class="mk-submit--deposit-rule-deposit-amount-desc">元</view>
+                        </view>
+                        <view class="mk-submit--deposit-rule-discount-wrapper">
+                            <view class="mk-submit--deposit-rule-discount-amount-wrapper">
+                                <block wx:if="{{item.discountAmountLevel}}">
+                                    <view>赠</view>
+                                    <view class="mk-submit--deposit-rule-discount-amount">{{item.discountAmountLevelFormat}}</view>
+                                    <view>元</view>
+                                </block>
+                                <block wx:if="{{item.redeemDiscount}}">
+                                    <view>享</view>
+                                    <view class="mk-submit--deposit-rule-discount-amount">{{item.redeemDiscountFormat}}</view>
+                                    <view>折</view>
+                                </block>
+                            </view>
+                            <view class="mk-submit--deposit-rule-discount-amount-wrapper" wx:if="{{item.giftBagAmount}}">
+                                <view>送</view>
+                                <view class="mk-submit--deposit-rule-discount-amount">{{item.giftBagAmountFormat}}</view>
+                                <view>元专享礼包</view>
+                            </view>
+                            <view class="mk-submit--deposit-rule-discount-amount-wrapper" wx:if="{{item.point}}">
+                                <view>送</view>
+                                <view class="mk-submit--deposit-rule-discount-amount">{{item.point}}</view>
+                                <view>积分</view>
+                            </view>
+                        </view>
+                    </view>
+                </scroll-view>
+                <view class="mk-submit--auth-login-wrapper" wx:if="{{!isLogin}}">
+                    <x-auth-phone authTarget="{{authTarget}}" bindonPhoneNumberSuccess="onPhoneNumberSuccess" checkIsLogin="{{true}}" isLogin="{{isLogin}}" mpBridge="{{mpBridge}}" needAuthPrivacyList="{{needAuthPrivacyList}}" sceneCode="20002"></x-auth-phone>
+                </view>
+            </view>
+            <view class="mk-submit--stored-pay-desc-protocol-wrapper" wx:if="{{storedActivityFormatted}}">
+                <view bindtap="onToggleProtocol" class="mk-submit--stored-pay-desc-protocol-wrapper_checkbox">
+                    <mkss-iconfont mkssIconfontCustom="mk-submit--stored-pay-desc-protocol-wrapper_checkbox-checked" type="check" wx:if="{{isProtocolChecked}}"></mkss-iconfont>
+                    <view class="mk-submit--stored-pay-desc-protocol-wrapper_checkbox-unchecked" wx:else></view>
+                </view>
+                <view class="mk-submit--stored-pay-desc-protocol-wrapper_text">同意<view bindtap="toStoredProtocol" class="mk-submit--stored-pay-desc-protocol">{{translatedValue.mkInPayPlugin_merchantProtocol}}</view>
+                    <view bindtap="toCustomerProtocol" class="mk-submit--stored-pay-desc-protocol">{{translatedValue.mkInPayPlugin_smartStoreProtocol}}</view>
+                </view>
+            </view>
+        </view>
+    </block>
+</view>
+<x-dialog visible="{{storedRuleBundledInfos.length>0}}">
+    <view class="mk-submit--stored-dialog">
+        <view class="mk-submit--stored-dialog-title">储值专享礼包</view>
+        <view class="mk-submit--stored-dialog-title-sub">该方案礼包中包含以下优惠:</view>
+        <view class="mk-submit--stored-dialog-content">
+            <block wx:for="{{storedRuleBundledInfos}}" wx:key="name">
+                <view>{{item.name}}</view>
+                <view>{{item.quantity}}{{item.unit}}</view>
+            </block>
+        </view>
+        <view bindtap="onStoredRuleBundledInfoClose" class="mk-submit--stored-dialog-button" hoverClass="mk-submit--stored-dialog-button-hover">我知道了</view>
+    </view>
+</x-dialog>
+<x-dialog visible="{{usageRulesVisible}}">
+    <view class="mk-submit--stored-dialog">
+        <view class="mk-submit--stored-dialog-title">储值余额</view>
+        <view class="mk-submit--stored-dialog-content__usage-rules">
+            <view class="mk-submit--stored-dialog-content__usage-rules-row">储值余额包含餐补余额<view class="mk-submit--stored-dialog-content__usage-rules-balance">{{groupMealBalanceFormatted.giftBalanceFormatted}}</view>元和充值余额<view class="mk-submit--stored-dialog-content__usage-rules-balance">{{groupMealBalanceFormatted.rechargeBalanceFormatted}}</view>元。</view>
+            <view class="mk-submit--stored-dialog-content__usage-rules-row">若您账户余额中同时存在餐补余额和充值余额，<view class="mk-submit--stored-dialog-content__usage-rules-tips">将优先消耗餐补余额</view>。</view>
+            <view class="mk-submit--stored-dialog-content__usage-rules-row">餐补余额和充值余额的适用商户可能不同，因此在不同的商户下，您的可用金额可能不同。</view>
+        </view>
+        <view bindtap="onToggleUsageRules" class="mk-submit--stored-dialog-button usage-rules" hoverClass="mk-submit--stored-dialog-button-hover">我知道了</view>
+    </view>
+</x-dialog>

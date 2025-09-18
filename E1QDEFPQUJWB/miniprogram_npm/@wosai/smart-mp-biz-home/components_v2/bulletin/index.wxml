@@ -1,0 +1,10 @@
+<view class="bulletin-wrap bg-white rounded-12 custom-class" wx:if="{{lists.length}}">
+    <swiper autoplay circular vertical interval="{{carouselTime}}" style="height:80rpx">
+        <swiper-item class="flex-row flex-center-y" wx:for="{{lists}}" wx:key="showText">
+            <view class="bulletin-item flex-row flex-center-y">
+                <smart-ui-image class="bulletin-img flex" src="{{item.pictureUrl}}"></smart-ui-image>
+                <view class="bulletin-text text-24 ellipsis ellipsis-2">{{item.showText}}</view>
+            </view>
+        </swiper-item>
+    </swiper>
+</view>

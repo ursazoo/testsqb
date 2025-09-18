@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"x-auth-phone":"../pdir/pdir/components/authPhone/authPhone","user-info":"./components/userInfo/userInfo","user-data":"./components/userData/userData","mkss-iconfont":"../pdir/pdir/components/mkss-iconfont/mkss-iconfont"},"styleIsolation":"apply-shared","componentGenerics":{"auth-login":true}}

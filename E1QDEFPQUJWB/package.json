@@ -1,0 +1,1 @@
+{"name":"E1QDEFPQUJWB","version":"1.0.0","scripts":{},"author":"mp-ci","license":"ISC","description":"","dependencies":{"@sqb/mp-sqb-bridge":"1.18.0","@wosai/mp-membership-coupon-emenu":"3.39.0","@morjs/core":"1.0.69","@sqb/ads-multiple-banner":"2.43.0","@wosai/smart-mp-biz-home":"1.28.2"}}

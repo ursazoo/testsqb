@@ -1,0 +1,7 @@
+<view class="store-member-info-card-user">
+    <user-avatar avatarClass="store-member-info-card-user-avatar-form-user" avatarUrl="{{userInfo.avatarUrl}}" class="store-member-info-card-user-avatar-form-user" defaultClass="store-member-info-card-user-avatar" defaultAvatarClass="store-member-info-card-user-avatar"></user-avatar>
+    <view class="store-member-info-card-user-info">
+        <view class="store-member-info-card-user-info-title">{{userInfo.nickName||'顾客'}}</view>
+        <view class="store-member-info-card-user-info-member-icon" wx:if="{{isMember}}"></view>
+    </view>
+</view>

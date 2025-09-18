@@ -1,0 +1,15 @@
+<view class="smart-empty custom-class {{customClass}}">
+    <view class="smart-empty__image">
+        <slot name="image"></slot>
+    </view>
+    <view class="smart-empty__image">
+        <smart-image src="{{computed.imageUrl(image)}}" useOss="{{false}}" wx:if="{{image}}"></smart-image>
+    </view>
+    <view class="smart-empty__description">
+        <slot name="description"></slot>
+    </view>
+    <view class="smart-empty__description">{{description}}</view>
+    <view class="smart-empty__bottom">
+        <slot></slot>
+    </view>
+</view>

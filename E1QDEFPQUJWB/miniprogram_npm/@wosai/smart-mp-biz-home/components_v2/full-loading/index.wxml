@@ -1,0 +1,11 @@
+<view class="{{utils.classNames( 'smart-full-loading',{skeletonAnimation:show,animation:!show} )}} custom-class {{customClass}}" style="padding-bottom:{{screenTop}}px;" wx:if="{{errors.length==0}}">
+    <view class="loading-img"></view>
+    <text class="loading-desc">{{description}}</text>
+</view>
+<smart-ui-empty customClass="w-f100 box-border smart-full-loading-error bg-white custom-error-class {{customErrorClass}}" image="default" wx:else>
+    <view class="text-28 color-666 flex-center flex-column mt-20" name="description">
+        <view>加载失败，返回首页重试</view>
+        <view class="text-grey-ccc">{{traceId}}</view>
+        <smart-ui-button round bind:click="goHome" customClass="error-btn mt-24" size="small" wx:if="{{showBack}}">返回首页</smart-ui-button>
+    </view>
+</smart-ui-empty>

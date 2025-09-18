@@ -1,0 +1,59 @@
+<template name="subcategories">
+    <view bindtap="{{home.onTapSubCategory}}" class="{{utils.classNames( 'sub-category-item',{activeSubCategory:item.id===retailActiveSubCategoryId} )}}" data-subcategoryid="{{item.id}}" id="{{'sub-category-'+item.id}}" wx:for="{{retailSubCategories}}" wx:key="id">{{item.name}}</view>
+</template>
+<view class="body flex flex-row mt-20">
+    <scroll-view scrollWithAnimation class="category-wrap retail-category-wrap" scrollIntoView="{{categoryScrollIntoView}}" scrollY="{{true}}" style="height:calc(100vh - {{headerBarHeight}}PX);top:{{headerBarHeight}}PX" wx:if="{{!goodsLoading}}">
+        <view bindtap="{{home.onTapCategory}}" class="{{utils.classNames( 'flex-row flex-center category-item',{selected:activeCategoryId===item.id} )}}" data-category-id="{{item.id}}" data-is-retail="{{isRetail}}" id="{{'menu-cid-'+item.id}}" wx:for="{{categories}}" wx:key="id">
+            <view class="before"></view>
+            <view class="after"></view>
+            <view class="pl-10 pr-10 ellipsis-3">{{item.name}}</view>
+            <smart-badge customClass="grid-category-item-badge retail-category-item-badge" value="{{item._addedToCartNum}}" wx:if="{{item._addedToCartNum}}"></smart-badge>
+        </view>
+    </scroll-view>
+    <view class="{{utils.classNames('goods-list retail-home-good-list-box flex-item')}}">
+        <view class="sub-category-wrap" style="top:{{headerBarHeight}}PX;" wx:if="{{retailSubCategories&&retailSubCategories.length}}">
+            <view class="flex-row">
+                <scroll-view scrollWithAnimation class="sub-category-scroll-view flex-item" scrollIntoView="{{retailSubCategoryScrollIntoView}}" scrollX="{{true}}">
+                    <view class="{{utils.classNames('sub-category-items sub-inline-items')}}">
+                        <template is="subcategories" data="{{retailSubCategories:retailSubCategories,retailActiveSubCategoryId:retailActiveSubCategoryId}}"></template>
+                    </view>
+                </scroll-view>
+                <view catchtap="onSubCategoryToggle" class="more-icon flex-row flex-center">
+                    <smart-ui-image customClass="category-icon {{retailSubCategoryToggle?'':'down-category-icon'}}" height="{{6}}" src="{{RETAIL_SUB_CATEGORY_UP_ICON}}" width="{{9}}"></smart-ui-image>
+                </view>
+            </view>
+            <view class="{{utils.classNames('sub-category-items all-sub-category flex-row flex-wrap')}}" wx:if="{{retailSubCategoryToggle}}">
+                <template is="subcategories" data="{{retailSubCategories:retailSubCategories,retailActiveSubCategoryId:retailActiveSubCategoryId}}"></template>
+            </view>
+        </view>
+        <view catchtap="onSubCategoryToggle" class="retail-goods-musk" wx:if="{{retailSubCategoryToggle&&retailSubCategories.length}}"></view>
+        <view class="{{utils.classNames('page retail-page')}}" wx:if="{{retailGoodsLoading&&retailLoadingType===0}}"></view>
+        <block wx:else>
+            <view class="{{utils.classNames('page')}}" id="page-{{page.page}}" wx:for="{{retailGoods}}" wx:for-item="page" wx:key="page">
+                <view class="{{utils.classNames( 'category-group',{highlight:mustCategoryId===category.category_id&&isHighLight&&!isSelectedMustGoods,relative:relative} )}}" data-key="{{category.category_id}}" wx:for="{{page.categories}}" wx:for-item="category" wx:key="category_id">
+                    <view class="category-group-view" id="category-{{category.category_id}}-anchor" style="position:absolute;transform:translateY(-{{retailSubCategories.length?RETAIL_CATEGORY_NAME_TOP:RETAIL_HEADER_BAR_TOP}}PX);"></view>
+                    <view class="{{'ca_'+category.category_id}} {{utils.classNames('category-name ellipsis bg-white flex-row flex-center-y')}}" style="position:sticky;top:{{retailSubCategories.length?RETAIL_CATEGORY_NAME_TOP:RETAIL_HEADER_BAR_TOP}}PX;">
+                        <view class="category-container flex-row flex-center-y">
+                            <view class="category-text flex-item flex-center-y">
+                                <view class="category-text-name ellipsis">{{category.category_name||utils.i18n.t('全部',i18nData)}}</view>
+                                <view class="must-select-tip" wx:if="{{mustCategoryId===category.category_id&&isHighLight&&showMustTip&&!isSelectedMustGoods}}">{{utils.i18n.t('请点必选品哦~',i18nData)}}</view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="goods-wrap flex" data-category-id="{{category.category_id}}" wx:if="{{category.items||category.items.length>1}}">
+                        <smart-goods-item badgeClass="badge-class" catch:authOnce="onAuthOnceUser" catch:choose="onTapGoodItem" catch:click="onTapGoodItem" catch:dec="onRemoveFromCart" catch:focus="bindListfocusClick" catch:goodsClick="onGoodsClick" catch:plus="onAddToCart" catch:selectCombo="selectCombo" catch:showToast="handleToastMessage" categoryId="{{category.category_id}}" customClass="goods-item-class" disabled="{{!canPlaceOrder}}" goodsImgHeight="{{79}}" goodsImgWidth="{{79}}" i18nData="{{i18nData}}" info="{{goods}}" input="{{true}}" isRetail="{{isRetail}}" isUseLocalCart="{{isUseLocalCart}}" ranking="{{ranking}}" showAttachedInfo="{{false}}" sqbBridge="{{sqbBridge}}" style="--goods-item-padding-bottom:{{itemBottom}}PX;--goods-item-min-height:{{minItemHeight}}PX" thumb="{{goods.photo_url}}" title="{{goods.name}}" weixinAuthData="{{weixinAuthData}}" wx:for="{{category.items}}" wx:for-item="goods" wx:key="uuid"></smart-goods-item>
+                    </view>
+                </view>
+            </view>
+        </block>
+        <view class="retail-loading flex-row flex-center" wx:if="{{retailGoodsLoading&&retailLoadingType===1}}">
+            <view class="pic-wrap mr-20">
+                <smart-ui-image customClass="retail-loading-icon" src="{{RETAIL_GOODS_LOADING_ICON}}"></smart-ui-image>
+            </view>
+            <text class="retail-loading-text">别急会来哒</text>
+        </view>
+        <view class="end-text" wx:if="{{retailNoMoreGoods}}">{{utils.i18n.t('到底了，没有更多了',i18nData)}}</view>
+    </view>
+</view>
+<wxs module="utils" src="../../../wxs/utils.wxs"/>
+<wxs module="home" src="../index.wxs"/>

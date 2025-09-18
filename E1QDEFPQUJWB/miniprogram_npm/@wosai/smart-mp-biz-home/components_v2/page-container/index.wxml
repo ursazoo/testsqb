@@ -1,0 +1,8 @@
+<view class="page-container" style="z-index:{{zIndex}}" wx:if="{{canIUsePageContainer}}">
+    <page-container bind:afterEnter="onAfterEnter" bind:afterLeave="onAfterLeave" bind:afterenter="onAfterEnter" bind:afterleave="onAfterLeave" bind:beforeEnter="onBeforeEnter" bind:beforeLeave="onBeforeLeave" bind:beforeenter="onBeforeEnter" bind:beforeleave="onBeforeLeave" bind:clickOverlay="onClickOverlay" bind:clickoverlay="onClickOverlay" bind:enter="onEnter" bind:leave="onLeave" closeOnSlideDown="{{closeOnSlideDown}}" customStyle="{{customStyle}}" duration="{{duration}}" overlay="{{overlay}}" overlayStyle="{{overlayStyle}}" position="{{position}}" round="{{round}}" show="{{show}}" zIndex="{{zIndex}}">
+        <slot></slot>
+    </page-container>
+</view>
+<view wx:else>
+    <slot></slot>
+</view>

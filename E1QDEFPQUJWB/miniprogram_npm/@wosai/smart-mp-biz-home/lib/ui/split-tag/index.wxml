@@ -1,0 +1,10 @@
+<view class="{{utils.bem( 'split-tag',[type] )}} custom-class flex-row {{customClass}}" style="{{computed.rootStyle( {round:round,bg:bg} )}}">
+    <view class="{{utils.bem('split-tag-label')}}" wx:if="{{label}}">
+        <view class="inner label-class {{labelClass}}">{{label}}</view>
+    </view>
+    <slot name="label" wx:else></slot>
+    <view class="{{utils.bem( 'split-tag-value',{divide:divide} )}}" wx:if="{{value}}">
+        <view class="inner value-class {{valueClass}}">{{value}}</view>
+    </view>
+    <slot name="value" wx:else></slot>
+</view>

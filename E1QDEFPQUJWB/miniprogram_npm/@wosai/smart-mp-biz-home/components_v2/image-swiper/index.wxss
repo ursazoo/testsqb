@@ -1,0 +1,1 @@
+.smart-image-swiper{height:750rpx;position:relative;width:100%}.smart-image-swiper__index{background:#000;border-radius:2000rpx;bottom:24rpx;color:#fff;font-size:24rpx;left:50%;opacity:.4;padding:5rpx 30rpx;position:absolute;transform:translateX(-50%);z-index:10}.smart-image-swiper__item,.smart-image-swiper__item-video-item{height:100%;width:100%}

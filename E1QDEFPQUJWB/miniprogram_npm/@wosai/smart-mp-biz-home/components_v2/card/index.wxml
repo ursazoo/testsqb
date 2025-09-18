@@ -1,0 +1,9 @@
+<view bind:tap="handleTap" class="smart-biz-card custom-class {{customClass}}" style="{{computed.cardStyle( {radius:radius,height:height,background:background,shadow:shadow,width:width} )}}">
+    <view class="card-title title-class {{titleClass}}" wx:if="{{title}}">{{title}}</view>
+    <view class="card-title title-class {{titleClass}}" wx:if="{{useTitleSlot}}">
+        <slot name="title"></slot>
+    </view>
+    <slot name="header"></slot>
+    <slot></slot>
+    <slot name="footer"></slot>
+</view>

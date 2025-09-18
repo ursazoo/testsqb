@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"x-dialog":"../pdir/pdir/components/dialog/dialog","x-auth-phone":"../pdir/pdir/components/authPhone/authPhone"},"componentGenerics":{"auth-login":true}}

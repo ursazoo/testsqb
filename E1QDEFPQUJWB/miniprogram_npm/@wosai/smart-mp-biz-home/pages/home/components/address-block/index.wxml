@@ -1,0 +1,10 @@
+<view class="address-block-wrap custom-class {{customClass}}">
+    <view class="font-medium fw-500 text-30 text-black mb-20">{{utils.i18n.t(areas.title,i18nData)}}</view>
+    <smart-ui-cell center customClass="mb-20" title="{{item.name}}" titleClass="text-28 color-black mr-20" value="{{item.distance}}" valueClass="text-24 address-list-item-value" wx:if="{{index<2}}" wx:for="{{areas.areas}}" wx:key="index">
+        <view class="icon flex-shrink" slot="icon"></view>
+    </smart-ui-cell>
+    <smart-expand expandIcon catch:click="onExpand" customClass="pb-20" expandText="{{utils.i18n.t('查看更多',i18nData)}}" wx:if="{{areas.areas.length>2}}"></smart-expand>
+    <view class="custom-tips-class {{customTipsClass}} tips flex-row flex-center" wx:if="{{showTips}}">{{utils.i18n.t(areas.bubble,i18nData)}}<view class="triangle-box"></view>
+        <smart-ui-icon catch:click="onClose" customClass="close" name="close" size="16" width="16"></smart-ui-icon>
+    </view>
+</view>

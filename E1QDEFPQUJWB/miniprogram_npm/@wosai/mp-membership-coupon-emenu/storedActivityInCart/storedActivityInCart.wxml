@@ -1,0 +1,48 @@
+<view class="stored-activity-in-cart--wrapper stored-activity-in-cart--wrapper-{{componentType}} custom-class" style="{{customStyle}}" wx:if="{{depositRuleFormat||membershipActivityVisible}}">
+    <view class="stored-activity-in-cart__stored-activity" wx:if="{{depositRuleFormat}}">
+        <view class="stored-activity-in-cart--image-tips"></view>
+        <view class="stored-activity-in-cart--content {{isSmall?'stored-activity-in-cart--content-small':''}}">
+            <view>充值</view>
+            <view class="stored-activity-in-cart--deposit-amount">{{depositRuleFormat.depositAmountLevelFormat}}</view>
+            <view>元</view>
+            <block wx:if="{{depositRuleFormat.discountAmountLevel}}">
+                <view class="stored-activity-in-cart--discount-amount-prefix">赠</view>
+                <view class="stored-activity-in-cart--discount-amount">{{depositRuleFormat.discountAmountLevelFormat}}</view>
+                <view>元</view>
+            </block>
+            <block wx:if="{{depositRuleFormat.redeemDiscount}}">
+                <view class="stored-activity-in-cart--discount-amount-prefix">享</view>
+                <view class="stored-activity-in-cart--discount-amount">{{depositRuleFormat.redeemDiscountFormat}}</view>
+                <view>折</view>
+            </block>
+            <block wx:if="{{depositRuleFormat.giftBagAmount}}">
+                <view class="stored-activity-in-cart--discount-amount-prefix">送</view>
+                <view class="stored-activity-in-cart--discount-amount-text">礼包</view>
+            </block>
+            <block wx:if="{{depositRuleFormat.point}}">
+                <view class="stored-activity-in-cart--discount-amount-prefix">送</view>
+                <view class="stored-activity-in-cart--discount-amount-text">积分</view>
+            </block>
+        </view>
+        <view bindtap="selectedChange" class="stored-activity-in-cart--check-wrapper" data-selected="{{isSelected}}">
+            <view class="stored-activity-in-cart--check-icon-checked" wx:if="{{isSelected}}"></view>
+            <view class="stored-activity-in-cart--check-icon-unChecked" wx:else></view>
+        </view>
+    </view>
+    <view bindtap="toMembershipActivity" class="stored-activity-in-cart--membership" wx:elif="{{membershipActivityVisible}}">
+        <view>
+            <view class="stored-activity-in-cart--membership-name">{{membershipActivityRecommend.name}}</view>
+            <view class="stored-activity-in-cart--membership-desc">
+                <view>专项</view>
+                <view class="stored-activity-in-cart--membership-desc-price">{{membershipActivityRecommend.interestNumber}}</view>
+                <view>项特权</view>
+                <view style="margin-left:4rpx">限时仅售</view>
+                <view class="stored-activity-in-cart--membership-desc-price">¥{{membershipActivityRecommend.priceFormatted}}/{{membershipActivityRecommend.cardEffectiveDay}}天</view>
+            </view>
+        </view>
+        <view class="stored-activity-in-cart--membership-button">去购卡</view>
+    </view>
+    <view class="stored-activity-in-cart--auth-phone-wrapper" wx:if="{{!isLogin}}">
+        <x-auth-phone authTarget="{{authTarget}}" bindonPhoneNumberSuccess="onPhoneNumberSuccess" checkIsLogin="{{true}}" isLogin="{{isLogin}}" mpBridge="{{mpBridge}}" needAuthPrivacyList="{{needAuthPrivacyList}}" sceneCode="20002"></x-auth-phone>
+    </view>
+</view>

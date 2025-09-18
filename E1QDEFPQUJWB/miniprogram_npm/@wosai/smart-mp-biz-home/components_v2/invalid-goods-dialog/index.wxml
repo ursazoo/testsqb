@@ -1,0 +1,7 @@
+<smart-ui-dialog showConfirmButton useSlot catch:confirm="onConfirm" confirmButtonText="{{utils.i18n.t('重新选购',i18nData)}}" customClass="invalid-goods-wrap" show="{{list&&list.length}}" title="{{utils.i18n.t('以下商品无法购买',i18nData)}}">
+    <view class="flex-between flex-row w-f100 color-gray text-30 mb-40" wx:for="{{list}}" wx:key="index">
+        <view class="color-black ellipsis flex-shrink invalid-goods-dialog__name">{{item.name}}</view>
+        <view class="flex-shrink mr-6 ml-6 ellipsis invalid-goods-dialog__num">x{{item.num}}</view>
+        <view class="ellipsis flex-shrink invalid-goods-dialog__reason">{{item.reason}}</view>
+    </view>
+</smart-ui-dialog>

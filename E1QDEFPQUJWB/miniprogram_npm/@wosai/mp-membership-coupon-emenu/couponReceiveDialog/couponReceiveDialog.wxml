@@ -1,0 +1,33 @@
+<x-dialog background="transparent" visible="{{eatSaveMoreVisible}}">
+    <view class="couponReceiveDialog">
+        <view class="couponReceiveDialog__eat-save-more">
+            <image class="couponReceiveDialog__eat-save-more_header" src="https://images.wosaimg.com/9e/fc7d7a4b42141a4a725e7bd0c4f0fd74b2e208.png"></image>
+            <view class="couponReceiveDialog__eat-save-more_content">
+                <view class="couponReceiveDialog__eat-save-more_store-name">{{storeInfo.storeName}}</view>
+                <view class="couponReceiveDialog__eat-save-more_content_body">
+                    <view class="couponReceiveDialog__eat-save-more_content_body-item"></view>
+                </view>
+                <view class="couponReceiveDialog__eat-save-more_footer">
+                    <view bindtap="onEatSaveMore" class="couponReceiveDialog__eat-save-more_footer-button"></view>
+                    <view class="couponReceiveDialog__eat-save-more_footer-tips">本活动最终解释权归本店所有</view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="onEatSaveMoreClose" class="couponReceiveDialog__eat-save-more_close"></view>
+    </view>
+</x-dialog>
+<x-dialog background="transparent" visible="{{dialogVisible}}" wx:if="{{dialogVisible}}">
+    <view class="couponReceiveDialog {{isInCustomNavigateBarPage?'couponReceiveDialog__inCustomNavigateBarPage':''}}">
+        <x-auth-phone bindonPhoneNumberSuccess="onPhoneNumberSuccess" mpBridge="{{mpBridge}}" needAuthPrivacyList="{{needAuthPrivacyList}}" sceneCode="20003">
+            <view bindtap="onReceiveWithAuthPrivacy" class="mkss--button mkss--hidden-holder"></view>
+        </x-auth-phone>
+        <block wx:if="{{bizType===2}}">
+            <view class="couponReceiveDialog__goods-coupon-price">{{totalPrice}}</view>
+            <view class="couponReceiveDialog__goods-coupon-count">商品抵用券x{{totalCount}}</view>
+        </block>
+        <view class="couponReceiveDialog__amount" wx:else>{{amount}}</view>
+        <view class="couponReceiveDialog__store-name">{{storeInfo.storeName}}</view>
+        <image class="couponReceiveDialog__img" mode="widthFix" src="https://images.wosaimg.com/03/b0ef0c3990166ec53eb621088b4bce39ad642b.png"></image>
+        <view bindtap="onClose" class="couponReceiveDialog__close"></view>
+    </view>
+</x-dialog>

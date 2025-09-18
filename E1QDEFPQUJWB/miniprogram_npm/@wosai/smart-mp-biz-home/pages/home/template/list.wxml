@@ -1,0 +1,35 @@
+<view class="body flex flex-row mt-30">
+    <block wx:if="{{!goodsLoading}}">
+        <view class="smart-sidebar-container">
+            <include src="./sidebar.wxml"></include>
+        </view>
+        <view class="goods-list flex-item">
+            <view class="page" data-key="{{page.page}}" id="page-{{page.page}}" index="{{pageIndex}}" key="{{page.key+serviceType}}" style="min-height:{{page.height}}PX;height:auto;" wx:for="{{pages}}" wx:for-item="page" wx:key="key">
+                <view class="{{utils.classNames( 'category-group flex-column',{highlight:mustCategoryId===category.id&&isHighLight&&!isSelectedMustGoods&&page.rendered} )}}" data-key="{{category.key}}" key="{{category.key+serviceType}}" style="min-height:{{category.height}}PX;height:auto;" wx:for="{{page.categories}}" wx:for-item="category" wx:key="key">
+                    <view id="category-{{category.id}}-anchor" style="position:absolute;transform:translateY(-{{headerBarHeight}}PX);"></view>
+                    <view class="{{category.key}} {{utils.classNames( 'category-name ellipsis bg-white flex-row flex-center-y sticky',{samePrev:category.isSamePrev,hideCategoryName:!page.rendered} )}}" style="{{utils.toStyle(stickyStyle)}}">
+                        <view class="category-container flex-row flex-center-y" wx:if="{{page.rendered}}">
+                            <view class="category-text flex-item flex-center-y">
+                                <view class="category-tag-icon {{category.id}}" wx:if="{{SPECIAL_CATEGORIES[category.id].type==='pic'}}"></view>
+                                <view class="category-text-name ellipsis" wx:else>{{SPECIAL_CATEGORIES[category.id].name||category.name}}</view>
+                                <view class="must-select-tip" wx:if="{{mustCategoryId===category.id&&isHighLight&&showMustTip&&!isSelectedMustGoods}}">{{utils.i18n.t('请点必选品哦',i18nData)+'~'}}</view>
+                            </view>
+                        </view>
+                    </view>
+                    <block wx:if="{{category.data||category.data.length>1}}">
+                        <view class="{{utils.classNames( 'goods-wrap flex flex-item',{withBgColor:page.rendered} )}}" data-category-id="{{category.id}}" data-key="{{category.key}}" style="margin-top:{{item.marginTop}}px;" wx:if="{{page.rendered}}">
+                            <block wx:for="{{category.data}}" wx:for-item="goods" wx:key="uuid">
+                                <smart-recent-goods catch:authOnce="onAuthOnceUser" catch:choose="onTapGoodItem" catch:click="onTapGoodItem" catch:plus="onAddToCart" catch:selectCombo="selectCombo" catch:showToast="handleToastMessage" counterClass="recent-goods-counter-class" customClass="recent-goods-class" customStyle="padding: 0rpx 16PX {{itemBottom}}PX 16PX;min-height:{{minItemHeight}}PX" disabled="{{!canPlaceOrder}}" goods="{{goods}}" i18nData="{{i18nData}}" isUseLocalCart="{{isUseLocalCart}}" sqbBridge="{{sqbBridge}}" weixinAuthData="{{weixinAuthData}}" wx:if="{{category.id==='recent'}}"></smart-recent-goods>
+                                <view class="goods-item-container" key="{{goods.uuid+serviceType}}" wx:else>
+                                    <smart-goods-item badgeClass="badge-class" catch:authOnce="onAuthOnceUser" catch:choose="onTapGoodItem" catch:click="onTapGoodItem" catch:dec="onRemoveFromCart" catch:focus="bindListfocusClick" catch:goodsClick="onGoodsClick" catch:plus="onAddToCart" catch:selectCombo="selectCombo" catch:showToast="handleToastMessage" categoryId="{{category.id}}" customClass="goods-item-class goods-item-class-list box-border" customStyle="{{utils.toStyle(goodsLayoutConfigs[goodsDisplayMode].customStyle)}}" disabled="{{!canPlaceOrder}}" goodsImgHeight="{{goodsLayoutConfigs[goodsDisplayMode].imgHeight}}" goodsImgWidth="{{goodsLayoutConfigs[goodsDisplayMode].imgWidth}}" hotSaleSeqTagType="{{theme.config['sales-tag-class']}}" i18nData="{{i18nData}}" info="{{goods}}" input="{{true}}" isUseLocalCart="{{isUseLocalCart}}" layout="{{goodsLayoutConfigs[goodsDisplayMode].layout}}" ranking="{{ranking}}" showStockshowAttachedInfo="{{false}}" sqbBridge="{{sqbBridge}}" style="--goods-item-padding-bottom:{{goodsLayoutConfigs[goodsDisplayMode].itemBottom}}PX;--goods-item-min-height:{{goodsLayoutConfigs[goodsDisplayMode].minItemHeight}}PX;" thumb="{{goods.photo_url}}" title="{{goods.name}}" weixinAuthData="{{weixinAuthData}}"></smart-goods-item>
+                                </view>
+                            </block>
+                        </view>
+                    </block>
+                </view>
+            </view>
+            <view class="{{utils.classNames( 'end-text',{goodsLoading:goodsLoading} )}}">{{utils.i18n.t('到底了，没有更多了',i18nData)}}</view>
+        </view>
+    </block>
+</view>
+<wxs module="utils" src="../../../wxs/utils.wxs"/>

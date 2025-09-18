@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"campus-banner":"../campus-banner/index","smart-store-item":"../../../../components_v2/store-item/index","smart-i18n-provider":"../../../../components_v2/i18n-provider/index"},"wx":{"componentGenerics":{"send-coupon":true}},"__warning__":"invalid page.json [\"wx\"]"}
